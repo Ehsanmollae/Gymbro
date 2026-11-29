@@ -3226,7 +3226,7 @@ document.addEventListener('click', e => {
 
 /* ---------- banner art: fades in when loaded, shimmer while loading ---------- */
 /* an entry can be null: banner then falls back to nothing, empty/backup fall back to the SVG drawings below */
-const ART = {hero:'img/hero-train.webp', food:'img/banner-food.webp', progress:'img/banner-progress.webp', plan:'img/banner-plan.webp', review:'img/banner-review.webp', empty:'img/empty-chart.webp', backup:'img/backup-shield.webp'};
+const ART = {hero:'hero-train.webp', food:'banner-food.webp', progress:'banner-progress.webp', plan:'banner-plan.webp', review:'banner-review.webp', empty:'empty-chart.webp', backup:'backup-shield.webp'};
 const artImg = (k, cls) => !ART[k] ? '' : `<img class="art ${cls || ''}" src="${ART[k]}" alt="" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">`;
 const sheetArt = k => ART[k] ? `<div class="sheet-art">${artImg(k)}</div>` : '';
 const emptyArt = () => ART.empty ? `<img src="${ART.empty}" alt="" onload="this.classList.add('in')" onerror="this.remove()">` : `<svg class="svg-art" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3038"/><stop offset="1" stop-color="#16191e"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#eg)"/><rect x="26" y="68" width="16" height="26" rx="4" fill="#434a55"/><rect x="52" y="54" width="16" height="40" rx="4" fill="#434a55"/><rect x="78" y="40" width="16" height="54" rx="4" fill="#434a55"/><path d="M24 62 50 48 76 34 98 24" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/><circle cx="98" cy="24" r="5" fill="#ff6a3d"/></svg>`;
