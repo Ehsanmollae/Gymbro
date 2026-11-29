@@ -614,6 +614,48 @@ button.cc:active{transform:scale(.85)}
 .stepbar i::after{content:"";position:absolute;inset:-9px 0}
 .wd.miss i{background:var(--red-soft);color:var(--red)}
 .wd.miss{border-color:#ff5d5d33}
+/* save pill + loaders */
+.top-tools{position:relative}
+.savepill{position:absolute;left:calc(100% + 10px);right:auto;top:50%;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:20px;background:var(--card);border:1px solid var(--line2);font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap;opacity:0;transform:translateY(-50%) scale(.9);pointer-events:none;transition:opacity .25s var(--ease),transform .3s var(--spring)}
+.savepill.on{opacity:1;transform:translateY(-50%) scale(1)}
+.savepill i{width:12px;height:12px;border-radius:50%;border:2px solid var(--card3);border-top-color:var(--accent);animation:spin .7s linear infinite}
+.savepill svg{width:13px;height:13px;color:var(--green);display:none}
+.savepill.ok{color:var(--green);border-color:#3fd68f44}
+.savepill.ok i{display:none} .savepill.ok svg{display:block;stroke-dasharray:24;animation:tick .4s var(--ease) backwards}
+.savepill.busy svg{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn.loading,.mvopt.loading{position:relative;pointer-events:none}
+.btn.loading>*,.mvopt.loading>*{opacity:0}
+.btn.loading::after,.mvopt.loading::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:2.5px solid #ffffff30;border-top-color:currentColor;animation:spin .7s linear infinite}
+.btn.primary.loading::after{border-color:#00000030;border-top-color:var(--accent-ink)}
+/* banners */
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease);pointer-events:none;-webkit-user-drag:none}
+.art.in{opacity:1}
+.pg-banner{position:relative;overflow:hidden;isolation:isolate;border-radius:26px;min-height:118px;margin-bottom:14px;padding:18px;display:flex;align-items:flex-end;background:linear-gradient(110deg,var(--card),var(--card2));border:1px solid var(--line)}
+.pg-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to left,#0a0b0dee 0%,#0a0b0dbb 40%,#0a0b0d10 100%);pointer-events:none}
+:root[data-theme="light"] .pg-banner::before{background:linear-gradient(to left,#f2f0ebee 0%,#f2f0ebbb 40%,#f2f0eb10 100%)}
+.pg-banner:not(:has(.art.in))::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,transparent 30%,#ffffff0d 50%,transparent 70%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.pg-banner .art{z-index:-2}
+.pgb-t{max-width:70%}
+.pgb-t h2{font-size:22px;font-weight:800;line-height:1.35}
+.pgb-t p{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.hero-card .art{z-index:-2;mask-image:linear-gradient(to right,#000 0%,transparent 78%);-webkit-mask-image:linear-gradient(to right,#000 0%,transparent 78%)}
+.hero-card .art.in{opacity:.55}
+.hero-card .hc-code{display:none}
+.empty-art{display:grid;justify-items:center;gap:6px;padding:8px 0;text-align:center;color:var(--ink3);font-size:13px}
+.empty-art img{width:150px;height:150px;object-fit:cover;border-radius:28px;opacity:0;transition:opacity .6s}
+.empty-art img.in{opacity:.95}
+.bkhero img.art-s{width:72px;height:72px;object-fit:cover;border-radius:22px;opacity:0;transition:opacity .6s}
+.bkhero img.art-s.in{opacity:1}
+.sheet-art{position:relative;height:110px;margin:0 -4px 12px;border-radius:22px;overflow:hidden;background:var(--card)}
+.sheet-art .art.in{opacity:.9}
+.chart-empty>img{width:140px;height:140px;object-fit:cover;border-radius:28px;opacity:0;transition:opacity .6s}
+.chart-empty>img.in{opacity:.95}
+.shield{display:block;border-radius:24px;box-shadow:0 0 0 3px var(--c);overflow:hidden;line-height:0}
+.svg-art{width:128px;height:128px;display:block}
+.svg-art.s{width:64px;height:64px}
+.chart-empty>.svg-art{border-radius:28px}
 
 </style>
 </head>
@@ -623,6 +665,7 @@ button.cc:active{transform:scale(.85)}
   <header class="top"><div class="top-in">
     <div style="min-width:0"><h1 id="hTitle">امروز</h1><p id="hSub"></p></div>
     <div class="top-tools">
+      <span class="savepill" id="savePill" aria-live="polite"><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b></b></span>
       <span class="sync" id="sync" title="وضعیت ذخیره"><i></i><span></span></span>
       <button class="icon-btn" data-act="timer-sheet" aria-label="تایمر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg></button>
       <button class="icon-btn" data-act="reminders" id="bellBtn" aria-label="یادآورها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bdg" id="bellDot" hidden></span></button>
@@ -2401,7 +2444,7 @@ function celebrate(st, key) {
   const prs = Object.values(S.logs[key] || {}).reduce((a, rows) => a + (rows || []).filter(r => r.pr).length, 0);
   const mins = UI.startedAt ? Math.max(1, Math.round((Date.now() - UI.startedAt) / 60000)) : 0;
   const total = Object.values(S.sessions).filter(x => x.done).length, bl = beatList(w, s).filter(x => x.up).sort((a, b) => b.pct - a.pct).slice(0, 4);
-  openSheet(`<div class="cele"><div class="cele-badge">${CHECK_BIG}</div><h3 class="big display">جلسه ثبت شد</h3>
+  openSheet(`<div class="cele">${sheetArt('review')}<div class="cele-badge">${CHECK_BIG}</div><h3 class="big display">جلسه ثبت شد</h3>
     <p class="muted sm">${SESSIONS[s].title} · هفتهٔ ${fa(w)} · جلسهٔ ${fa(total)} از ${fa(TOTAL_WEEKS * 4)}</p>
     <div class="tiles" style="margin-top:14px">
       <div class="tile"><span>ست انجام‌شده</span><strong class="num" data-count="${st.done}">۰</strong></div>
@@ -2516,7 +2559,7 @@ function renderDash() {
   const label = done ? 'انجام شد · دیدن جلسه' : UI.active ? 'برگشت به تمرین' : st.done ? 'ادامهٔ تمرین' : 'شروع تمرین';
   $('view').innerHTML = `<div class="stagger">
   <section class="hero-card">
-    <span class="hc-code">${ss.code}</span>
+    ${artImg('hero')}<span class="hc-code">${ss.code}</span>
     <div class="hc-top"><span class="pill">${!done && sessDate(w, s) < t ? 'عقب‌افتاده · ' + fa(diffDays(sessDate(w, s), t)) + ' روز' : isToday ? 'جلسهٔ امروز' : 'جلسهٔ بعد · ' + fDate(sessDate(w, s), {weekday:'long'})}</span><button class="pill ghost" data-act="week-sheet">هفتهٔ ${fa(w)} · ${c.name}</button></div>
     <div><h2>${ss.title}</h2><p>${ss.sub}</p></div>
     ${modeOf(w, s) ? `<div>${modeChip(w, s)}</div>` : ''}
@@ -2570,7 +2613,7 @@ function renderToday() {
   <div style="display:flex;gap:8px;align-items:center"><button class="pill ghost" data-act="week-sheet" style="min-height:34px">هفتهٔ ${fa(w)} · ${c.name} ▾</button>${cycleOf(w) === 2 ? '<span class="chip gr">دورهٔ ۲</span>' : ''}${c.deload ? '<span class="chip bl">ریکاوری</span>' : ''}${modeChip(w, s)}</div>
   <div style="margin-top:10px">${segs}</div>
   <section class="hero-card" style="margin-top:12px">
-    <span class="hc-code">${ss.code}</span>
+    ${artImg('hero')}<span class="hc-code">${ss.code}</span>
     <div><span class="pill">${fDate(sessDate(w, s))}</span></div>
     <div><h2>${ss.title}</h2><p>${ss.sub}</p></div>
     <div class="hc-meta"><span>${IC.check}${fa(st.done)} از ${fa(st.total)} ست</span><span>${IC.clock}${dur ? `${fa(dur)} دقیقه مونده` : 'تموم'}</span><span>${IC.flame}RIR ${c.rir}</span></div>
@@ -2619,6 +2662,7 @@ function renderFood() {
   const ms = [...S.measures].sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 8);
   const habits = DAILY.filter(x => dl[x.k]).length;
   $('view').innerHTML = `<div class="stagger">
+  ${banner('food', 'سوخت بدنت', `${fa(Math.max(0, n.prot - (getIntake(d).prot || 0)))} گرم پروتئین تا هدف امروز`)}
   <div class="card"><div class="cardh" style="margin-bottom:10px"><b>هدف روزانه</b><span class="chip ac">${PHASES[p.phase].name}</span></div>
     <div class="macros"><div class="macro"><strong class="num" data-num="${n.kcal}" data-k="m-kcal">${fa(n.kcal)}</strong><span>کالری</span></div><div class="macro p"><strong class="num" data-num="${n.prot}" data-k="m-prot">${fa(n.prot)}</strong><span>پروتئین (گرم)</span></div><div class="macro"><strong class="num" data-num="${n.carb}" data-k="m-carb">${fa(n.carb)}</strong><span>کربو (گرم)</span></div><div class="macro"><strong class="num" data-num="${n.fat}" data-k="m-fat">${fa(n.fat)}</strong><span>چربی (گرم)</span></div></div>
     <p class="xs faint" style="margin-top:8px">نگهداری حدود ${fa(n.tdee)} · تنظیم ${p.adj >= 0 ? '+' : ''}${fa(p.adj)} · ${PHASES[p.phase].rate}</p></div>
@@ -2684,6 +2728,7 @@ function renderProgress() {
   for (let w = 1; w <= TOTAL_WEEKS; w++) { const r = doneRows(S.logs[sk(w, 2)]?.[pull.id]); if (r.length) pullRows.push({w, v:Math.min(...r.map(x => num(x.w)))}); }
   const ws = Object.keys(tonW).map(Number).sort((a, b) => a - b), mx = Math.max(1, ...ws.map(w => tonW[w]));
   $('view').innerHTML = `<div class="stagger">
+  ${banner('progress', 'مسیر پیشرفت', sessDone ? `${fa(sessDone)} جلسه · ${fa(sets)} ست ثبت شده` : 'بعد از اولین جلسه اینجا پر می‌شه')}
   <div class="bento">
     <div class="tile"><span>جلسات</span><strong class="num">${sessDone ? fa(sessDone) : '–'}</strong><em>از ${fa(TOTAL_WEEKS * 4)} جلسه${sessDone ? ` · ${fa(Math.round(sessDone / (TOTAL_WEEKS * 4) * 100))}٪` : ''}</em></div>
     <div class="tile"><span>ست‌ها</span><strong class="num">${sets ? fa(sets) : '–'}</strong><em>${sets ? `${fa((ton / 1000).toFixed(1))} تن جابه‌جا` : 'بعد از اولین جلسه'}</em></div>
@@ -2694,7 +2739,7 @@ function renderProgress() {
   <div class="card">${calendarCard()}</div>
   <div class="section-h"><h3>بدن</h3><span class="xs faint" id="chNote">${notes[UI.chart]}</span></div>
   ${segc('chart', [['weight', 'وزن'], ['waist', 'کمر'], ['arm', 'بازو'], ['ratio', 'شانه/کمر']], UI.chart)}
-  <div class="card" style="margin-top:8px" id="chBox">${enough[UI.chart] ? charts[UI.chart] : `<div class="chart-empty">${IC.chart}<span>برای رسم نمودار حداقل دو ثبت لازم است.</span><button class="btn sm primary" data-act="m-sheet">${IC.plus}ثبت اندازه</button></div>`}</div>
+  <div class="card" style="margin-top:8px" id="chBox">${enough[UI.chart] ? charts[UI.chart] : `<div class="chart-empty">${emptyArt()}<span>برای رسم نمودار حداقل دو ثبت لازم است.</span><button class="btn sm primary" data-act="m-sheet">${IC.plus}ثبت اندازه</button></div>`}</div>
   <div class="section-h"><h3>رکوردهای قدرت</h3><span class="xs faint">تخمین یک تکرار بیشینه</span></div>
   <div class="card prlist">${prs.length ? prs.map(x => `<button class="pritem" data-act="hist" data-ex="${x.e.id}" style="width:100%"><span>${esc(x.e.n)} ${(() => { const pi = plateauInfo(x.e); return pi ? `<span class="st ${pi.kind === 'drop' ? 'dp' : 'fl'}">${pi.kind === 'drop' ? 'افت' : 'رکود'}</span>` : ''; })()}</span>${sparkSvg(x.tr, 'var(--gold)')}<span class="num">${x.b.label} · <b>${fa(Math.round(x.b.best))}</b></span></button>`).join('') : '<div class="empty">بعد از اولین جلسه رکوردها اینجا میان.</div>'}</div>
   ${achievementsCard()}
@@ -2737,7 +2782,7 @@ function renderPlan() {
       <button class="row" data-act="reset" style="color:var(--red)"><span class="row-ic" style="color:var(--red)">${IC.trash}</span><span class="lbl"><b>پاک کردن همهٔ داده‌ها</b></span></button>
     </div>
     <p class="xs faint" style="margin:10px 4px 0">پولاد · نسخهٔ ۳ · داده‌ها روی همین مرورگر می‌مونن؛ هفته‌ای یک بار بکاپ بگیر.</p>`;
-  $('view').innerHTML = `<div class="stagger">${segc('plan', [['weeks', 'برنامه'], ['coach', 'مربی'], ['settings', 'تنظیمات']], UI.planSeg)}${body}</div>`;
+  $('view').innerHTML = `<div class="stagger">${banner('plan', 'برنامهٔ ۱۲ هفته‌ای', `دورهٔ ${fa(cycleOf(UI.week))} · هفتهٔ ${fa(UI.week)} · ${wcfg(UI.week).name}`)}${segc('plan', [['weeks', 'برنامه'], ['coach', 'مربی'], ['settings', 'تنظیمات']], UI.planSeg)}${body}</div>`;
   if (UI.planSeg === 'coach') renderCoach();
   placeThumbs(false);
 }
@@ -2966,7 +3011,7 @@ function rvStep(i, d) {
   const verdict = d.score >= 85 ? 'هفتهٔ عالی' : d.score >= 65 ? 'هفتهٔ خوب' : d.score >= 40 ? 'هفتهٔ متوسط' : 'هفتهٔ سبک';
   if (i === 0) {
     const C = 2 * Math.PI * 44, dt = d.prevTon ? (d.ton - d.prevTon) / d.prevTon * 100 : null;
-    return `<h3>هفتهٔ ${fa(d.w)} · ${wcfg(d.w).name}</h3><p class="muted sm">${verdict}. این خلاصهٔ کارته.</p>
+    return `${sheetArt('review')}<h3>هفتهٔ ${fa(d.w)} · ${wcfg(d.w).name}</h3><p class="muted sm">${verdict}. این خلاصهٔ کارته.</p>
       <div class="rv-hero" style="margin-top:14px"><div class="rv-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--card3)" stroke-width="9"/><circle class="fg" cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" style="--c:${C.toFixed(1)};--o:${(C * (1 - d.score / 100)).toFixed(1)}"/></svg><strong><span data-count="${d.score}">۰</span><small>امتیاز هفته</small></strong></div>
         <div><div class="rv-dots">${d.sess.map(x => `<i class="${x.done ? 'on' : ''}">${x.code}</i>`).join('')}</div><p class="xs muted" style="margin-top:8px">${fa(d.doneN)} از ۴ جلسه انجام شد</p></div></div>
       <div class="tiles" style="margin-top:14px"><div class="tile"><span>حجم جابه‌جاشده</span><strong class="num"><span data-count="${Math.round(d.ton / 100) / 10 * 10}" data-dec="1">${fa((d.ton / 1000).toFixed(1))}</span></strong><em>تن${dt !== null ? ` · <span class="trend ${dt >= 0 ? 'dn' : 'up'}"><span class="ltr">${dt > 0 ? '+' : dt < 0 ? '−' : ''}${fa(Math.abs(Math.round(dt)))}٪</span></span>` : ''}</em></div>
@@ -3108,7 +3153,7 @@ function backupSheet() {
   const t = lastBackup(), g = backupGap(), days = t ? Math.floor((Date.now() - t) / 864e5) : null, level = days === null ? 'bad' : days >= 7 ? 'bad' : days >= 4 ? 'warn' : 'ok';
   const col = level === 'ok' ? 'var(--green)' : level === 'warn' ? 'var(--gold)' : 'var(--red)';
   openSheet(`<h3>بکاپ و بازیابی</h3>
-    <div class="bkhero"><span>${bkRing(days === null ? 1 : Math.max(.08, 1 - days / 7), col, 64)}</span><div><b>${days === null ? 'هنوز بکاپ نگرفتی' : days <= 0 ? 'امروز بکاپ گرفتی' : `${fa(days)} روز از آخرین بکاپ`}</b><span class="muted xs">${g.unknown ? 'تعداد ثبت‌های جدید بعد از آخرین بکاپ مشخص نیست.' : g.sets ? `${fa(g.sessions)} جلسه و ${fa(g.sets)} ست جدید هنوز بکاپ نشده.` : 'همهٔ ثبت‌ها توی آخرین بکاپ هستن.'}</span></div></div>
+    <div class="bkhero"><span class="shield">${shieldArt(col)}</span><div><b>${days === null ? 'هنوز بکاپ نگرفتی' : days <= 0 ? 'امروز بکاپ گرفتی' : `${fa(days)} روز از آخرین بکاپ`}</b><span class="muted xs">${g.unknown ? 'تعداد ثبت‌های جدید بعد از آخرین بکاپ مشخص نیست.' : g.sets ? `${fa(g.sessions)} جلسه و ${fa(g.sets)} ست جدید هنوز بکاپ نشده.` : 'همهٔ ثبت‌ها توی آخرین بکاپ هستن.'}</span></div></div>
     <p class="xs faint" style="margin:8px 4px 0">داده‌ها فقط روی همین گوشی‌ان. هفته‌ای یک بار فایل رو به Files، iCloud یا تلگرامت بفرست.</p>
     <div class="stack" style="gap:8px;margin-top:12px">
       <button class="mvopt" data-act="bk-share">${IC.save}<span><b>ذخیرهٔ فایل بکاپ</b><small>شیت اشتراک آیفون: Files، iCloud، تلگرام</small></span></button>
@@ -3160,6 +3205,33 @@ function celebrateExtras(w) {
   const n = SESSIONS.filter((_, s) => S.sessions[sk(w, s)]?.done).length, r = backupRisk();
   return (n >= 3 ? `<button class="btn block" data-v="rv:${w}" style="margin-top:12px">${IC.review}مرور هفتهٔ ${fa(w)}</button>` : '') + (r ? `<button class="btn block" data-act="bk-share" style="margin-top:8px">${IC.save}بکاپ بگیر · ${fa(r.g.sets)} ست جدید</button>` : '');
 }
+
+/* ---------- save indicator + button loaders ---------- */
+const SAVE = {t1:null, t2:null, on:false};
+function savePulse() {
+  const el = $('savePill'); if (!el || !SAVE.on) return;
+  el.className = 'savepill on busy'; el.querySelector('b').textContent = 'در حال ذخیره';
+  clearTimeout(SAVE.t1); clearTimeout(SAVE.t2);
+  SAVE.t1 = setTimeout(() => { el.className = 'savepill on ok'; el.querySelector('b').textContent = 'ذخیره شد'; }, 420);
+  SAVE.t2 = setTimeout(() => { el.className = 'savepill'; }, 1900);
+}
+{ const _save = saveLocal; saveLocal = function () { _save.apply(this, arguments); savePulse(); }; }
+setTimeout(() => { SAVE.on = true; }, 1800);
+const BUSY_ACTS = new Set(['msave', 'qweigh-save', 'ssave', 'finish', 'bk-share', 'bk-copy', 'bk-restore', 'f-log']);
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || !BUSY_ACTS.has(b.dataset.act) || b.classList.contains('loading')) return;
+  if (b.dataset.act === 'f-log') return;
+  b.classList.add('loading'); setTimeout(() => b.classList.remove('loading'), b.dataset.act.startsWith('bk-') ? 1500 : 500);
+}, true);
+
+/* ---------- banner art: fades in when loaded, shimmer while loading ---------- */
+/* an entry can be null: banner then falls back to nothing, empty/backup fall back to the SVG drawings below */
+const ART = {hero:'img/hero-train.webp', food:'img/banner-food.webp', progress:'img/banner-progress.webp', plan:'img/banner-plan.webp', review:'img/banner-review.webp', empty:'img/empty-chart.webp', backup:'img/backup-shield.webp'};
+const artImg = (k, cls) => !ART[k] ? '' : `<img class="art ${cls || ''}" src="${ART[k]}" alt="" decoding="async" onload="this.classList.add('in')" onerror="this.remove()">`;
+const sheetArt = k => ART[k] ? `<div class="sheet-art">${artImg(k)}</div>` : '';
+const emptyArt = () => ART.empty ? `<img src="${ART.empty}" alt="" onload="this.classList.add('in')" onerror="this.remove()">` : `<svg class="svg-art" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3038"/><stop offset="1" stop-color="#16191e"/></linearGradient></defs><rect width="120" height="120" rx="28" fill="url(#eg)"/><rect x="26" y="68" width="16" height="26" rx="4" fill="#434a55"/><rect x="52" y="54" width="16" height="40" rx="4" fill="#434a55"/><rect x="78" y="40" width="16" height="54" rx="4" fill="#434a55"/><path d="M24 62 50 48 76 34 98 24" fill="none" stroke="#ff6a3d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/><circle cx="98" cy="24" r="5" fill="#ff6a3d"/></svg>`;
+const shieldArt = col => ART.backup ? `<img class="art-s" src="${ART.backup}" alt="" style="box-shadow:0 0 0 3px ${col}" onload="this.classList.add('in')" onerror="this.remove()">` : `<svg class="svg-art s" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="22" fill="#1f2329"/><path d="M36 14 55 21v14c0 11-8 19-19 23-11-4-19-12-19-23V21z" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round"/><path d="m28 36 6 6 11-12" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const banner = (k, title, sub, extra) => `<section class="pg-banner v-${k}">${artImg(k)}<div class="pgb-t"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}${extra || ''}</div></section>`;
 
 
 /* ---------- MAIN ---------- */
