@@ -2779,9 +2779,10 @@ function renderPlan() {
       <button class="row" data-act="backup"><span class="row-ic">${IC.save}</span><span class="lbl"><b>بکاپ و بازیابی</b><span>آخرین بکاپ: ${lastBackupText()}</span></span><span class="chev">‹</span></button>
       <button class="row" data-act="ai-report"><span class="row-ic">${IC.copy}</span><span class="lbl"><b>کپی گزارش برای مربی</b></span><span class="chev">‹</span></button>
       <button class="row" data-act="csv"><span class="row-ic">${IC.hist}</span><span class="lbl"><b>خروجی Excel (CSV)</b></span><span class="chev">‹</span></button>
+      <button class="row" data-v="upd"><span class="row-ic">${IC.repeat}</span><span class="lbl"><b>به‌روزرسانی اپ</b><span>نسخهٔ ${APP_VER} · کش پاک می‌شه، داده‌هات نه</span></span><span class="chev">‹</span></button>
       <button class="row" data-act="reset" style="color:var(--red)"><span class="row-ic" style="color:var(--red)">${IC.trash}</span><span class="lbl"><b>پاک کردن همهٔ داده‌ها</b></span></button>
     </div>
-    <p class="xs faint" style="margin:10px 4px 0">پولاد · نسخهٔ ۳ · داده‌ها روی همین مرورگر می‌مونن؛ هفته‌ای یک بار بکاپ بگیر.</p>`;
+    <p class="xs faint" style="margin:10px 4px 0">پولاد · نسخهٔ ${APP_VER} · داده‌ها روی همین مرورگر می‌مونن؛ هفته‌ای یک بار بکاپ بگیر.</p>`;
   $('view').innerHTML = `<div class="stagger">${banner('plan', 'برنامهٔ ۱۲ هفته‌ای', `دورهٔ ${fa(cycleOf(UI.week))} · هفتهٔ ${fa(UI.week)} · ${wcfg(UI.week).name}`)}${segc('plan', [['weeks', 'برنامه'], ['coach', 'مربی'], ['settings', 'تنظیمات']], UI.planSeg)}${body}</div>`;
   if (UI.planSeg === 'coach') renderCoach();
   placeThumbs(false);
@@ -3165,9 +3166,19 @@ function backupSheet() {
     </div>`);
 }
 
+/* ---------- app version + one-tap refresh (clears caches and the service worker, keeps all data) ---------- */
+const APP_VER = '۳٫۵';
+async function hardRefresh() {
+  toast('در حال به‌روزرسانی...');
+  try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } catch (e) {}
+  setTimeout(() => location.replace(location.pathname + '?v=' + Date.now()), 350);
+}
+
 /* ---------- dispatcher for every new [data-v] control ---------- */
 async function v32(a, el) {
   const [k, arg] = a.split(/:(.*)/s);
+  if (k === 'upd') return hardRefresh();
   if (k === 'pl') return plateauSheet();
   if (k === 'pl-deload') { const p = UI.pl.list[UI.pl.i]; X('exDeload')[p.ex.id] = UI.week; touchState(); haptic(10); return plNext(`${exName(p.ex, UI.week).n}: دیلود این هفته فعال شد.`); }
   if (k === 'pl-snooze') { const p = UI.pl.list[UI.pl.i]; X('snooze')[p.ex.id] = p.lastWeek; touchState(); return plNext(); }
