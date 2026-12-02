@@ -763,6 +763,54 @@ body{overflow-x:clip;-webkit-touch-callout:none}
   .f-top{height:46px}
 }
 
+/* ===== v3.8 body map, health log, strength levels, forecast ===== */
+.bm-wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.bm-box{background:var(--bg2);border-radius:22px;padding:10px 4px 6px;text-align:center}
+.bm-box small{display:block;font-size:11px;color:var(--ink3);margin-bottom:2px}
+.bm-svg{width:100%;max-width:178px;height:auto;display:block;margin:0 auto}
+.bm-svg .bn{fill:var(--card3)}
+.bm-svg .bl{fill:none;stroke:var(--bg2);stroke-width:1.1;stroke-linecap:round;opacity:.55;pointer-events:none}
+.bm-svg .bm{cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.bm-svg .mc{fill:var(--c);stroke:var(--bg2);stroke-width:1.1;stroke-linejoin:round;transition:fill .5s var(--ease),opacity .2s}
+.bm-svg .bm:active .mc{opacity:.7}
+.bm-svg .bm.sel .mc{stroke:var(--ink);stroke-width:1.8}
+.bm-strip{display:grid;grid-template-columns:1fr auto 14px;align-items:center;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--bg2);text-align:right;transition:transform .2s var(--ease)}
+.bm-strip:active{transform:scale(.98)}
+.bs-t b{display:block;font-size:15px}
+.bs-t span{display:block;font-size:12px;color:var(--ink2);line-height:1.5}
+.bm-strip strong{font-size:22px;font-weight:800;color:var(--accent)}
+.bm-track{height:12px}
+.bm-track b{top:2px;bottom:2px}
+.hlchips{display:flex;flex-wrap:wrap;gap:6px}
+.hlc{min-width:48px;min-height:42px;padding:0 12px;border-radius:14px;background:var(--bg2);border:1.5px solid var(--line);font-weight:800;font-size:15px;display:grid;place-items:center;font-variant-numeric:tabular-nums;transition:transform .15s var(--ease),background .2s,border-color .2s}
+.hlc svg{width:18px;height:18px}
+.hlc:active{transform:scale(.92)}
+.hlc.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.hlb{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:72px;align-items:end;margin-top:2px}
+.hb{display:grid;grid-template-rows:1fr auto;justify-items:center;height:100%;gap:3px}
+.hb i{display:block;width:100%;max-width:26px;align-self:end;border-radius:7px;background:var(--card3);transition:height .5s var(--ease),background .3s}
+.hb i.ok{background:var(--green)} .hb i.no{opacity:.45}
+.hb i:not(.ok):not(.no){background:var(--blue)}
+.hb small{font-size:10px;color:var(--ink3)}
+.hb.now small{color:var(--ink);font-weight:800}
+.lvl{display:grid;gap:8px}
+.lv{display:grid;gap:7px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:right;transition:transform .2s var(--ease)}
+.lv:active{transform:scale(.98)}
+.lv-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lv-h b{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.lv-bar{display:block;height:8px;border-radius:8px;background:var(--card3);overflow:hidden}
+.lv-bar i{display:block;height:100%;border-radius:8px;background:var(--accent);transition:width .6s var(--ease)}
+.lv-f{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink3)}
+.fcs .fc+.fc{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.fc{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fc-t{min-width:0}
+.fc-t b{display:block;font-size:14.5px}
+.fc-t span{display:block;font-size:12.5px;color:var(--ink2);line-height:1.55}
+.fc-v{text-align:left;flex:0 0 auto}
+.fc-v strong{display:block;font-size:22px;font-weight:800}
+.fc-v small{font-size:11px;color:var(--ink3)}
+.fc>strong{font-size:22px;color:var(--ink3)}
+
 </style>
 </head>
 <body>
@@ -792,7 +840,7 @@ body{overflow-x:clip;-webkit-touch-callout:none}
 <nav class="dock" aria-label="منو"><div class="dock-in" id="dock">
   <span class="lens" id="lens"></span>
   <button data-tab="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
-  <button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0zM9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span>تغذیه</span></button>
+  <button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0zM9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span>سلامت</span></button>
   <button data-tab="today" class="lift"><i class="live" id="liveDot" hidden></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6v12M17.5 6v12M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>تمرین</span></button>
   <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l4-5 3 3 5-7"/></svg><span>پیشرفت</span></button>
   <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>برنامه</span></button>
@@ -2806,7 +2854,7 @@ function renderFood() {
     <p class="xs faint" style="margin-top:8px">نگهداری حدود ${fa(n.tdee)} · تنظیم ${p.adj >= 0 ? '+' : ''}${fa(p.adj)} · ${PHASES[p.phase].rate}</p></div>
   <div class="dayswitch"><button data-day="-1" aria-label="روز قبل">${IC.prev}</button><div><b>${d === today() ? 'امروز' : d === addDays(today(), -1) ? 'دیروز' : fDate(d, {weekday:'long'})}</b><span>${d === today() || d === addDays(today(), -1) ? fDate(d, {weekday:'long', day:'numeric', month:'long'}) : fDate(d, {day:'numeric', month:'long'})}</span></div><button data-day="1" ${d >= today() ? 'disabled' : ''} aria-label="روز بعد">${IC.next}</button></div>
   <input type="date" id="dDate" class="vh" value="${d}" tabindex="-1" aria-hidden="true">
-  <div class="stack">${renderProteinCard(d, n.prot)}${renderWaterCard(d)}${renderSuppsCard(d)}</div>
+  <div class="stack">${renderProteinCard(d, n.prot)}${renderWaterCard(d)}${renderHealthCard(d)}${renderSuppsCard(d)}</div>
   <div class="section-h"><h3>عادت‌ها</h3><span class="xs faint">${fa(habits)} از ${fa(DAILY.length)} · زنجیرهٔ کراتین ${fa(streak)} روز</span></div>
   <div class="group">${DAILY.map(x => `<label class="row"><span class="lbl"><b>${x.t}</b></span><input type="checkbox" class="sw" data-daily="${x.k}" ${dl[x.k] ? 'checked' : ''}></label>`).join('')}</div>
   <div class="section-h"><h3>چک‌این هفتگی</h3></div>
@@ -2873,6 +2921,8 @@ function renderProgress() {
     <div class="tile"><span>تغییر وزن</span><strong class="num">${first && last && wPts.length > 1 && Math.abs(last.y - first.y) >= 0.05 ? sgn(+(last.y - first.y).toFixed(1)) : '–'}</strong><em>کیلو از شروع</em>${sparkSvg(wPts.map(p => p.y), 'var(--ink2)')}</div>
     <div class="tile"><span>دور کمر</span><strong class="num">${wl ? fd(wl.v) : '–'}</strong><em>هدف ۹۰</em></div>
   </div>
+  <div class="section-h"><h3>نقشهٔ بدن · هفتهٔ ${fa(UI.week)}</h3><span class="xs faint">روی هر عضله بزن</span></div>
+  <div class="card" id="bmBox">${renderBodyMap(vol)}</div>
   <div class="section-h"><h3>پایبندی</h3><button class="xs faint" data-v="rv">مرور هفته ‹</button></div>
   <div class="card">${calendarCard()}</div>
   <div class="section-h"><h3>بدن</h3><span class="xs faint" id="chNote">${notes[UI.chart]}</span></div>
@@ -2881,8 +2931,10 @@ function renderProgress() {
   <div class="section-h"><h3>رکوردهای قدرت</h3><span class="xs faint">تخمین یک تکرار بیشینه</span></div>
   <div class="card prlist">${prs.length ? prs.map(x => `<button class="pritem" data-act="hist" data-ex="${x.e.id}" style="width:100%"><span>${esc(x.e.n)} ${(() => { const pi = plateauInfo(x.e); return pi ? `<span class="st ${pi.kind === 'drop' ? 'dp' : 'fl'}">${pi.kind === 'drop' ? 'افت' : 'رکود'}</span>` : ''; })()}</span>${sparkSvg(x.tr, 'var(--gold)')}<span class="num">${x.b.label} · <b>${fa(Math.round(x.b.best))}</b></span></button>`).join('') : '<div class="empty">بعد از اولین جلسه رکوردها اینجا میان.</div>'}</div>
   ${achievementsCard()}
-  <div class="section-h"><h3>نقشهٔ عضلات · هفتهٔ ${fa(UI.week)}</h3><span class="xs faint">روی هر عضله بزن</span></div>
-  <div class="card">${renderHeatmap(vol)}</div>
+  <div class="section-h"><h3>سطح قدرت</h3><span class="xs faint">نسبت به وزن بدن</span></div>
+  <div class="card">${renderStrength()}</div>
+  <div class="section-h"><h3>پیش‌بینی هدف</h3><span class="xs faint">از روند اندازه‌ها</span></div>
+  ${renderForecast()}
   <details class="more"><summary>ست هر عضله در هفته</summary><div style="padding:0 16px 14px"><p class="xs faint">کم‌رنگ = برنامه، پررنگ = انجام‌شده، سبز = محدودهٔ رشد. باسن عمداً کمه.</p>${bars}</div></details>
   <div class="section-h"><h3>مسیر بارفیکس آزاد</h3><span class="xs faint">کمک کمتر = قوی‌تر</span></div>
   <div class="card prlist">${pullRows.length ? pullRows.map(p => `<div class="pritem"><span>هفتهٔ ${fa(p.w)}</span><b>${fd(p.v)} کیلو کمک</b></div>`).join('') : '<div class="empty">هنوز بارفیکس کمکی ثبت نشده.</div>'}</div>
@@ -3305,7 +3357,7 @@ function backupSheet() {
 }
 
 /* ---------- app version + one-tap refresh (clears caches and the service worker, keeps all data) ---------- */
-const APP_VER = '۳٫۶';
+const APP_VER = '۳٫۸';
 async function hardRefresh() {
   toast('در حال به‌روزرسانی...');
   try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
@@ -3419,9 +3471,239 @@ document.addEventListener('click', e => {
   if (['sleep', 'sore', 'energy'].every(k => r[k])) setTimeout(() => { const g = document.querySelector('#sheetRoot [data-act="go"]'); if (g) g.click(); }, 420);
 });
 
+/* ===== v3.8: anatomical body map, muscle recovery, sleep/steps log, strength levels, goal forecast ===== */
+
+/* ---------- body drawing: right half only, the left half is mirrored ---------- */
+const BM_FRONT = {
+  neutral: ['M92 44 L108 44 L111 58 L89 58 Z', 'M152 154 Q164 150 170 154 Q177 186 177 214 Q168 219 162 217 Q152 192 152 154 Z', 'M168 219 Q177 221 179 233 Q177 246 168 246 Q161 238 163 225 Z',
+    'M110 304 Q121 296 133 304 Q132 313 121 314 Q111 313 110 304 Z', 'M114 392 Q128 390 136 397 Q142 408 138 413 L112 413 Q110 400 114 392 Z'],
+  m: [
+    ['back', 'M102 48 Q118 50 134 60 Q142 64 145 69 Q128 67 116 62 Q106 58 102 54 Z'],
+    ['front', 'M128 70 Q138 64 146 70 Q150 82 146 96 Q136 96 130 89 Q126 79 128 70 Z'],
+    ['side', 'M146 70 Q158 68 162 80 Q165 93 159 102 Q151 102 146 96 Q150 83 146 70 Z'],
+    ['chest', 'M101 66 Q116 62 130 70 Q130 84 132 91 Q128 101 118 105 Q108 107 101 103 Z'],
+    ['abs', 'M102 108 H117 V125 H102 Z', 'M102 127 H117 V144 H102 Z', 'M102 146 H117 V163 H102 Z', 'M103 165 H116 V180 Q110 184 103 182 Z', 'M119 106 Q130 104 134 113 Q136 141 130 166 Q123 173 118 169 Q121 141 119 106 Z'],
+    ['bi', 'M146 102 Q156 106 164 104 Q169 127 168 153 Q158 157 151 153 Q147 129 146 102 Z'],
+    ['quad', 'M103 184 Q122 176 142 190 Q148 240 134 297 Q120 303 113 295 Q104 241 103 184 Z'],
+    ['calf', 'M112 316 Q130 314 135 326 Q137 354 129 388 Q121 393 117 388 Q110 354 112 316 Z']
+  ],
+  lines: ['M124 194 Q123 244 121 292', 'M107 105 Q118 109 130 98', 'M126 322 Q124 352 124 382']
+};
+const BM_BACK = {
+  neutral: BM_FRONT.neutral,
+  m: [
+    ['back', 'M100 46 Q122 54 146 68 Q136 84 120 96 Q108 108 100 134 Z', 'M104 140 Q108 114 124 102 Q138 100 140 117 Q140 142 127 162 Q114 172 104 166 Z', 'M100 142 Q108 150 112 166 Q113 178 100 184 Z'],
+    ['rear', 'M140 70 Q154 66 161 78 Q164 93 157 102 Q146 100 140 91 Q137 80 140 70 Z'],
+    ['tri', 'M146 102 Q156 106 164 104 Q169 127 168 153 Q158 157 151 153 Q147 129 146 102 Z'],
+    ['glute', 'M101 186 Q122 176 144 190 Q152 210 140 228 Q120 236 101 226 Z'],
+    ['ham', 'M103 232 Q122 238 140 230 Q148 266 134 303 Q120 309 113 301 Q104 269 103 232 Z'],
+    ['calf', 'M112 318 Q130 314 136 328 Q138 356 129 388 Q121 393 117 388 Q108 354 112 318 Z']
+  ],
+  lines: ['M104 208 Q122 214 142 206', 'M126 322 Q124 352 124 382', 'M118 108 Q124 140 118 166']
+};
+const BM_BASE = {chest:72, back:72, quad:72, ham:72, glute:72, side:36, rear:40, front:40, bi:48, tri:48, calf:40, abs:36};
+const BM_TIP = {
+  chest: 'سینه ۲ تا ۳ بار در هفته با کشش کامل پایین بهتر رشد می‌کنه.',
+  back: 'پشت هم کشش می‌خواد هم فشار. زیربغل رو تا آخر باز کن و کتف رو جمع کن.',
+  side: 'سرشانهٔ جانبی زود ریکاوری می‌شه؛ چهار بار در هفته با وزنهٔ سبک و کنترل بهترین نتیجه رو برای عرض شانه می‌ده.',
+  rear: 'سرشانهٔ خلفی شانه رو از پشت و بغل عمیق‌تر نشون می‌ده. تکرار بالا و فرم تمیز.',
+  front: 'جلوی شانه از پرس‌ها به اندازهٔ کافی کار می‌کنه؛ جدا زیاد نزنش.',
+  bi: 'جلو بازو با حالت کشیده (دمبل شیب‌دار، بیزین) بهتر رشد می‌کنه.',
+  tri: 'حرکت بالای سر سر بلند پشت بازو رو بیشتر درگیر می‌کنه؛ پشت بازو دو سوم حجم بازوئه.',
+  quad: 'جلو ران با عمق کامل و مکث پایین بهتر رشد می‌کنه.',
+  ham: 'پشت ران در حالت کشیده (ددلیفت رومانیایی، پشت ران نشسته) بهترین رشد رو داره.',
+  glute: 'باسن عمداً کم‌حجمه؛ همین سهم غیرمستقیم از اسکوات و ددلیفت کافیه.',
+  calf: 'ساق با مکث ۲ ثانیه در کشش جواب می‌ده و ریکاوریش سریعه.',
+  abs: 'شکم رو مثل بقیهٔ عضلات با وزنه و تکرار کم‌تر تمرین بده.'
+};
+UI.bm = 'vol'; UI.bmSel = 'side';
+IC.moon = SV('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>');
+IC.steps = SV('<path d="M8 3c2 0 3 2 3 4.5S9.5 11 8 11 5 9 5 6.5 6 3 8 3zM16 11c2 0 3 2 3 4.5S17.5 19 16 19s-3-2-3-4.5S14 11 16 11zM8 14v.01M16 22v.01"/>');
+
+function muscleStats() {
+  const st = {}, now = Date.now(), t = today();
+  Object.keys(MUSCLE).forEach(k => st[k] = {last:null, lastSets:0, w28:0, ex:{}});
+  for (const key in S.logs) {
+    const m = /^w(\d+)-s(\d+)$/.exec(key); if (!m) continue;
+    const w = +m[1], s = +m[2], sess = SESSIONS[s]; if (!sess) continue;
+    let day = (S.sessions[key] && S.sessions[key].date) || sessDate(w, s); if (day > t) day = t;
+    const ms = new Date(day + 'T08:00:00').getTime();
+    sess.ex.forEach(ex => {
+      const n = (S.logs[key][ex.id] || []).filter(r => r.d).length; if (!n) return;
+      Object.entries(ex.m).forEach(([k, f]) => {
+        const r = st[k]; if (!r) return;
+        if (now - ms <= 28 * 864e5) r.w28 += n * f;
+        if (!r.last || ms > r.last) { r.last = ms; r.lastSets = n * f; } else if (ms === r.last) r.lastSets += n * f;
+      });
+    });
+  }
+  Object.keys(st).forEach(k => {
+    const r = st[k];
+    if (!r.last) { r.hours = null; r.rec = null; return; }
+    r.hours = (now - r.last) / 36e5;
+    const need = BM_BASE[k] * clamp(0.75 + 0.08 * r.lastSets, 0.85, 1.35);
+    r.rec = clamp(r.hours / need, 0, 1);
+  });
+  return st;
+}
+const recWord = r => r === null ? 'بدون سابقه' : r < 0.4 ? 'خسته' : r < 0.8 ? 'در حال ریکاوری' : 'آماده';
+function bmColor(mode, k, vol, ms) {
+  if (mode === 'rec') {
+    const r = ms[k].rec; if (r === null) return 'var(--card3)';
+    return r < .5 ? `color-mix(in srgb, var(--gold) ${Math.round(r * 200)}%, var(--red))` : `color-mix(in srgb, var(--green) ${Math.round((r - .5) * 200)}%, var(--gold))`;
+  }
+  if (mode === 'freq') {
+    const hi = (TARGET[k][1] || 8) * 4, p = clamp(ms[k].w28 / hi, 0, 1); if (p <= 0) return 'var(--card3)';
+    return `color-mix(in srgb, var(--accent) ${Math.round(22 + p * 78)}%, var(--card3))`;
+  }
+  const d = vol[k].done, [lo, hi] = TARGET[k]; if (!d) return 'var(--card3)';
+  if (d < lo) return `color-mix(in srgb, var(--blue) ${Math.round(34 + d / lo * 50)}%, var(--card3))`;
+  return d <= hi ? 'var(--green)' : 'var(--gold)';
+}
+function bmSvg(side, vol, ms) {
+  const D = side === 'front' ? BM_FRONT : BM_BACK, mode = UI.bm, id = side === 'front' ? 'F' : 'B';
+  const one = (k, ds, mir) => ds.map(d => `<path class="mc" d="${d}"/><path d="${d}" fill="url(#bmS${id})" pointer-events="none"/>`).join('');
+  const groups = D.m.map(([k, ...ds]) => {
+    const col = bmColor(mode, k, vol, ms), cls = `bm${UI.bmSel === k ? ' sel' : ''}`;
+    return `<g class="${cls}" data-bm="${k}" style="--c:${col}" role="button" aria-label="${MUSCLE[k]}">${one(k, ds)}<g transform="matrix(-1 0 0 1 200 0)">${one(k, ds)}</g></g>`;
+  }).join('');
+  const neu = D.neutral.map(d => `<path class="bn" d="${d}"/>`).join('');
+  const ln = D.lines.map(d => `<path class="bl" d="${d}"/>`).join('');
+  return `<svg class="bm-svg" viewBox="0 0 200 420" aria-label="${side === 'front' ? 'نمای جلو' : 'نمای پشت'} بدن">
+    <defs><linearGradient id="bmS${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>
+    <ellipse class="bn" cx="100" cy="28" rx="15" ry="19"/>
+    <g>${neu}</g><g transform="matrix(-1 0 0 1 200 0)">${neu}</g>
+    ${groups}
+    <g>${ln}</g><g transform="matrix(-1 0 0 1 200 0)">${ln}</g>
+  </svg>`;
+}
+function bmStrip(k, vol, ms) {
+  const v = vol[k], [lo, hi] = TARGET[k], r = ms[k], mode = UI.bm;
+  let main, sub;
+  if (mode === 'rec') { main = r.rec === null ? '–' : fa(Math.round(r.rec * 100)) + '%'; sub = r.rec === null ? 'هنوز تمرین نکردی' : `${recWord(r.rec)}، ${r.hours < 48 ? fa(Math.round(r.hours)) + ' ساعت' : fa(Math.round(r.hours / 24)) + ' روز'} از آخرین تمرین`; }
+  else if (mode === 'freq') { main = fa(Math.round(r.w28)); sub = 'ست در ۲۸ روز اخیر'; }
+  else { main = `<span class="ltr">${fa(v.done)} / ${fa(v.plan)}</span>`; sub = (v.done === 0 ? 'شروع نشده' : v.done < lo ? 'در حال تکمیل' : v.done <= hi ? 'محدودهٔ رشد' : 'حجم بالا') + `، هدف ${fa(lo)} تا ${fa(hi)} ست`; }
+  return `<button class="bm-strip" data-bmopen="${k}"><span class="bs-t"><b>${MUSCLE[k]}</b><span>${sub}</span></span><strong class="num">${main}</strong><span class="chev">‹</span></button>`;
+}
+function renderBodyMap(vol) {
+  const ms = muscleStats(), k = UI.bmSel in MUSCLE ? UI.bmSel : 'side', mode = UI.bm;
+  const leg = mode === 'rec'
+    ? '<span><i style="background:var(--red)"></i>خسته</span><span><i style="background:var(--gold)"></i>در حال ریکاوری</span><span><i style="background:var(--green)"></i>آماده</span>'
+    : mode === 'freq'
+      ? '<span><i style="background:var(--card3)"></i>صفر</span><span><i style="background:color-mix(in srgb,var(--accent) 45%,var(--card3))"></i>کم</span><span><i style="background:var(--accent)"></i>زیاد</span>'
+      : '<span><i style="background:var(--card3)"></i>صفر</span><span><i style="background:color-mix(in srgb,var(--blue) 60%,var(--card3))"></i>در حال تکمیل</span><span><i style="background:var(--green)"></i>هدف رشد</span><span><i style="background:var(--gold)"></i>حجم بالا</span>';
+  return `${segc('bm', [['vol', 'حجم هفته'], ['rec', 'ریکاوری'], ['freq', '۲۸ روز']], mode)}
+  <div class="bm-wrap"><div class="bm-box"><small>جلو</small>${bmSvg('front', vol, ms)}</div><div class="bm-box"><small>پشت</small>${bmSvg('back', vol, ms)}</div></div>
+  ${bmStrip(k, vol, ms)}
+  <div class="hm-leg">${leg}</div>`;
+}
+function muscleSheet(k) {
+  const vol = weekVolume(UI.week), ms = muscleStats(), v = vol[k], [lo, hi] = TARGET[k], r = ms[k];
+  const pct = clamp(v.done / Math.max(hi, 1) * 100, 0, 100), loP = lo / Math.max(hi, 1) * 100;
+  const exs = allEx().filter(e => e.m[k]).map(e => ({e, n: setsFor(e, UI.week, e.si) * e.m[k], main: e.m[k] >= 1})).sort((a, b) => b.n - a.n);
+  openSheet(`<h3>${MUSCLE[k]}</h3><p class="muted sm">${BM_TIP[k]}</p>
+    <div class="tiles" style="margin-top:14px">
+      <div class="tile"><span>این هفته</span><strong class="num"><span class="ltr">${fa(v.done)} / ${fa(v.plan)}</span></strong><em>هدف ${fa(lo)} تا ${fa(hi)} ست</em></div>
+      <div class="tile"><span>ریکاوری</span><strong class="num" style="color:${r.rec === null ? 'var(--ink3)' : r.rec < .4 ? 'var(--red)' : r.rec < .8 ? 'var(--gold)' : 'var(--green)'}">${r.rec === null ? '–' : fa(Math.round(r.rec * 100)) + '%'}</strong><em>${recWord(r.rec)}</em></div>
+      <div class="tile"><span>آخرین تمرین</span><strong class="num">${r.hours === null ? '–' : r.hours < 48 ? fa(Math.round(r.hours)) : fa(Math.round(r.hours / 24))}</strong><em>${r.hours === null ? 'ثبت نشده' : r.hours < 48 ? 'ساعت پیش' : 'روز پیش'}</em></div>
+      <div class="tile"><span>۲۸ روز اخیر</span><strong class="num">${fa(Math.round(r.w28))}</strong><em>ست</em></div>
+    </div>
+    <div class="vtrack bm-track" style="margin-top:14px"><i style="right:${loP}%;width:${100 - loP}%"></i><b style="width:${pct}%"></b></div>
+    <p class="xs faint" style="margin-top:6px">نوار سبز = محدودهٔ رشد هفتگی، نارنجی = انجام‌شده تا حالا</p>
+    <div class="section-h" style="margin:16px 4px 8px"><h3 style="font-size:15px">حرکت‌های این عضله</h3><span class="xs faint">ست در هفته</span></div>
+    <div class="prlist">${exs.map(x => `<div class="pritem"><span>${esc(exName(x.e, UI.week).n)} ${x.main ? '' : '<span class="chip">کمکی</span>'}</span><b class="num" style="color:var(--ink)">${fa(Math.round(x.n * 10) / 10)}</b></div>`).join('')}</div>
+    <div class="stack"><button class="btn block" data-close>بستن</button></div>`);
+}
+
+/* ---------- sleep and steps ---------- */
+const HL = {sleepGoal: 7.5, stepsGoal: 8000, sleepOpts: [5, 6, 6.5, 7, 7.5, 8, 9], stepOpts: [3000, 5000, 8000, 10000, 12000]};
+const hlDay = d => (S.health && S.health[d]) || {};
+function hlSet(d, key, val) {
+  const h = X('health'); const o = h[d] || (h[d] = {});
+  if (val === null || val === undefined || o[key] === val) delete o[key]; else o[key] = val;
+  if (!Object.keys(o).length) delete h[d];
+  touchState();
+}
+function hlAvg(key, d, n) {
+  const vals = []; for (let i = 0; i < n; i++) { const v = hlDay(addDays(d, -i))[key]; if (v) vals.push(v); }
+  return vals.length ? {avg: vals.reduce((a, b) => a + b, 0) / vals.length, n: vals.length} : null;
+}
+function hlBars(key, d, goal, max) {
+  const days = Array.from({length: 7}, (_, i) => addDays(d, i - 6));
+  return `<div class="hlb">${days.map(x => { const v = hlDay(x)[key]; return `<span class="hb ${x === d ? 'now' : ''}"><i class="${v ? (v >= goal ? 'ok' : '') : 'no'}" style="height:${v ? clamp(v / max * 100, 8, 100) : 6}%"></i><small>${fDate(x, {weekday:'narrow'})}</small></span>`; }).join('')}</div>`;
+}
+function renderHealthCard(d) {
+  const h = hlDay(d), sl = h.sleep, st = h.steps, a7 = hlAvg('sleep', d, 7), s7 = hlAvg('steps', d, 7);
+  const slTxt = sl ? (sl >= 7 ? 'خواب کافی بود؛ ریکاوری عضله‌ها خوبه.' : 'کمتر از ۷ ساعت؛ امروز وزنه رو فشار نده.') : 'دیشب چند ساعت خوابیدی؟';
+  const stTxt = st ? (st >= HL.stepsGoal ? 'هدف قدم امروز کامل شد.' : `${fa(HL.stepsGoal - st)} قدم تا هدف مونده.`) : 'قدم امروز رو یک ضربه ثبت کن.';
+  return `<div class="card mcard"><div class="mc-h"><span class="mc-ic bl">${IC.moon}</span><span class="mc-t"><b>خواب</b><span>${slTxt}</span></span><span class="mc-v"><strong style="${sl >= 7 ? 'color:var(--green)' : ''}">${sl ? fa(sl) : '–'}<u>ساعت</u></strong><small>${a7 ? 'میانگین ۷ روز ' + fa(a7.avg.toFixed(1)) : 'هدف ' + fa(HL.sleepGoal)}</small></span></div>
+    <div class="hlchips">${HL.sleepOpts.map(v => `<button class="hlc ${sl === v ? 'on' : ''}" data-hl="sleep:${v}:${d}">${fa(v)}</button>`).join('')}</div>${hlBars('sleep', d, 7, 10)}</div>
+  <div class="card mcard"><div class="mc-h"><span class="mc-ic ac">${IC.steps}</span><span class="mc-t"><b>قدم</b><span>${stTxt}</span></span><span class="mc-v"><strong style="${st >= HL.stepsGoal ? 'color:var(--green)' : ''}">${st ? fa(st) : '–'}</strong><small>${s7 ? 'میانگین ۷ روز ' + fa(Math.round(s7.avg)) : 'هدف ' + fa(HL.stepsGoal)}</small></span></div>
+    <div class="hlchips">${HL.stepOpts.map(v => `<button class="hlc ${st === v ? 'on' : ''}" data-hl="steps:${v}:${d}">${fa(v / 1000)}k</button>`).join('')}<button class="hlc" data-hl="steps+:-1000:${d}" aria-label="هزار قدم کمتر">${IC.minus}</button><button class="hlc" data-hl="steps+:1000:${d}" aria-label="هزار قدم بیشتر">${IC.plus}</button></div>${hlBars('steps', d, HL.stepsGoal, 14000)}</div>`;
+}
+function hlClick(spec) {
+  const [k, v, d] = spec.split(':');
+  if (k === 'steps+') { const cur = hlDay(d).steps || 0, n = Math.max(0, cur + +v); hlSet(d, 'steps', n || null); }
+  else hlSet(d, k, +v);
+  haptic(8); render();
+}
+
+/* ---------- strength levels ---------- */
+const LV_NAMES = ['مبتدی', 'نوآموز', 'متوسط', 'پیشرفته', 'نخبه'];
+const LV_STD = {a1:[.5, .85, 1.15, 1.5], c2:[.6, .95, 1.3, 1.7], a2:[.5, .8, 1.05, 1.3], a3:[.5, .8, 1.05, 1.3], a4:[.2, .3, .42, .55], b1:[.9, 1.5, 2.1, 2.8], b2:[.8, 1.3, 1.8, 2.3], d1:[.75, 1.25, 1.75, 2.3], d2:[1.3, 2.2, 3.2, 4.2]};
+function strengthRows() {
+  const bw = +curWeight() || 80, out = [];
+  Object.keys(LV_STD).forEach(id => {
+    const ex = findEx(id), b = bestE1(id); if (!ex || !b.best) return;
+    const ratio = b.best / bw, th = LV_STD[id]; let lv = 0; th.forEach((t, i) => { if (ratio >= t) lv = i + 1; });
+    const lo = lv === 0 ? 0 : th[lv - 1], hi = lv >= th.length ? th[th.length - 1] * 1.25 : th[lv];
+    out.push({ex, ratio, lv, p: clamp((ratio - lo) / (hi - lo), 0, 1), best: b.best, label: b.label});
+  });
+  return out.sort((a, b) => b.lv - a.lv || b.p - a.p);
+}
+function renderStrength() {
+  const rows = strengthRows();
+  if (!rows.length) return `<div class="empty">بعد از اولین جلسه، سطح قدرتت اینجا نشون داده می‌شه.</div>`;
+  return `<div class="lvl">${rows.map(r => `<button class="lv" data-act="hist" data-ex="${r.ex.id}"><span class="lv-h"><b>${esc(r.ex.n)}</b><span class="chip ${r.lv >= 3 ? 'gd' : r.lv >= 2 ? 'gr' : 'bl'}">${LV_NAMES[r.lv]}</span></span><span class="lv-bar"><i style="width:${Math.round(r.p * 100)}%"></i></span><span class="lv-f"><span>${r.label}</span><span class="ltr">${r.ratio.toFixed(2)}× وزن بدن</span></span></button>`).join('')}</div>
+  <p class="xs faint" style="margin-top:8px">تخمینی: یک تکرار بیشینهٔ برآوردی تقسیم بر وزن بدن، با جدول سطح هر حرکت. دمبل‌ها به ازای هر دست.</p>`;
+}
+
+/* ---------- goal forecast ---------- */
+function trendOf(field, days) {
+  const t = today(), from = addDays(t, -days);
+  const pts = S.measures.filter(m => m[field] != null && m[field] !== '' && m.date >= from).map(m => ({x: diffDays(from, m.date), y: +m[field]})).sort((a, b) => a.x - b.x);
+  if (pts.length < 2 || pts[pts.length - 1].x - pts[0].x < 6) return null;
+  const n = pts.length, mx = pts.reduce((a, p) => a + p.x, 0) / n, my = pts.reduce((a, p) => a + p.y, 0) / n;
+  const den = pts.reduce((a, p) => a + (p.x - mx) ** 2, 0); if (!den) return null;
+  const slope = pts.reduce((a, p) => a + (p.x - mx) * (p.y - my), 0) / den;
+  return {slope, now: my + slope * (pts[n - 1].x - mx), n, span: pts[n - 1].x - pts[0].x};
+}
+function forecastRow(label, field, goal, unit) {
+  const tr = trendOf(field, 42);
+  if (!tr) return `<div class="fc"><span class="fc-t"><b>${label}</b><span>برای پیش‌بینی حداقل ۲ ثبت با ۶ روز فاصله لازمه.</span></span><strong class="num">–</strong></div>`;
+  const wk = tr.slope * 7, left = goal === null ? 0 : tr.now - goal, good = left > 0 ? wk < -0.05 : true;
+  let txt;
+  if (goal === null) txt = Math.abs(wk) < 0.15 ? 'تقریباً ثابته.' : wk < 0 ? 'در حال کم شدنه.' : 'در حال زیاد شدنه.';
+  else if (left <= 0) txt = 'به هدف رسیدی.';
+  else if (!good) txt = wk > 0.05 ? 'روند الان خلاف هدفه.' : 'روند تقریباً ثابته؛ هنوز زمانی قابل پیش‌بینی نیست.';
+  else { const weeks = Math.ceil(left / -wk); txt = weeks > 60 ? 'با این سرعت خیلی طول می‌کشه.' : `با روند الان حدود ${fa(weeks)} هفته دیگه، ${fDate(addDays(today(), weeks * 7), {day:'numeric', month:'long'})}.`; }
+  return `<div class="fc"><span class="fc-t"><b>${label}</b><span>${txt}</span></span><span class="fc-v"><strong class="num ltr">${wk > 0 ? '+' : wk < 0 ? '−' : ''}${fa(Math.abs(wk).toFixed(1))}</strong><small>${unit} در هفته</small></span></div>`;
+}
+function renderForecast() {
+  const wl = latest('waist'), wt = latest('weight');
+  return `<div class="card fcs">${forecastRow('دور کمر تا ' + fa(90), 'waist', 90, 'سانت')}${forecastRow('وزن (روند ۶ هفته)', 'weight', null, 'کیلو')}
+  <p class="xs faint" style="margin-top:10px">برآورد خطی از اندازه‌های ۶ هفتهٔ اخیر. با ثبت منظم‌تر دقیق‌تر می‌شه${wl ? '' : '؛ هنوز دور کمر ثبت نشده'}.</p></div>`;
+}
+
+function bmRefresh(animate) {
+  const box = $('bmBox'); if (!box) return render();
+  box.innerHTML = renderBodyMap(weekVolume(UI.week));
+  placeThumbs(!!animate);
+}
+
 
 /* ---------- MAIN ---------- */
-const TITLES = {dash:'', today:'تمرین', progress:'پیشرفت', plan:'برنامه', food:'تغذیه'};
+const TITLES = {dash:'', today:'تمرین', progress:'پیشرفت', plan:'برنامه', food:'سلامت'};
 const PALS = [['ember', 'فولاد', '#0a0b0d', '#ff6a3d', '#5b9dff'], ['ocean', 'اقیانوس', '#060a12', '#38bdf8', '#a78bfa'], ['emerald', 'زمرد', '#07100c', '#a3e635', '#38bdf8']];
 const palPicker = () => `<div class="pals">${PALS.map(([k, n, bg, a, b]) => `<button class="pal ${(S.palette || 'ocean') === k ? 'on' : ''}" data-pal="${k}"><span class="pal-sw" style="background:${bg}"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${a}"></i></span>${n}</button>`).join('')}</div>`;
 function applyTheme() {
@@ -3456,9 +3738,12 @@ const inSheet = el => !!el.closest('#sheetRoot');
 
 /* runs before the shared handler; anything handled here stops there */
 window.addEventListener('click', async e => {
-  const el = e.target.closest('[data-cf],[data-veil],[data-close],[data-act],[data-t],[data-fstep],[data-fi],[data-fex],[data-fopen],[data-frir],[data-ftag],[data-fswap],[data-seg],[data-week],[data-tab],[data-padd],[data-pundo],[data-wadd],[data-supp],[data-supp-all],[data-supp-due],[data-pal],[data-day],[data-v]');
+  const el = e.target.closest('[data-cf],[data-veil],[data-close],[data-act],[data-t],[data-fstep],[data-fi],[data-fex],[data-fopen],[data-frir],[data-ftag],[data-fswap],[data-seg],[data-week],[data-tab],[data-padd],[data-pundo],[data-wadd],[data-supp],[data-supp-all],[data-supp-due],[data-pal],[data-bm],[data-bmopen],[data-hl],[data-day],[data-v]');
   if (!el) return;
   const stop = () => { e.stopPropagation(); e.preventDefault(); };
+  if (el.dataset.hl) { stop(); hlClick(el.dataset.hl); return; }
+  if (el.dataset.bmopen) { stop(); muscleSheet(el.dataset.bmopen); return; }
+  if (el.dataset.bm) { stop(); UI.bmSel = el.dataset.bm; haptic(6); bmRefresh(); return; }
   if (el.dataset.pal) { stop(); S.palette = el.dataset.pal; touchState(); haptic(8); render(); return; }
   if (el.dataset.suppDue) { stop(); const d = el.dataset.sdate || today(), x = getIntake(d); el.dataset.suppDue.split(',').forEach(k => { if (!x.supps[k]) { x.supps[k] = true; if (k === 'crea') S.daily[d] = Object.assign({}, S.daily[d], {crea:true}); } }); touchState(); haptic(8); render(); return; }
   if (el.dataset.v !== undefined) { stop(); v32(el.dataset.v, el); return; }
@@ -3471,6 +3756,7 @@ window.addEventListener('click', async e => {
   if (el.hasAttribute('data-close') && !el.dataset.act) { stop(); closeSheet(); return; }
   if (el.dataset.seg) { stop(); const [g, v] = el.dataset.seg.split(':'); haptic(5);
     if (g === 'sess') { UI.s = +v; UI.open = null; render(); return; }
+    if (g === 'bm') { UI.bm = v; bmRefresh(true); return; }
     if (g === 'plan') { UI.planSeg = v; render(); return; }
     if (g === 'chart') { UI.chart = v; el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); placeThumbs(true); render(); return; }
     if (g === 'theme') { S.theme = v; touchState(); render(); return; }
