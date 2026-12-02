@@ -1,6 +1,6 @@
 // Pulad v3 service worker. Pages: network first (new versions arrive on the next open), cache when offline.
 // Icons and manifest: cache first.
-const CACHE_NAME = 'pulad-v3-5';
+const CACHE_NAME = 'pulad-v3-7';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {

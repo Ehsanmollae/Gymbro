@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="پولاد">
-<meta name="theme-color" content="#0a0b0d">
+<meta name="theme-color" content="#060a12">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -656,6 +656,112 @@ button.cc:active{transform:scale(.85)}
 .svg-art{width:128px;height:128px;display:block}
 .svg-art.s{width:64px;height:64px}
 .chart-empty>.svg-art{border-radius:28px}
+/* ===== v3.6 premium pass: steady focus screen, no overflow, quiet separators ===== */
+body{overflow-x:clip;-webkit-touch-callout:none}
+.sep{display:inline-block;width:1.5px;height:.95em;margin:0 .6em;border-radius:2px;background:currentColor;opacity:.32;vertical-align:-.12em}
+.alert b,.alert span,.row .lbl b,.row .lbl span,.tile em,.mc-t span,.exr .t span,.pill{overflow-wrap:anywhere}
+.alert .ab{flex-wrap:wrap;justify-content:flex-end}
+.toast{top:auto;bottom:calc(104px + var(--sb));z-index:90;pointer-events:none}
+/* focus: one fixed frame, content never pushes the buttons around */
+.f-top{height:52px}
+.f-mid{height:44px;display:grid;align-content:center;gap:2px;min-width:0}
+.f-mid b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-mid .l2{height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink3);white-space:nowrap}
+.f-mid .l2 .chip{min-height:22px;padding:0 10px;gap:5px;font-size:12px}
+.fsegs{margin:6px 0 2px}
+.f-body{display:flex;flex-direction:column;gap:12px;padding:12px 0 14px;align-content:normal}
+.f-fill{flex:1 1 0;min-height:0}
+.f-ex{flex:none}
+.f-ex h2{font-size:24px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.f-ex .en{display:block;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none;padding:1px 0}
+.fchips::-webkit-scrollbar{display:none}
+.fchips .chip{flex:0 0 auto;white-space:nowrap;min-height:32px}
+.fchips button.chip{background:var(--card);border:1px solid var(--line2);color:var(--ink);transition:transform .15s var(--ease),background .2s}
+.fchips button.chip:active{transform:scale(.94);background:var(--card2)}
+.fchips button.chip svg{color:var(--accent)}
+.spills{flex:none;scroll-snap-type:x proximity}
+.spill{scroll-snap-align:center;min-width:72px}
+.spill b{white-space:nowrap}
+.f-info{flex:none;min-height:66px;display:grid;gap:8px;align-content:start}
+.gcard{align-items:flex-start;line-height:1.55}
+.gcard>div{min-width:0;overflow-wrap:anywhere}
+.gcard svg{margin-top:3px}
+.gcard .sg{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.warmline{font-size:12.5px;color:var(--blue);background:var(--blue-soft);border-radius:14px;padding:8px 12px;text-align:center;line-height:1.6}
+.warmline b{font-weight:800}
+.bigs{flex:none;gap:8px}
+.bst label{padding:0 8px}
+.bst-in{height:76px;border-radius:24px;grid-template-columns:72px 1fr 72px}
+.bst-in button{position:relative}
+.bst-in button::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--card2);transition:background .15s,transform .18s var(--ease)}
+.bst-in button svg{position:relative;width:22px;height:22px}
+.bst-in button:active{background:transparent}
+.bst-in button:active::before{background:var(--card3);transform:scale(.86)}
+.bst-in input{font-size:40px;min-width:0}
+.bst-in:focus-within{border-color:var(--accent)}
+.f-note{flex:none;min-height:48px;display:grid;gap:3px;align-content:start;justify-items:center}
+.cmp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:20px;line-height:1.55}
+.hint{min-height:20px}
+.f-undo{font-size:12.5px;font-weight:700;color:var(--red);min-height:28px;padding:0 12px;border-radius:12px;background:var(--red-soft)}
+.f-foot.one{grid-template-columns:1fr}
+.f-log{box-shadow:0 8px 24px #3fd68f33}
+.f-log.edit{box-shadow:0 8px 24px #ff6a3d33}
+.f-nav:active{transform:scale(.92);background:var(--card2)}
+.f-nav{transition:transform .15s var(--ease),background .15s,opacity .2s}
+/* rest screen: ring + two adjusters, then fixed slots for RIR and the nudge */
+.rest{gap:12px;padding-top:0}
+.rring{width:min(224px,58vw,30vh)}
+.rring .rd strong{font-size:clamp(44px,14vw,60px)}
+.radj{display:flex;gap:10px;justify-content:center;width:100%}
+.radj .btn{min-width:110px;min-height:42px;font-size:13.5px}
+.rir-slot{flex:none;min-height:104px}
+.rir{padding:12px}
+.nudge-slot{flex:none;min-height:46px}
+.nudge{animation:bump .5s var(--spring)}
+.nextc{flex:none}
+.nextc>div{min-width:0}
+.nextc b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextc .v{direction:ltr}
+.fdone{padding-top:2px}
+@media (max-height:790px){
+  .f-ex h2{font-size:21px}
+  .bst-in{height:66px}.bst-in input{font-size:34px}.bst-in button::before{inset:12px}
+  .f-body{gap:9px;padding-top:8px}
+  .f-log,.f-nav{height:58px}.f-foot{grid-template-columns:54px 1fr 54px}
+  .rring{width:min(190px,52vw,26vh)}
+}
+/* ===== palettes: ember (default), ocean, emerald, each with a light twin ===== */
+:root .pg-banner::before{background:linear-gradient(to left,color-mix(in srgb,var(--bg) 93%,transparent) 0%,color-mix(in srgb,var(--bg) 73%,transparent) 40%,color-mix(in srgb,var(--bg) 6%,transparent) 100%)}
+:root[data-theme="light"] .pg-banner::before{background:linear-gradient(to left,color-mix(in srgb,var(--bg) 93%,transparent) 0%,color-mix(in srgb,var(--bg) 73%,transparent) 40%,color-mix(in srgb,var(--bg) 6%,transparent) 100%)}
+:root[data-palette="ocean"]{--bg:#060a12;--bg2:#0c121c;--card:#111925;--card2:#19222f;--card3:#26323f;--ink:#eaf2fb;--ink2:#9aabbd;--ink3:#5f7084;
+  --accent:#38bdf8;--accent2:#7dd3fc;--accent-soft:#38bdf824;--accent-ink:#04141f;--blue:#a78bfa;--blue-soft:#a78bfa24;--green:#34d399;--green-soft:#34d39922;--gold:#fbbf24;--gold-soft:#fbbf2422;--red:#fb7185;--red-soft:#fb718522;--glass:#0c121cd9}
+:root[data-palette="ocean"][data-theme="light"]{--bg:#eef4f9;--bg2:#e3ecf4;--card:#ffffff;--card2:#edf3f8;--card3:#dbe5ee;--ink:#0d1b2a;--ink2:#4b5f73;--ink3:#8196aa;
+  --accent:#0b7fc2;--accent2:#2a9ae0;--accent-soft:#0b7fc217;--accent-ink:#ffffff;--blue:#6d4fd6;--blue-soft:#6d4fd614;--green:#0e9f6e;--green-soft:#0e9f6e17;--gold:#b7791f;--gold-soft:#b7791f17;--red:#d6385a;--red-soft:#d6385a14;--glass:#ffffffd9}
+:root[data-palette="emerald"]{--bg:#07100c;--bg2:#0d1712;--card:#121f18;--card2:#1a2a21;--card3:#27392e;--ink:#eef6ef;--ink2:#9db3a3;--ink3:#63786a;
+  --accent:#a3e635;--accent2:#bef264;--accent-soft:#a3e63522;--accent-ink:#121b02;--blue:#38bdf8;--blue-soft:#38bdf822;--green:#2dd4a0;--green-soft:#2dd4a022;--gold:#fbbf24;--gold-soft:#fbbf2422;--red:#fb7185;--red-soft:#fb718522;--glass:#0d1712d9}
+:root[data-palette="emerald"][data-theme="light"]{--bg:#f1f4ec;--bg2:#e6ebde;--card:#ffffff;--card2:#f0f3ea;--card3:#dde4d3;--ink:#142016;--ink2:#4f6153;--ink3:#8a9a8d;
+  --accent:#4d7c0f;--accent2:#65a30d;--accent-soft:#4d7c0f17;--accent-ink:#ffffff;--blue:#0e7490;--blue-soft:#0e749014;--green:#0f9d74;--green-soft:#0f9d7417;--gold:#b7791f;--gold-soft:#b7791f17;--red:#d6385a;--red-soft:#d6385a14;--glass:#ffffffd9}
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pal{display:grid;justify-items:center;gap:8px;padding:10px 6px 12px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink2);text-align:center;transition:transform .2s var(--ease),border-color .2s,background .2s}
+.pal:active{transform:scale(.95)}
+.pal.on{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+.pal-sw{display:block;position:relative;width:100%;height:54px;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff14}
+.pal-sw i{position:absolute;display:block;border-radius:50%}
+.pal-sw i:nth-child(1){width:26px;height:26px;right:10px;top:14px}
+.pal-sw i:nth-child(2){width:14px;height:14px;right:42px;top:20px;opacity:.75}
+.pal-sw i:nth-child(3){left:10px;right:66px;bottom:9px;height:7px;border-radius:7px;opacity:.5}
+.focus{grid-template-columns:minmax(0,1fr)}
+.f-body>*{min-width:0;max-width:100%}
+.f-top>*,.f-foot>*{min-width:0}
+@media (max-height:640px){
+  .rring{width:min(150px,44vw,22vh)}
+  .rring .rd strong{font-size:40px}
+  .rir-slot,.nudge-slot{min-height:0}
+  .radj .btn{min-height:38px}
+  .rir-g button{min-height:40px}
+  .f-top{height:46px}
+}
 
 </style>
 </head>
@@ -809,7 +915,7 @@ const SESSIONS = [
 
 /* ================= HELPERS ================= */
 const $ = id => document.getElementById(id);
-const FA = new Intl.NumberFormat('fa-IR', {maximumFractionDigits:1});
+const FA = new Intl.NumberFormat('en-US', {maximumFractionDigits:1});
 const fa = n => FA.format(Number(n) || 0);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toEn = s => String(s ?? '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g, '.').trim();
@@ -821,7 +927,7 @@ const dt = s => new Date(s + 'T12:00:00');
 const today = () => iso(new Date());
 const addDays = (s, n) => { const d = dt(s); d.setDate(d.getDate() + n); return iso(d); };
 const diffDays = (a, b) => Math.round((dt(b) - dt(a)) / 864e5);
-const fDate = (s, o) => okDate(s) ? new Intl.DateTimeFormat('fa-IR', o || {weekday:'long', day:'numeric', month:'long'}).format(dt(s)) : '';
+const fDate = (s, o) => okDate(s) ? new Intl.DateTimeFormat('fa-IR-u-nu-latn', o || {weekday:'long', day:'numeric', month:'long'}).format(dt(s)) : '';
 const fShort = s => fDate(s, {day:'numeric', month:'short'});
 const round = (v, step) => Math.round(v / step) * step;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -994,7 +1100,7 @@ function confetti(x, y, n) {
 function toast(msg, kind) {
   const t = $('toast'), tok = toast.tok = (toast.tok || 0) + 1, was = t.hidden;
   t.textContent = msg; t.className = 'toast' + (kind ? ' ' + kind : ''); t.hidden = false;
-  if (was) fx(t, [{opacity:0, transform:'translate(-50%, -10px) scale(.96)'}, {opacity:1, transform:'translate(-50%, 0) scale(1)'}], {duration:240});
+  if (was) fx(t, [{opacity:0, transform:'translate(-50%, 10px) scale(.96)'}, {opacity:1, transform:'translate(-50%, 0) scale(1)'}], {duration:240});
   clearTimeout(toast.h);
   toast.h = setTimeout(() => { const a = fx(t, [{opacity:1}, {opacity:0}], {duration:180, fill:'forwards'}); const hide = () => { if (toast.tok === tok) t.hidden = true; if (a) a.cancel(); }; if (a) a.onfinish = hide; else hide(); }, kind ? 3000 : 2400);
 }
@@ -2051,10 +2157,10 @@ const IC = {
   ruler: SV('<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/>'), spark: SV('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
   chart: SV('<path d="M4 20h16M6 16l4-5 3 3 5-7"/>'), trash: SV('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'), heart: SV('<path d="M3 12h4l2-5 4 10 2-5h6"/>'), body: SV('<circle cx="12" cy="5" r="2.5"/><path d="M5 9h14M12 9v6M9 22l3-7 3 7"/>')
 };
-const fd = v => (v === null || v === undefined || v === '' || isNaN(v)) ? '' : String(Math.round(Number(v) * 100) / 100).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]).replace('.', '٫');
+const fd = v => (v === null || v === undefined || v === '' || isNaN(v)) ? '' : String(Math.round(Number(v) * 100) / 100);
 const sgn = v => `<span dir="ltr">${v > 0 ? '+' : v < 0 ? '−' : ''}${fd(Math.abs(v))}</span>`;
 const haptic = (p) => { try { if (navigator.vibrate) navigator.vibrate(p || 8); } catch (e) {} };
-const clockOf = ms => { const d = new Date(ms); return fa(d.getHours()) + ':' + pad(d.getMinutes()).replace(/\d/g, x => '۰۱۲۳۴۵۶۷۸۹'[x]); };
+const clockOf = ms => { const d = new Date(ms); return fa(d.getHours()) + ':' + pad(d.getMinutes()); };
 UI.f = {open:false, view:'set', ex:null, i:null, d:null, dk:'', last:null};
 UI.planSeg = 'weeks'; UI.chart = 'weight';
 
@@ -2192,7 +2298,7 @@ function openFocus(exId, i) {
   const w = UI.week, s = UI.s;
   if (!UI.active) { UI.active = true; UI.startedAt = UI.startedAt || Date.now(); keepAwake(true); armAudio(); }
   const fu = firstUndone(w, s);
-  UI.f.open = true; UI.f.i = (i === undefined ? null : i); UI.f.d = null; UI.f.dk = '';
+  UI.f.open = true; UI.f.i = (i === undefined ? null : i); UI.f.d = null; UI.f.dk = ''; UI.f.rk = null;
   UI.f.ex = exId || (fu ? fu.ex : exOrder(w, s)[0].id);
   UI.f.view = fu || exId ? 'set' : 'done';
   if (T.run && UI.f.view === 'set' && !exId) UI.f.view = 'rest';
@@ -2247,12 +2353,37 @@ function updateDraftUI() {
   const el = $('fCmp'); if (el) { el.className = 'cmp ' + c.cls; el.textContent = c.t; }
   const h = $('fPlate'); if (h) h.innerHTML = plateHint(ex);
 }
+const FSEG = {};
 function focusTop(w, s, ex) {
   const order = exOrder(w, s), left = planSec(w, s, true);
-  const segs = order.map(e => { const rows = rowsFor(w, s, e), d = rows.filter(r => r.d).length; return `<button class="fseg ${ex && e.id === ex.id ? 'on' : ''}" data-fex="${e.id}" aria-label="${esc(exName(e, w).n)}"><i style="width:${d / rows.length * 100}%"></i></button>`; }).join('');
+  const segs = order.map(e => { const rows = rowsFor(w, s, e), p = (rows.filter(r => r.d).length / rows.length * 100).toFixed(1); return `<button class="fseg ${ex && e.id === ex.id ? 'on' : ''}" data-fex="${e.id}" aria-label="${esc(exName(e, w).n)}"><i data-fs="${e.id}" data-p="${p}" style="width:${p}%"></i></button>`; }).join('');
+  const l2 = T.run && UI.f.view === 'set'
+    ? `<button class="chip bl" data-act="f-rest">${IC.clock}استراحت <span class="ltr" id="frMini">${fmt(tLeft())}</span></button>`
+    : `<span class="ltr" id="liveClock">${fmtElapsed()}</span>${left ? `<i class="sep"></i>پایان حدود ${clockOf(Date.now() + left * 1000)}` : ''}`;
   return `<div class="f-top"><button class="f-ic" data-act="f-close" aria-label="کوچک کردن">${IC.down}</button>
-    <div class="f-mid"><b>${SESSIONS[s].title} · هفتهٔ ${fa(w)}</b>${T.run && UI.f.view === 'set' ? `<button class="chip bl" data-act="f-rest" style="min-height:24px;padding:1px 10px">استراحت <span class="ltr" id="frMini">${fmt(tLeft())}</span></button>` : `<span><span class="ltr" id="liveClock">${fmtElapsed()}</span>${left ? ` · پایان حدود ${clockOf(Date.now() + left * 1000)}` : ''}</span>`}</div>
+    <div class="f-mid"><b>${SESSIONS[s].title}<i class="sep"></i>هفتهٔ ${fa(w)}</b><div class="l2">${l2}</div></div>
     <button class="f-ic" data-act="f-tools" aria-label="ابزار حرکت">${IC.more}</button></div><div class="fsegs">${segs}</div>`;
+}
+/* called after every focus render: bars slide from their old width, the current set pill is centred,
+   and the body animates only when the screen really changed (not on timer ticks or nudges) */
+function focusAfter(rkey) {
+  const el = $('focus'), changed = UI.f.rk !== rkey, kind = UI.f.anim || 'rise';
+  UI.f.rk = rkey; UI.f.anim = null;
+  el.querySelectorAll('.fseg i[data-fs]').forEach(i => {
+    const id = i.dataset.fs, to = +i.dataset.p, from = FSEG[id] === undefined ? to : FSEG[id]; FSEG[id] = to;
+    if (from !== to && !RM.matches) { i.style.transition = 'none'; i.style.width = from + '%'; void i.offsetWidth; i.style.transition = ''; i.style.width = to + '%'; }
+  });
+  const sp = el.querySelector('.spills'), cur = sp && sp.querySelector('.cur');
+  if (sp && cur) { const a = cur.getBoundingClientRect(), b = sp.getBoundingClientRect(); sp.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); }
+  const body = el.querySelector('.f-body');
+  if (changed && body) {
+    const from = kind === 'next' ? 'translateX(-26px)' : kind === 'prev' ? 'translateX(26px)' : kind === 'fade' ? 'scale(.985)' : 'translateY(14px)';
+    fx(body, [{opacity:0, transform:from}, {opacity:1, transform:'none'}], {duration:300});
+  }
+}
+function restNextHtml(w, s, ex) {
+  const rows = rowsFor(w, s, ex), i = curIdx(ex, rows), d = ensureDraft(ex, i, rows);
+  return `<button class="nextc" id="restNext" data-act="f-skip"><div><span class="k">بعدی، ست ${fa(i + 1)} از ${fa(rows.length)}</span><b>${esc(exName(ex, w).n)}</b></div><span class="v">${fd(num(d.w)) || '–'} × ${fd(num(d.r)) || '–'}</span></button>`;
 }
 function renderFocus() {
   const el = $('focus');
@@ -2261,57 +2392,61 @@ function renderFocus() {
   const w = UI.week, s = UI.s, order = exOrder(w, s);
   let ex = findEx(UI.f.ex); if (!ex || ex.si !== s) { ex = order[0]; UI.f.ex = ex.id; }
   const top = focusTop(w, s, UI.f.view === 'done' ? null : ex);
-  if (UI.f.view === 'done') { el.innerHTML = top + focusDone(w, s) + '<div></div>'; return; }
-  if (UI.f.view === 'rest') { el.innerHTML = top + focusRest(w, s, ex); return; }
+  if (UI.f.view === 'done') { el.innerHTML = top + focusDone(w, s); focusAfter('done'); return; }
+  if (UI.f.view === 'rest') { el.innerHTML = top + focusRest(w, s, ex); focusAfter('rest'); return; }
   const rows = rowsFor(w, s, ex), i = curIdx(ex, rows), r = rows[i], nm = exName(ex, w), c = wcfg(w), sg = suggest(ex, w, s), g = ghostFor(ex, w, s, i);
   const d = ensureDraft(ex, i, rows), idx = order.findIndex(e => e.id === ex.id), pt = partnerOf(ex, s);
-  let chips = `<span class="chip">${fa(order.indexOf(ex) + 1)} از ${fa(order.length)}</span><span class="chip">${fa(ex.r[0])}–${fa(ex.r[1])} تکرار</span><span class="chip">استراحت ${fa(restOf(ex))}ث</span>`;
+  let chips = `<button class="chip" data-act="f-cue">${IC.info}فرم اجرا</button>`;
+  if (!ex.assist) chips += `<button class="chip" data-act="plates" data-ex="${ex.id}">${IC.plates}صفحه‌چین</button>`;
+  chips += `<span class="chip">${fa(idx + 1)} از ${fa(order.length)}</span><span class="chip">${fa(ex.r[0])} تا ${fa(ex.r[1])} تکرار</span><span class="chip">استراحت ${fa(restOf(ex))} ثانیه</span>`;
   if (ex.prio) chips += '<span class="chip ac">اولویت</span>';
   if (pt) chips += `<span class="chip bl">سوپرست با ${esc(exName(pt, w).n)}</span>`;
-  if (c.lp && ex.lp && i === rows.length - 1) chips += '<span class="chip bl">این ست: آخرش ۳–۵ نیم‌تکرار کششی</span>';
+  if (c.lp && ex.lp && i === rows.length - 1) chips += '<span class="chip bl">آخرش ۳ تا ۵ نیم‌تکرار کششی</span>';
   if (c.fail && ex.iso && i === rows.length - 1) chips += '<span class="chip rd">این ست تا ناتوانی</span>';
-  const pills = rows.map((x, j) => `<button class="spill ${x.d ? 'done' : ''} ${j === i ? 'cur' : ''}" data-fi="${j}"><small>ست ${fa(j + 1)}</small><b>${x.d ? `${fd(num(x.w))}×${fa(num(x.r))}` : (j === i ? 'الان' : '–')}</b></button>`).join('');
+  const pills = rows.map((x, j) => `<button class="spill ${x.d ? 'done' : ''} ${j === i ? 'cur' : ''}" data-fi="${j}"><small>ست ${fa(j + 1)}</small><b>${x.d ? `<span class="ltr">${fd(num(x.w))}×${fa(num(x.r))}</span>` : (j === i ? 'الان' : '–')}</b></button>`).join('');
   const ghost = g
-    ? `<div class="gcard">${IC.hist}<div>دفعه پیش (هفتهٔ ${fa(g.week)}) ست ${fa(i + 1)}: <b>${fd(g.w)} × ${fa(g.r)}</b>${sg.w != null ? `<span class="sg">${ex.assist ? 'کمک' : 'وزنه'} پیشنهادی امروز ${fd(sg.w)} کیلو · ${sg.text}</span>` : ''}</div></div>`
+    ? `<div class="gcard">${IC.hist}<div>دفعه پیش، هفتهٔ ${fa(g.week)}: <b class="ltr">${fd(g.w)} × ${fa(g.r)}</b>${sg.w != null ? `<span class="sg">${ex.assist ? 'کمک' : 'وزنهٔ'} پیشنهادی <span class="ltr">${fd(sg.w)}</span> کیلو، ${sg.text}</span>` : ''}</div></div>`
     : `<div class="gcard">${IC.spark}<div>${esc(sg.text)}</div></div>`;
   let warm = '';
   if (i === 0 && !r.d && ex.comp && ex.rest >= 150 && num(d.w) > 20 && !ex.assist) {
     const W = num(d.w), b = isBarbell(ex) ? barOf(ex) : 0;
-    warm = `<div class="note bl sm" style="text-align:center">گرم‌کردن قبل ست اول: ${[[.5, 8], [.7, 4], [.85, 2]].map(([p, n]) => `<b>${fd(Math.max(b, round(W * p, 2.5)))}×${fa(n)}</b>`).join(' · ')}</div>`;
+    warm = `<div class="warmline">گرم‌کردن قبل ست اول: ${[[.5, 8], [.7, 4], [.85, 2]].map(([p, n]) => `<b class="ltr">${fd(Math.max(b, round(W * p, 2.5)))}×${fa(n)}</b>`).join('، ')}</div>`;
   }
   const cm = cmpText(ex, g);
   el.innerHTML = top + `<div class="f-body" id="fBody">
-    <div class="f-ex"><div class="chips">${chips}</div><h2>${esc(nm.n)}</h2>${nm.en ? `<span class="en">${esc(nm.en)}</span>` : ''}</div>
+    <div class="f-ex"><h2>${esc(nm.n)}</h2>${nm.en ? `<span class="en">${esc(nm.en)}</span>` : ''}</div>
+    <div class="fchips">${chips}</div>
     <div class="spills">${pills}</div>
-    ${ghost}${warm}
+    <div class="f-fill"></div>
+    <div class="f-info">${ghost}${warm}</div>
     <div class="bigs">
-      <div class="bst"><label><span>${ex.assist ? 'کمک دستگاه (کیلو) · کمتر یعنی قوی‌تر' : 'وزنه (کیلو)'}</span><span>گام ${fd(ex.step || 2.5)}</span></label>
-        <div class="bst-in"><button data-fstep="w" data-d="-1" aria-label="کم کردن وزنه">${IC.minus}</button><input id="fW" inputmode="decimal" autocomplete="off" value="${fd(num(d.w))}" placeholder="–" aria-label="وزنه"><button data-fstep="w" data-d="1" aria-label="زیاد کردن وزنه">${IC.plus}</button></div></div>
-      <div class="bst"><label><span>تکرار</span><span>هدف ${fa(ex.r[0])}–${fa(ex.r[1])}</span></label>
-        <div class="bst-in"><button data-fstep="r" data-d="-1" aria-label="کم کردن تکرار">${IC.minus}</button><input id="fR" inputmode="numeric" autocomplete="off" value="${fd(num(d.r))}" placeholder="–" aria-label="تکرار"><button data-fstep="r" data-d="1" aria-label="زیاد کردن تکرار">${IC.plus}</button></div></div>
+      <div class="bst"><label><span>${ex.assist ? 'کمک دستگاه (کیلو)، کمتر یعنی قوی‌تر' : 'وزنه (کیلو)'}</span><span>گام ${fd(ex.step || 2.5)}</span></label>
+        <div class="bst-in"><button data-fstep="w" data-d="-1" aria-label="کم کردن وزنه">${IC.minus}</button><input id="fW" inputmode="decimal" enterkeyhint="next" autocomplete="off" value="${fd(num(d.w))}" placeholder="–" aria-label="وزنه"><button data-fstep="w" data-d="1" aria-label="زیاد کردن وزنه">${IC.plus}</button></div></div>
+      <div class="bst"><label><span>تکرار</span><span>هدف ${fa(ex.r[0])} تا ${fa(ex.r[1])}</span></label>
+        <div class="bst-in"><button data-fstep="r" data-d="-1" aria-label="کم کردن تکرار">${IC.minus}</button><input id="fR" inputmode="numeric" enterkeyhint="done" autocomplete="off" value="${fd(num(d.r))}" placeholder="–" aria-label="تکرار"><button data-fstep="r" data-d="1" aria-label="زیاد کردن تکرار">${IC.plus}</button></div></div>
     </div>
-    <div class="cmp ${cm.cls}" id="fCmp">${cm.t}</div>
-    <div class="hint" id="fPlate">${plateHint(ex)}</div>
-    <div class="f-mini">${r.d ? `<button class="btn sm danger" data-act="f-undo">برداشتن تیک این ست</button>` : ''}<button class="btn sm" data-act="f-cue">${IC.info}فرم اجرا</button>${!ex.assist ? `<button class="btn sm" data-act="plates" data-ex="${ex.id}">${IC.plates}صفحه‌چین</button>` : ''}</div>
+    <div class="f-note"><div class="cmp ${cm.cls}" id="fCmp">${cm.t}</div><div class="hint" id="fPlate">${plateHint(ex)}</div>${r.d ? `<button class="f-undo" data-act="f-undo">برداشتن تیک این ست</button>` : ''}</div>
   </div>
   <div class="f-foot">
     <button class="f-nav" data-act="f-prev" ${idx <= 0 ? 'disabled' : ''} aria-label="حرکت قبل">${IC.prev}</button>
     <button class="f-log ${r.d ? 'edit' : ''}" data-act="f-log">${IC.check}${r.d ? 'ذخیرهٔ تغییر' : `ثبت ست ${fa(i + 1)}`}</button>
     <button class="f-nav" data-act="f-next" ${idx >= order.length - 1 ? 'disabled' : ''} aria-label="حرکت بعد">${IC.next}</button>
   </div>`;
+  focusAfter(`set|${ex.id}|${i}|${r.d ? 1 : 0}`);
 }
 function focusRest(w, s, ex) {
   const left = tLeft(), last = UI.f.last, lr = last ? (S.logs[sk(w, s)]?.[last.ex] || [])[last.i] : null, lex = last ? findEx(last.ex) : null;
-  const rows = rowsFor(w, s, ex), i = curIdx(ex, rows), d = ensureDraft(ex, i, rows);
   const rir = lr && lr.d ? `<div class="rir"><p>ست قبل (${esc(exName(lex, w).n)}) چند تکرار دیگه جا داشتی؟ هدف این هفته RIR ${wcfg(w).rir}</p><div class="rir-g">${[0, 1, 2, 3, 4].map(v => `<button data-frir="${v}" class="${lr.rir === v ? 'on' : ''}">${v === 4 ? '۴+' : fa(v)}</button>`).join('')}</div></div>` : '';
   return `<div class="f-body"><div class="rest ${left <= 0 ? 'over' : ''}">
     <div class="rring"><svg viewBox="0 0 250 250"><circle cx="125" cy="125" r="115" fill="none" stroke="var(--card3)" stroke-width="12"/><circle id="frArc" cx="125" cy="125" r="115" fill="none" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" stroke-dasharray="722.6" stroke-dashoffset="${722.6 * (1 - clamp(left / (T.total || 1), 0, 1))}"/></svg>
       <div class="rd"><strong id="frDigits">${fmt(left)}</strong><span>استراحت</span></div></div>
-    <div class="rbtns"><button class="btn" data-t="-15">−۱۵</button><button class="btn primary" data-act="f-skip">برو ست بعد</button><button class="btn" data-t="+15">+۱۵</button></div>
-    ${rir}
-    ${nudgeHtml()}
-    <button class="nextc" data-act="f-skip"><div><span class="k">بعدی · ست ${fa(i + 1)} از ${fa(rows.length)}</span><b>${esc(exName(ex, w).n)}</b></div><span class="v">${fd(num(d.w)) || '–'} × ${fd(num(d.r)) || '–'}</span></button>
-  </div></div><div class="f-foot" style="grid-template-columns:1fr"><button class="f-log" data-act="f-skip">${IC.play}آماده‌ام</button></div>`;
+    <div class="radj"><button class="btn" data-t="-15">۱۵ ثانیه کمتر</button><button class="btn" data-t="+15">۱۵ ثانیه بیشتر</button></div>
+  </div>
+  <div class="f-fill"></div>
+  <div class="rir-slot">${rir}</div>
+  <div class="nudge-slot" id="nudgeSlot">${nudgeHtml()}</div>
+  ${restNextHtml(w, s, ex)}
+  </div><div class="f-foot one"><button class="f-log" data-act="f-skip">${IC.play}آماده‌ام</button></div>`;
 }
 function beatList(w, s) {
   const key = sk(w, s), out = [];
@@ -2391,8 +2526,7 @@ document.addEventListener('pointerdown', e => {
 function focusNav(dir) {
   const order = exOrder(UI.week, UI.s), idx = order.findIndex(e => e.id === UI.f.ex), nx = order[idx + dir];
   if (!nx) return;
-  UI.f.ex = nx.id; UI.f.i = null; UI.f.d = null; UI.f.dk = ''; UI.f.view = 'set'; renderFocus(); haptic(6);
-  fx($('fBody'), [{transform:`translateX(${dir > 0 ? -24 : 24}px)`, opacity:0}, {transform:'none', opacity:1}], {duration:260});
+  UI.f.ex = nx.id; UI.f.i = null; UI.f.d = null; UI.f.dk = ''; UI.f.view = 'set'; UI.f.anim = dir > 0 ? 'next' : 'prev'; renderFocus(); haptic(6);
 }
 function toolsSheet() {
   const ex = findEx(UI.f.ex); if (!ex) return;
@@ -2421,9 +2555,9 @@ function cueSheet() {
 function readinessSheet() {
   const key = sk(UI.week, UI.s), r = S.ready[key] || {};
   const seg = (k, lbl) => `<div class="field">${lbl}<div class="rk" data-rk="${k}">${[['good', 'خوب'], ['ok', 'معمولی'], ['bad', 'بد']].map(([v, t]) => `<button data-rv="${v}" class="${r[k] === v ? 'on ' + v : ''}">${t}</button>`).join('')}</div></div>`;
-  openSheet(`<h3>قبل از شروع</h3><p class="muted sm">سه سؤال، پنج ثانیه. اگه دوتاش «بد» باشه، جلسه خودش سبک‌تر می‌شه.</p>
+  openSheet(`<h3>امروز حالت چطوره؟</h3><p class="muted sm">سه ضربه و خودکار شروع می‌شه. اگه دوتاش «بد» باشه، جلسه سبک‌تر می‌شه.</p>
     <div class="stack">${seg('sleep', 'خواب دیشب')}${seg('sore', 'کوفتگی عضلات')}${seg('energy', 'انرژی و تمرکز')}
-    <button class="btn-shine" data-act="go">${IC.play}بزن بریم</button></div>`);
+    <button class="btn-shine" data-act="go">${IC.play}بزن بریم</button><button class="hero-link" data-act="go">بدون جواب شروع کن</button></div>`);
 }
 function weekSheet() {
   const curW = clamp(weekOfDate(today()), 1, TOTAL_WEEKS);
@@ -2495,7 +2629,7 @@ function updateDock(animate) {
 /* ---------- motion helpers: bars fill, rings sweep, numbers count, cups pop ---------- */
 const PREV = {};
 const rt = (a, b) => `<span class="ltr">${a} / ${b}</span>`;
-const hhmm = s => String(s || '').replace(/\d/g, q => '۰۱۲۳۴۵۶۷۸۹'[q]);
+const hhmm = s => String(s || '');
 function tweenNum(el, from, to, dec) {
   cancelAnimationFrame(el._raf);
   const F = v => dec ? fd(+v.toFixed(dec)) : fa(Math.round(v));
@@ -2546,7 +2680,7 @@ function weekStrip() {
   return `<div class="wstrip">${h}</div>`;
 }
 function renderDash() {
-  const t = today(), n = nutrition(), alerts = getDueAlerts().slice(0, 2);
+  const t = today(), n = nutrition(), due = getDueAlerts(), dueSupp = due.filter(a => a.id.startsWith('supp-')), alerts = due.filter(a => !a.id.startsWith('supp-'));
   const w = UI.week, s = UI.s, ss = SESSIONS[s], key = sk(w, s), c = wcfg(w);
   const st = sessionStats(w, s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
   const isToday = sessDate(w, s) === t, done = S.sessions[key]?.done, dur = Math.round(planSec(w, s) / 60 / 5) * 5;
@@ -2555,7 +2689,11 @@ function renderDash() {
   const a7 = avgWeight(addDays(t, -6), t), p7 = avgWeight(addDays(t, -13), addDays(t, -7));
   const tr = a7 && p7 ? a7.avg - p7.avg : null;
   const icFor = {ac:IC.pill, bl:IC.drop, gd:IC.ruler};
-  const cards = homeCards().concat(alerts.map(a => cardHtml(a.tone, icFor[a.tone] || IC.bell, a.title, a.sub, a.btn ? `<button class="btn sm soft" ${a.act}>${a.btn}</button>` : ''))).slice(0, 3);
+  const mk = a => cardHtml(a.tone, icFor[a.tone] || IC.bell, a.title, a.sub, a.btn ? `<button class="btn sm soft" ${a.act}>${a.btn}</button>` : '');
+  const suppCards = dueSupp.length > 1
+    ? [cardHtml('ac', IC.pill, 'وقت مکمل‌هاست', dueSupp.map(a => a.title.replace('یادآور ', '')).join('، '), `<button class="btn sm soft" data-supp-due="${dueSupp.map(a => a.id.slice(5)).join(',')}" data-sdate="${t}">خوردم ✓</button>`)]
+    : dueSupp.map(mk);
+  const bkHtml = bkNote(), cards = homeCards().concat(suppCards, alerts.map(mk)).slice(0, bkHtml ? 1 : 2);
   const label = done ? 'انجام شد · دیدن جلسه' : UI.active ? 'برگشت به تمرین' : st.done ? 'ادامهٔ تمرین' : 'شروع تمرین';
   $('view').innerHTML = `<div class="stagger">
   <section class="hero-card">
@@ -2569,7 +2707,7 @@ function renderDash() {
     ${done ? '' : `<button class="hero-link" data-v="mv:">${IC.cal}امروز نمی‌تونم یا وقتم کمه؟</button>`}
   </section>
   ${weekStrip()}
-  ${bkNote()}
+  ${bkHtml}
   ${cards.length ? `<div class="alerts">${cards.join('')}</div>` : ''}
   <div class="section-h"><h3>امروز</h3><button class="xs faint" data-tab="food">جزئیات ‹</button></div>
   <div class="card rings">
@@ -2758,15 +2896,15 @@ function renderPlan() {
   const t = today(), curW = clamp(weekOfDate(t), 1, TOTAL_WEEKS);
   let body = '';
   if (UI.planSeg === 'weeks') {
-    body = `<div class="note" style="margin-top:12px">دو دورهٔ ۶ هفته‌ای. هر دوره ۵ هفته شدت بالا می‌ره (<bdi class="ltr">RIR ۳ تا ۰</bdi>) و هفتهٔ ششم ریکاوریه. روزها: ${PATTERNS[S.pattern].label}.</div><div class="stack" style="margin-top:12px">`;
+    body = `<div class="note" style="margin-top:12px">دو دورهٔ ۶ هفته‌ای. هر دوره ۵ هفته شدت بالا می‌ره (از <bdi class="ltr">RIR 3</bdi> تا <bdi class="ltr">RIR 0</bdi>) و هفتهٔ ششم ریکاوریه. روزها: ${PATTERNS[S.pattern].label}.</div><div class="stack" style="margin-top:12px">`;
     for (let w = 1; w <= TOTAL_WEEKS; w++) { const c = wcfg(w);
       body += `<div class="wk ${c.deload ? 'dl' : ''} ${w === curW ? 'now' : ''}"><div class="wk-h"><b>هفتهٔ ${fa(w)} · ${c.name}</b><span class="chip ${c.deload ? 'bl' : w === curW ? 'ac' : ''}">${w === curW ? 'این هفته' : 'RIR ' + c.rir}</span></div><div class="wk-g">`;
       SESSIONS.forEach((ss, s) => { const d = sessDate(w, s), done = S.sessions[sk(w, s)]?.done;
-        body += `<button class="wk-c ${done ? 'done' : ''} ${d === t ? 'today' : ''}" data-go="${w}-${s}"><b>${ss.code}${done ? ' ✓' : ''}</b><span>${fDate(d, {weekday:'short', day:'numeric', month:'short'})}</span></button>`; });
+        body += `<button class="wk-c ${done ? 'done' : ''} ${d === t ? 'today' : ''}" data-go="${w}-${s}"><b>${ss.code}${done ? ' ✓' : ''}</b><span>${fDate(d, {weekday:'short', day:'numeric'})}</span></button>`; });
       body += '</div></div>'; }
     body += '</div>';
   } else if (UI.planSeg === 'coach') body = `<div id="tab-coach" class="guide" style="margin-top:12px"></div>`;
-  else body = `<div class="section-h"><h3>ظاهر</h3></div>${segc('theme', [['system', 'مثل گوشی'], ['dark', 'تیره'], ['light', 'روشن']], S.theme || 'system')}
+  else body = `<div class="section-h"><h3>رنگ‌بندی</h3></div>${palPicker()}<div class="section-h"><h3>ظاهر</h3></div>${segc('theme', [['system', 'مثل گوشی'], ['dark', 'تیره'], ['light', 'روشن']], S.theme || 'system')}
     <div class="section-h"><h3>تمرین</h3></div>
     <div class="group">
       <label class="row"><span class="lbl"><b>تایمر خودکار بعد از هر ست</b></span><input type="checkbox" class="sw" id="swAuto" ${S.autoTimer ? 'checked' : ''}></label>
@@ -3167,7 +3305,7 @@ function backupSheet() {
 }
 
 /* ---------- app version + one-tap refresh (clears caches and the service worker, keeps all data) ---------- */
-const APP_VER = '۳٫۵';
+const APP_VER = '۳٫۶';
 async function hardRefresh() {
   toast('در حال به‌روزرسانی...');
   try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
@@ -3244,13 +3382,52 @@ const emptyArt = () => ART.empty ? `<img src="${ART.empty}" alt="" onload="this.
 const shieldArt = col => ART.backup ? `<img class="art-s" src="${ART.backup}" alt="" style="box-shadow:0 0 0 3px ${col}" onload="this.classList.add('in')" onerror="this.remove()">` : `<svg class="svg-art s" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="22" fill="#1f2329"/><path d="M36 14 55 21v14c0 11-8 19-19 23-11-4-19-12-19-23V21z" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round"/><path d="m28 36 6 6 11-12" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const banner = (k, title, sub, extra) => `<section class="pg-banner v-${k}">${artImg(k)}<div class="pgb-t"><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}${extra || ''}</div></section>`;
 
+/* ---------- v3.6: dot separators, readiness auto-start, palettes ---------- */
+/* The Persian zero is a dot, so a dot separator next to a number reads as one more digit
+   ("۳ · روز" looked like "۳۰ روز"). Every middle dot in the UI becomes a thin tick. */
+(function () {
+  const SKIP = {SCRIPT:1, STYLE:1, TEXTAREA:1, INPUT:1, SELECT:1};
+  const DIG = {'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٫':'.','٬':',','٪':'%'};
+  const latin = s => s.replace(/[۰-۹٫٬٪]/g, c => DIG[c]);
+  const NEEDS = /[·۰-۹٫٬٪]/;
+  const sepNode = n => {
+    if (!n.parentNode || SKIP[n.parentNode.nodeName] || !NEEDS.test(n.nodeValue)) return;
+    const val = latin(n.nodeValue);
+    if (n.parentNode.nodeName === 'OPTION') { n.nodeValue = val.replace(/\s*·\s*/g, '، '); return; }
+    if (val.indexOf('·') < 0) { if (val !== n.nodeValue) n.nodeValue = val; return; }
+    const parts = val.split(/\s*·\s*/), f = document.createDocumentFragment();
+    parts.forEach((p, i) => { if (i) { const s = document.createElement('i'); s.className = 'sep'; s.setAttribute('aria-hidden', 'true'); f.appendChild(s); } if (p) f.appendChild(document.createTextNode(p)); });
+    n.parentNode.replaceChild(f, n);
+  };
+  const attrs = root => { if (root.nodeType !== 1) return; (root.matches('[placeholder]') ? [root] : []).concat([...root.querySelectorAll('[placeholder]')]).forEach(e => { const v = e.getAttribute('placeholder'); if (NEEDS.test(v)) e.setAttribute('placeholder', latin(v)); }); };
+  const scan = root => {
+    if (root.nodeType === 3) return sepNode(root);
+    if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
+    attrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [];
+    while (w.nextNode()) if (NEEDS.test(w.currentNode.nodeValue)) list.push(w.currentNode);
+    list.forEach(sepNode);
+  };
+  new MutationObserver(ms => ms.forEach(m => { if (m.type === 'characterData') sepNode(m.target); else m.addedNodes.forEach(scan); }))
+    .observe(document.body, {childList:true, subtree:true, characterData:true});
+  scan(document.body);
+})();
+/* three answers in the readiness sheet start the session by themselves */
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-rv]') || !e.target.closest('#sheetRoot')) return;
+  const r = S.ready[sk(UI.week, UI.s)] || {};
+  if (['sleep', 'sore', 'energy'].every(k => r[k])) setTimeout(() => { const g = document.querySelector('#sheetRoot [data-act="go"]'); if (g) g.click(); }, 420);
+});
+
 
 /* ---------- MAIN ---------- */
 const TITLES = {dash:'', today:'تمرین', progress:'پیشرفت', plan:'برنامه', food:'تغذیه'};
+const PALS = [['ember', 'فولاد', '#0a0b0d', '#ff6a3d', '#5b9dff'], ['ocean', 'اقیانوس', '#060a12', '#38bdf8', '#a78bfa'], ['emerald', 'زمرد', '#07100c', '#a3e635', '#38bdf8']];
+const palPicker = () => `<div class="pals">${PALS.map(([k, n, bg, a, b]) => `<button class="pal ${(S.palette || 'ocean') === k ? 'on' : ''}" data-pal="${k}"><span class="pal-sw" style="background:${bg}"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${a}"></i></span>${n}</button>`).join('')}</div>`;
 function applyTheme() {
   const sys = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark', th = S.theme === 'dark' || S.theme === 'light' ? S.theme : sys;
-  document.documentElement.dataset.theme = th;
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th === 'light' ? '#f2f0eb' : '#0a0b0d';
+  document.documentElement.dataset.theme = th; document.documentElement.dataset.palette = S.palette || 'ocean';
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || (th === 'light' ? '#f2f0eb' : '#0a0b0d');
 }
 function greet() { const h = new Date().getHours(); return h < 5 ? 'شب بخیر' : h < 12 ? 'صبح بخیر' : h < 17 ? 'روز بخیر' : 'عصر بخیر'; }
 let lastTab = null;
@@ -3279,9 +3456,11 @@ const inSheet = el => !!el.closest('#sheetRoot');
 
 /* runs before the shared handler; anything handled here stops there */
 window.addEventListener('click', async e => {
-  const el = e.target.closest('[data-cf],[data-veil],[data-close],[data-act],[data-t],[data-fstep],[data-fi],[data-fex],[data-fopen],[data-frir],[data-ftag],[data-fswap],[data-seg],[data-week],[data-tab],[data-padd],[data-pundo],[data-wadd],[data-supp],[data-supp-all],[data-day],[data-v]');
+  const el = e.target.closest('[data-cf],[data-veil],[data-close],[data-act],[data-t],[data-fstep],[data-fi],[data-fex],[data-fopen],[data-frir],[data-ftag],[data-fswap],[data-seg],[data-week],[data-tab],[data-padd],[data-pundo],[data-wadd],[data-supp],[data-supp-all],[data-supp-due],[data-pal],[data-day],[data-v]');
   if (!el) return;
   const stop = () => { e.stopPropagation(); e.preventDefault(); };
+  if (el.dataset.pal) { stop(); S.palette = el.dataset.pal; touchState(); haptic(8); render(); return; }
+  if (el.dataset.suppDue) { stop(); const d = el.dataset.sdate || today(), x = getIntake(d); el.dataset.suppDue.split(',').forEach(k => { if (!x.supps[k]) { x.supps[k] = true; if (k === 'crea') S.daily[d] = Object.assign({}, S.daily[d], {crea:true}); } }); touchState(); haptic(8); render(); return; }
   if (el.dataset.v !== undefined) { stop(); v32(el.dataset.v, el); return; }
   if (el.dataset.day) { stop(); const nd = addDays(UI.logDate || today(), +el.dataset.day); if (nd > today()) return; UI.logDate = nd; haptic(5); render(); return; }
   { const d = el.dataset; UI.bump = inSheet(el) ? null : d.supp ? `[data-supp="${d.supp}"]` : d.wadd ? `[data-wadd="${d.wadd}"]` : d.padd ? `[data-padd="${d.padd}"]` : null; if (UI.bump) setTimeout(() => { UI.bump = null; }, 0); }
@@ -3301,7 +3480,8 @@ window.addEventListener('click', async e => {
   if (el.dataset.fopen) { stop(); openFocus(el.dataset.fopen); return; }
   if (el.dataset.fi !== undefined) { stop(); UI.f.i = +el.dataset.fi; UI.f.d = null; UI.f.dk = ''; renderFocus(); haptic(5); return; }
   if (el.dataset.fex) { stop(); UI.f.ex = el.dataset.fex; UI.f.i = null; UI.f.d = null; UI.f.view = 'set'; renderFocus(); return; }
-  if (el.dataset.frir !== undefined) { stop(); const L = UI.f.last, rows = L && S.logs[sk(UI.week, UI.s)]?.[L.ex]; if (rows && rows[L.i]) { rows[L.i].rir = +el.dataset.frir; touchLog(sk(UI.week, UI.s)); el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); haptic(6); applyNudge(L, +el.dataset.frir); renderFocus(); } return; }
+  if (el.dataset.frir !== undefined) { stop(); const L = UI.f.last, rows = L && S.logs[sk(UI.week, UI.s)]?.[L.ex]; if (rows && rows[L.i]) { rows[L.i].rir = +el.dataset.frir; touchLog(sk(UI.week, UI.s)); el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); haptic(6); applyNudge(L, +el.dataset.frir);
+    const slot = $('nudgeSlot'), rn = $('restNext'); if (slot) slot.innerHTML = nudgeHtml(); if (rn) rn.outerHTML = restNextHtml(UI.week, UI.s, findEx(UI.f.ex)); } return; }
   if (el.dataset.ftag) { stop(); const key = sk(UI.week, UI.s), ta = $('sessNote'), cur = (ta ? ta.value : S.notes[key] || '').trim(); const v = cur.includes(el.dataset.ftag) ? cur : (cur ? cur + ' · ' : '') + el.dataset.ftag; S.notes[key] = v.slice(0, 500); if (ta) ta.value = S.notes[key]; el.classList.add('ac'); touchState(); return; }
   if (el.dataset.fswap !== undefined) { stop(); const k = `w${UI.week}-${UI.f.ex}`; if (el.dataset.fswap) S.swaps[k] = el.dataset.fswap; else delete S.swaps[k]; touchState(); closeSheet(); render(); toast('حرکت این هفته عوض شد.'); return; }
   if ((el.dataset.padd || el.dataset.pundo) && inSheet(el)) { stop(); if (el.dataset.padd) addProtein(el.dataset.pdate || today(), +el.dataset.padd, el.dataset.plbl); else undoProtein(el.dataset.pundo); const x = getIntake(today()); closeSheet(); if (el.dataset.padd && x.prot < nutrition().prot) toast(`+${fa(+el.dataset.padd)} گرم · مجموع ${fa(x.prot)} از ${fa(nutrition().prot)}`); return; }
@@ -3310,7 +3490,7 @@ window.addEventListener('click', async e => {
   const act = el.dataset.act; if (!act) return;
   const key = sk(UI.week, UI.s);
   const H = {
-    'start': () => { if (S.sessions[key]?.done && !UI.active) { openFocus(SESSIONS[UI.s].ex[0].id); return; } if (UI.active) openFocus(); else readinessSheet(); },
+    'start': () => { if (S.sessions[key]?.done && !UI.active) { openFocus(SESSIONS[UI.s].ex[0].id); return; } if (UI.active) openFocus(); else if (S.ready[key] && Object.keys(S.ready[key]).length) H.go(); else readinessSheet(); },
     'go': () => { closeSheet(); if (UI.tab !== 'today') { UI.tab = 'today'; try { localStorage.setItem(LSKEY + '-tab', 'today'); } catch (er) {} } UI.startedAt = UI.startedAt || Date.now(); render(); openFocus(); },
     'open-today': () => setTab('today'),
     'cap': () => { if (UI.active) openFocus(); else timerSheet(); },
