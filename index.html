@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="پولاد">
-<meta name="theme-color" content="#060a12">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -811,6 +811,183 @@ body{overflow-x:clip;-webkit-touch-callout:none}
 .fc-v small{font-size:11px;color:var(--ink3)}
 .fc>strong{font-size:22px;color:var(--ink3)}
 
+/* ===== GM layer (v3.9): palette «مس», dot grid, dock with centre play button, new screens ===== */
+:root[data-palette="copper"]{--bg:#0a0a0a;--bg2:#121212;--card:#1a1a1a;--card2:#232323;--card3:#2e2e2e;--line:#ffffff0d;--line2:#ffffff18;--ink:#f6f3ef;--ink2:#a8a39c;--ink3:#6e6a65;
+  --accent:#d9a184;--accent2:#e8bda4;--accent-soft:#d9a18424;--accent-ink:#1c1008;--blue:#7fa8c9;--blue-soft:#7fa8c924;--green:#8fa377;--green-soft:#8fa37726;--gold:#e0b15a;--gold-soft:#e0b15a24;--red:#e5674c;--red-soft:#e5674c24;--glass:#121212e6;--sep:#ffffff14}
+:root[data-palette="copper"][data-theme="light"]{--bg:#f7f4f0;--bg2:#ece7e1;--card:#ffffff;--card2:#f3eee8;--card3:#e5dfd7;--line:#0000000c;--line2:#00000018;--ink:#1a1713;--ink2:#5f574f;--ink3:#8a8179;
+  --accent:#a2714f;--accent2:#b98f72;--accent-soft:#a2714f1a;--accent-ink:#ffffff;--blue:#3268a0;--blue-soft:#3268a014;--green:#3d7a52;--green-soft:#3d7a5217;--gold:#9a6a12;--gold-soft:#9a6a1217;--red:#c0392b;--red-soft:#c0392b14;--glass:#ffffffe6;--sep:#00000012}
+:root[data-palette="copper"] body{background-image:radial-gradient(circle at 1px 1px,#ffffff15 1.1px,transparent 1.5px);background-size:26px 26px;background-attachment:fixed}
+:root[data-palette="copper"][data-theme="light"] body{background-image:radial-gradient(circle at 1px 1px,#00000012 1.1px,transparent 1.5px)}
+:root[data-palette="copper"] .btn-shine,:root[data-palette="copper"] .btn.primary{color:var(--accent-ink)}
+:root[data-palette="copper"] .card,:root[data-palette="copper"] .group,:root[data-palette="copper"] .tile{border-color:transparent}
+:root[data-palette="copper"] .card{border-radius:28px}
+.top h1{font-size:30px;letter-spacing:-.4px}
+.top .kick{display:block;font-size:11px;letter-spacing:.14em;color:var(--ink3);font-weight:800;margin-bottom:-2px}
+.top .strk{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:20px;background:var(--card);color:var(--ink);font-weight:800;font-size:15px}
+.top .strk svg{width:16px;height:16px;color:var(--accent)}
+
+/* dock: 5 slots, raised play button in the middle */
+.dock-in{grid-template-columns:repeat(5,1fr)}
+.dock button.play{display:grid;place-items:center;padding:0;color:var(--accent-ink)}
+.dock button.play .pb{width:58px;height:58px;margin-top:-22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 55%,#000),0 14px 28px #0008;transition:transform .25s var(--spring),box-shadow .25s}
+.dock button.play .pb svg{width:26px;height:26px;color:var(--accent-ink)}
+.dock button.play:active .pb{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 55%,#000),0 8px 18px #0008}
+.dock button.play span:not(.pb){display:none}
+.dock button.play.on .pb{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
+.dock button.play .live{top:2px;left:calc(50% + 16px)}
+.dock{overflow:visible}
+
+/* home */
+.wstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:14px 8px 12px;border-radius:28px;background:var(--card);border:0;margin-top:12px}
+.wd{display:grid;justify-items:center;gap:8px;padding:0;border:0;background:none;border-radius:0;color:var(--ink3);font-size:11.5px;font-weight:700}
+.wd small{font-size:11.5px;color:var(--ink3)}
+.wd .wc{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--ink3);font-size:13px;font-weight:800;border:2px solid transparent}
+.wd .wc svg{width:18px;height:18px}
+.wd.train .wc{background:var(--card3);color:var(--ink)}
+.wd.done .wc{background:var(--ink);color:var(--bg)}
+.wd.miss .wc{background:var(--red-soft);color:var(--red)}
+.wd.rest .wc{background:var(--card2);color:var(--green)}
+.wd.today{background:none;border:0}
+.wd.today small{color:var(--ink);font-weight:800}
+.wd.today .wc{border-color:var(--accent)}
+.wd.done.today .wc{border-color:var(--accent)}
+.wd:disabled{opacity:1}
+.hero-card{border-radius:32px;border:0}
+.hero-card::before{width:300px;height:300px;left:-110px;top:-120px;background:radial-gradient(circle,#d9a18433,transparent 68%)}
+.gwk{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:center;padding:18px 20px}
+.gwk-s span{display:block;font-size:11px;letter-spacing:.06em;color:var(--ink3);font-weight:700}
+.gwk-s strong{display:block;font-size:24px;font-weight:800;line-height:1.35}
+.gwk-r{display:grid;justify-items:center;gap:4px}
+.gwk-r svg{width:54px;height:54px;transform:rotate(-90deg)}
+.gwk-r em{font-style:normal;font-size:11px;color:var(--ink2);white-space:nowrap}
+.groutes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gfold{position:relative;border-radius:26px;background:var(--card);padding:14px 12px 12px;overflow:hidden}
+.gfold-top{position:relative;height:58px;margin:0 6px}
+.gfold-top i{position:absolute;left:0;right:0;bottom:-22px;height:64px;border-radius:14px;background:var(--p);opacity:.95}
+.gfold-top i:nth-child(1){transform:translateY(-14px) scale(.9);opacity:.5}
+.gfold-top i:nth-child(2){transform:translateY(-7px) scale(.95);opacity:.75}
+.gfold-card{position:relative;display:grid;gap:3px;width:100%;margin-top:-6px;padding:12px 12px 10px;border-radius:20px;background:var(--card3);text-align:right;transition:transform .2s var(--ease)}
+.gfold-card:active{transform:scale(.97)}
+.gfold-card b{font-size:15px;font-weight:800}
+.gfold-card span{font-size:11.5px;color:var(--ink2);line-height:1.5}
+.gfold-card em{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:12px;font-weight:800;color:var(--accent);margin-top:2px}
+.gfold-card em svg{width:13px;height:13px}
+
+/* progress */
+.gtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gtile{position:relative;overflow:hidden;min-height:150px;border-radius:26px;background:var(--card);padding:14px 16px 12px;display:grid;align-content:start;gap:2px}
+.gtile>span{font-size:11px;letter-spacing:.04em;color:var(--ink3);font-weight:800;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gtile>span b{font-size:11px;font-weight:800}
+.gtile>span b.up{color:var(--green)} .gtile>span b.dn{color:var(--red)}
+.gtile strong{font-size:30px;font-weight:800;line-height:1.3}
+.gtile strong small{font-size:13px;color:var(--ink2);font-weight:600}
+.gtile em{font-style:normal;font-size:11.5px;color:var(--ink3)}
+.gline{position:absolute;left:10px;right:10px;bottom:8px;width:calc(100% - 20px);height:48px}
+.ghm{margin-top:10px;padding:16px}
+.ghm-h{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.06em;color:var(--ink3);font-weight:800;margin-bottom:12px}
+.ghm-leg{display:flex;gap:3px}
+.ghm-leg .hmc{width:11px;height:11px;border-radius:3px}
+.ghm-g{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(var(--wk),1fr);gap:4px}
+.hmc{display:block;aspect-ratio:1;border-radius:6px;background:var(--card2)}
+.hmc.l1{background:color-mix(in srgb,var(--accent) 38%,var(--card2))}
+.hmc.l2{background:color-mix(in srgb,var(--accent) 62%,var(--card2))}
+.hmc.l3{background:color-mix(in srgb,var(--accent) 84%,var(--card2))}
+.hmc.l4{background:var(--accent2)}
+.hmc.fu{opacity:.35}
+.hmc.td{outline:2px solid var(--ink);outline-offset:1px}
+.ghm-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;font-size:13px;font-weight:700}
+.ghm-f svg{width:15px;height:15px;color:var(--accent);margin-left:5px;vertical-align:-2px}
+
+/* library */
+.gl-sub{font-size:13px;color:var(--ink2);margin:0 4px 10px}
+.gl-search{display:flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:26px;background:var(--card);color:var(--ink3)}
+.gl-search svg{width:19px;height:19px}
+.gl-search input{border:0;background:none;padding:0;height:100%;font-size:16px;color:var(--ink);border-radius:0}
+.gl-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.gl-chips::-webkit-scrollbar{display:none}
+.gchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 16px;border-radius:19px;background:var(--card);font-size:13.5px;font-weight:700;color:var(--ink2);transition:background .2s,color .2s,transform .15s var(--ease)}
+.gchip:active{transform:scale(.95)}
+.gchip.on{background:var(--ink);color:var(--bg)}
+.gchip svg{width:14px;height:14px}
+.gl-h{display:flex;gap:8px;align-items:center;margin:18px 6px 8px;font-size:11.5px;letter-spacing:.08em;font-weight:800;color:var(--ink3)}
+.gl-h b{color:var(--ink);font-size:12px}
+.gl-g{border-radius:26px;padding:4px 0}
+.gl-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;min-height:76px}
+.gl-row+.gl-row{border-top:1px solid var(--line)}
+.gl-th{flex:0 0 auto;width:56px;height:56px;border-radius:16px;background:var(--card2);display:grid;place-items:center;color:var(--ink);overflow:hidden}
+.gl-th .gart{width:100%;height:100%;opacity:0;transition:opacity .35s}
+.gl-th.in .gart{opacity:.95}
+.gl-t{flex:1;min-width:0;display:grid;gap:2px}
+.gl-t b{font-size:15px;line-height:1.5}
+.gl-t span{font-size:12px;color:var(--ink3);display:flex;gap:8px;align-items:center}
+.gl-pl{font-style:normal;font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:9px}
+.gl-star{width:36px;height:36px;display:grid;place-items:center;color:var(--ink3);flex:0 0 auto;border-radius:50%}
+.gl-star svg{width:21px;height:21px}
+.gl-star.on{color:var(--accent)}
+.gl-star.big{background:var(--card2);width:42px;height:42px}
+.gart{display:block;width:100%;height:100%}
+.gx-art{height:220px;border-radius:24px;background:var(--card2);color:var(--ink);display:grid;place-items:center;overflow:hidden;margin:6px 0 14px}
+.gx-art .gart{width:auto;height:100%;max-width:100%}
+.gx-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gx-head h3{font-size:20px;line-height:1.5}
+.gx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.gx-next,.gx-pr{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:12px 14px;border-radius:20px;background:var(--card2);margin-top:8px}
+.gx-next span,.gx-pr span{font-size:12px;color:var(--ink3);font-weight:700;display:flex;gap:6px;align-items:center}
+.gx-next span svg,.gx-pr span svg{width:15px;height:15px;color:var(--accent)}
+.gx-next b,.gx-pr b{font-size:21px;font-weight:800}
+.gx-next p{grid-column:1/-1;font-size:12.5px;color:var(--ink2)}
+.gx-pr em{grid-column:1/-1;font-style:normal;font-size:12px;color:var(--ink3)}
+.gx-sec{margin-top:16px}
+.gx-sec h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;color:var(--ink3);font-weight:800}
+.gx-sec p{margin:0 0 6px;font-size:14px;color:var(--ink);line-height:1.8}
+.gx-sec p.faint{color:var(--ink3);font-size:13px}
+.gx-hist div{display:grid;grid-template-columns:70px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.gx-hist div:first-child{border-top:0}
+
+/* profile */
+.gme{position:relative;padding:92px 4px 0;margin-top:-4px}
+.gme-cover{position:absolute;inset:0 0 auto;height:130px;border-radius:30px;background:radial-gradient(circle at 18% 30%,#d9a18455,transparent 55%),radial-gradient(circle at 85% 70%,#7fa8c933,transparent 55%),var(--card);overflow:hidden}
+.gme-av{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:36px;font-weight:800;border:4px solid var(--bg);margin-top:0}
+.gme-gear{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;background:#0006;color:#fff;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gme-gear svg{width:19px;height:19px}
+.gme-av svg{width:40px;height:40px}
+.gme h2{font-size:26px;font-weight:800;margin-top:8px}
+.gme p{font-size:13px;color:var(--ink2)}
+.gme-chips{display:flex;gap:8px;overflow-x:auto;margin:14px -2px 14px;padding:0 2px;scrollbar-width:none}
+.gme-chips::-webkit-scrollbar{display:none}
+.gme-chips span{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:22px;background:var(--card);font-size:13.5px;color:var(--ink2);white-space:nowrap}
+.gme-chips span b{color:var(--ink);font-size:15px}
+.gme-chips svg{width:16px;height:16px;color:var(--ink2)}
+.gmed-card{padding:12px}
+.gmed-row{display:flex;gap:6px;overflow-x:auto;padding:14px 8px;border-radius:22px;background:var(--bg2);scrollbar-width:none}
+.gmed-row::-webkit-scrollbar{display:none}
+.gmed{flex:0 0 auto;width:78px;display:grid;justify-items:center;gap:6px;text-align:center}
+.gmed b{font-size:11.5px;color:var(--ink2);line-height:1.4}
+.gmed span:not(.hexm):not(.hexi){font-size:10.5px;color:var(--ink3)}
+.gmed.on b{color:var(--ink)}
+.gmed-f{display:flex;justify-content:space-between;align-items:center;padding:12px 8px 0;font-size:16px}
+.gmed-f .faint{font-size:14px;margin-right:4px}
+.gmed-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;margin:14px 0}
+.gmed-g .gmed{width:auto}
+.hexm{position:relative;width:60px;height:68px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--card3);color:var(--ink3);opacity:.7}
+.hexm .hexi{position:relative;width:46px;height:52px;clip-path:inherit;display:grid;place-items:center;background:var(--card2)}
+.hexm .hexi svg{width:22px;height:22px}
+.hexm.on{opacity:1;background:linear-gradient(145deg,#f6d9bd,#b98f72);color:#5a3820}
+.hexm.on .hexi{background:linear-gradient(145deg,#f2cdb0,#d9a184)}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:18px;background:var(--card2);font-size:13px;font-weight:800;color:var(--ink)}
+.gh-list{margin-top:12px}
+.gh-v{text-align:left;display:grid;justify-items:end}
+.gh-v span{font-size:12px;color:var(--ink3)}
+.gabout p{margin:10px 0;font-size:14px;line-height:1.9}
+.gabout .faint{color:var(--ink3);font-size:12.5px}
+
+/* focus mode: the drawing only lives in the empty gap (never changes the layout); JS hides it when the gap is small */
+.f-fill{position:relative;min-height:0}
+.f-art{position:absolute;inset:4px 0;color:var(--ink);opacity:.9;display:grid;place-items:center;pointer-events:none}
+.f-art .gart{width:100%;height:100%}
+.f-art:empty{display:none}
+.pals{grid-template-columns:repeat(2,minmax(0,1fr))}
+
 </style>
 </head>
 <body>
@@ -840,10 +1017,10 @@ body{overflow-x:clip;-webkit-touch-callout:none}
 <nav class="dock" aria-label="منو"><div class="dock-in" id="dock">
   <span class="lens" id="lens"></span>
   <button data-tab="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>خانه</span></button>
-  <button data-tab="food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0zM9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg><span>سلامت</span></button>
-  <button data-tab="today" class="lift"><i class="live" id="liveDot" hidden></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6v12M17.5 6v12M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>تمرین</span></button>
   <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l4-5 3 3 5-7"/></svg><span>پیشرفت</span></button>
-  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>برنامه</span></button>
+  <button data-tab="today" class="lift play" aria-label="تمرین"><i class="live" id="liveDot" hidden></i><span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span>تمرین</span></button>
+  <button data-tab="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6.5 6v12M17.5 6v12M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg><span>حرکت‌ها</span></button>
+  <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>من</span></button>
 </div></nav>
 
 <section class="focus" id="focus" hidden aria-label="حالت تمرکز تمرین"></section>
@@ -2416,6 +2593,7 @@ function focusTop(w, s, ex) {
    and the body animates only when the screen really changed (not on timer ticks or nudges) */
 function focusAfter(rkey) {
   const el = $('focus'), changed = UI.f.rk !== rkey, kind = UI.f.anim || 'rise';
+  gFocusArt();
   UI.f.rk = rkey; UI.f.anim = null;
   el.querySelectorAll('.fseg i[data-fs]').forEach(i => {
     const id = i.dataset.fs, to = +i.dataset.p, from = FSEG[id] === undefined ? to : FSEG[id]; FSEG[id] = to;
@@ -2465,7 +2643,7 @@ function renderFocus() {
     <div class="f-ex"><h2>${esc(nm.n)}</h2>${nm.en ? `<span class="en">${esc(nm.en)}</span>` : ''}</div>
     <div class="fchips">${chips}</div>
     <div class="spills">${pills}</div>
-    <div class="f-fill"></div>
+    <div class="f-fill"><div class="f-art" data-fart="${gArtKeyFor(ex.id) || ''}"></div></div>
     <div class="f-info">${ghost}${warm}</div>
     <div class="bigs">
       <div class="bst"><label><span>${ex.assist ? 'کمک دستگاه (کیلو)، کمتر یعنی قوی‌تر' : 'وزنه (کیلو)'}</span><span>گام ${fd(ex.step || 2.5)}</span></label>
@@ -2668,9 +2846,10 @@ function placeThumbs(animate) {
   });
 }
 function updateDock(animate) {
-  const on = document.querySelector(`.dock [data-tab="${UI.tab}"]`), lens = $('lens');
-  document.querySelectorAll('.dock [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === UI.tab));
-  if (on) { if (!animate) lens.style.transition = 'none'; lens.style.width = on.offsetWidth + 'px'; lens.style.transform = `translateX(${on.offsetLeft}px)`; lens.style.background = UI.tab === 'today' ? 'var(--accent-soft)' : ''; if (!animate) { void lens.offsetWidth; lens.style.transition = ''; } }
+  const dt = (UI.tab === 'food' || UI.tab === 'plan') ? 'me' : UI.tab;
+  const on = document.querySelector(`.dock [data-tab="${dt}"]`), lens = $('lens');
+  document.querySelectorAll('.dock [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === dt));
+  if (on) { if (!animate) lens.style.transition = 'none'; lens.style.width = on.offsetWidth + 'px'; lens.style.transform = `translateX(${on.offsetLeft}px)`; lens.style.opacity = dt === 'today' ? '0' : '1'; lens.style.background = ''; if (!animate) { void lens.offsetWidth; lens.style.transition = ''; } }
   $('liveDot').hidden = !UI.active;
 }
 
@@ -2712,7 +2891,7 @@ function settle(same) {
   if (!same && !calm) root.querySelectorAll('.cal .cc').forEach((c, i) => { c.classList.add('enter'); c.style.setProperty('--i', ((i % 13) * 18 + Math.floor(i / 13) * 12) + 'ms'); });
   if (UI.bump) { const t = document.querySelector(UI.bump); UI.bump = null; if (t && !calm) { t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); } }
 }
-const TABS = ['dash', 'food', 'today', 'progress', 'plan'];
+const TABS = ['dash', 'progress', 'today', 'lib', 'me', 'food', 'plan'];
 addEventListener('scroll', () => { const t = document.querySelector('.top'); if (t) t.classList.toggle('scrolled', scrollY > 6); }, {passive:true});
 
 /* ---------- HOME ---------- */
@@ -2723,7 +2902,7 @@ function weekStrip() {
     const d = addDays(start, k); let hit = null;
     for (let w = Math.max(1, curW - 1); w <= Math.min(TOTAL_WEEKS, curW + 1) && !hit; w++) for (let q = 0; q < 4; q++) if (sessDate(w, q) === d) { hit = {w, s:q}; break; }
     const done = hit && S.sessions[sk(hit.w, hit.s)]?.done, miss = hit && !done && d < t;
-    h += `<button class="wd ${d === t ? 'today' : ''} ${hit ? 'train' : ''} ${done ? 'done' : ''} ${miss ? 'miss' : ''}" ${hit ? `data-go="${hit.w}-${hit.s}"` : 'disabled'}><small>${fDate(d, {weekday:'short'})}</small><b>${fDate(d, {day:'numeric'})}</b><i>${hit ? (done ? '✓' : SESSIONS[hit.s].code) : ''}</i></button>`;
+    h += `<button class="wd ${d === t ? 'today' : ''} ${hit ? 'train' : 'rest'} ${done ? 'done' : ''} ${miss ? 'miss' : ''}" ${hit ? `data-go="${hit.w}-${hit.s}"` : 'disabled'}><small>${fDate(d, {weekday:'short'})}</small><span class="wc">${hit ? (done ? IC.check : SESSIONS[hit.s].code) : (typeof GI !== 'undefined' ? GI.bed : '')}</span></button>`;
   }
   return `<div class="wstrip">${h}</div>`;
 }
@@ -2757,6 +2936,7 @@ function renderDash() {
   ${weekStrip()}
   ${bkHtml}
   ${cards.length ? `<div class="alerts">${cards.join('')}</div>` : ''}
+  ${gWeekCard()}${gRoutines()}
   <div class="section-h"><h3>امروز</h3><button class="xs faint" data-tab="food">جزئیات ‹</button></div>
   <div class="card rings">
     ${ringSvg([{pct:(x.prot || 0) / n.prot, color:'var(--accent)'}, {pct:(x.water || 0) / 3000, color:'var(--blue)'}, {pct:sup / SUPPS.length, color:'var(--green)'}])}
@@ -2914,8 +3094,8 @@ function renderProgress() {
   for (let w = 1; w <= TOTAL_WEEKS; w++) { const r = doneRows(S.logs[sk(w, 2)]?.[pull.id]); if (r.length) pullRows.push({w, v:Math.min(...r.map(x => num(x.w)))}); }
   const ws = Object.keys(tonW).map(Number).sort((a, b) => a - b), mx = Math.max(1, ...ws.map(w => tonW[w]));
   $('view').innerHTML = `<div class="stagger">
-  ${banner('progress', 'مسیر پیشرفت', sessDone ? `${fa(sessDone)} جلسه · ${fa(sets)} ست ثبت شده` : 'بعد از اولین جلسه اینجا پر می‌شه')}
-  <div class="bento">
+  ${gProgressTop()}
+  <div class="bento" style="margin-top:10px">
     <div class="tile"><span>جلسات</span><strong class="num">${sessDone ? fa(sessDone) : '–'}</strong><em>از ${fa(TOTAL_WEEKS * 4)} جلسه${sessDone ? ` · ${fa(Math.round(sessDone / (TOTAL_WEEKS * 4) * 100))}٪` : ''}</em></div>
     <div class="tile"><span>ست‌ها</span><strong class="num">${sets ? fa(sets) : '–'}</strong><em>${sets ? `${fa((ton / 1000).toFixed(1))} تن جابه‌جا` : 'بعد از اولین جلسه'}</em></div>
     <div class="tile"><span>تغییر وزن</span><strong class="num">${first && last && wPts.length > 1 && Math.abs(last.y - first.y) >= 0.05 ? sgn(+(last.y - first.y).toFixed(1)) : '–'}</strong><em>کیلو از شروع</em>${sparkSvg(wPts.map(p => p.y), 'var(--ink2)')}</div>
@@ -2923,8 +3103,7 @@ function renderProgress() {
   </div>
   <div class="section-h"><h3>نقشهٔ بدن · هفتهٔ ${fa(UI.week)}</h3><span class="xs faint">روی هر عضله بزن</span></div>
   <div class="card" id="bmBox">${renderBodyMap(vol)}</div>
-  <div class="section-h"><h3>پایبندی</h3><button class="xs faint" data-v="rv">مرور هفته ‹</button></div>
-  <div class="card">${calendarCard()}</div>
+  <details class="more"><summary>پایبندی به برنامهٔ ۱۲ هفته‌ای</summary><div style="padding:0 16px 16px">${calendarCard()}</div></details>
   <div class="section-h"><h3>بدن</h3><span class="xs faint" id="chNote">${notes[UI.chart]}</span></div>
   ${segc('chart', [['weight', 'وزن'], ['waist', 'کمر'], ['arm', 'بازو'], ['ratio', 'شانه/کمر']], UI.chart)}
   <div class="card" style="margin-top:8px" id="chBox">${enough[UI.chart] ? charts[UI.chart] : `<div class="chart-empty">${emptyArt()}<span>برای رسم نمودار حداقل دو ثبت لازم است.</span><button class="btn sm primary" data-act="m-sheet">${IC.plus}ثبت اندازه</button></div>`}</div>
@@ -3357,7 +3536,7 @@ function backupSheet() {
 }
 
 /* ---------- app version + one-tap refresh (clears caches and the service worker, keeps all data) ---------- */
-const APP_VER = '۳٫۸';
+const APP_VER = '۳٫۹';
 async function hardRefresh() {
   toast('در حال به‌روزرسانی...');
   try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
@@ -3701,14 +3880,263 @@ function bmRefresh(animate) {
   placeThumbs(!!animate);
 }
 
+const GLIB=[["smith-incline-bench-press","پرس بالاسینه اسمیت","Smith incline press","chest","اسمیت","a1"],["incline-dumbbell-press","پرس بالاسینه دمبل","Incline DB press","chest","دمبل",""],["incline-bench-press","پرس بالاسینه هالتر","Incline barbell press","chest","هالتر",""],["incline-chest-press-machine","پرس بالاسینه دستگاه","Incline machine press","chest","دستگاه",""],["machine-chest-press","پرس سینه دستگاه","Machine chest press","chest","دستگاه","c2"],["dumbbell-bench-press","پرس سینه دمبل","DB bench press","chest","دمبل",""],["bench-press","پرس سینه هالتر","Barbell bench press","chest","هالتر",""],["cable-fly","فلای سیم‌کش","Cable fly","chest","سیم‌کش",""],["incline-cable-fly","فلای شیب‌دار سیم‌کش","Incline cable fly","chest","سیم‌کش",""],["pec-deck","فلای دستگاه","Pec deck","chest","دستگاه",""],["push-up","شنا","Push-up","chest","وزن بدن",""],["chest-dip","دیپ پارالل","Dips","tri","وزن بدن","c7"],["assisted-dip","دیپ کمکی","Assisted dip","tri","دستگاه",""],["chest-supported-row","پارویی سینه‌تکیه","Chest-supported row","back","دستگاه","a2"],["close-grip-lat-pulldown","لت از جلو دست موازی","Neutral-grip pulldown","back","سیم‌کش","a3"],["lat-pulldown","لت از جلو","Lat pulldown","back","سیم‌کش",""],["wide-grip-lat-pulldown","لت از جلو دست باز","Wide-grip pulldown","back","سیم‌کش",""],["assisted-pull-up","بارفیکس کمکی دستگاه","Assisted pull-up","back","دستگاه","c1"],["pull-up","بارفیکس","Pull-up","back","وزن بدن",""],["chin-up","بارفیکس دست معکوس","Chin-up","back","وزن بدن",""],["negative-pull-up","بارفیکس منفی","Negative pull-up","back","وزن بدن",""],["single-arm-cable-row","زیربغل سیم‌کش تک‌دست","Single-arm cable row","back","سیم‌کش","c3"],["seated-row","قایقی نشسته","Seated cable row","back","سیم‌کش",""],["one-arm-dumbbell-row","پارویی دمبل تک‌دست","One-arm DB row","back","دمبل",""],["barbell-row","پارویی هالتر خم","Barbell row","back","هالتر",""],["t-bar-row","پارویی تی‌بار","T-bar row","back","هالتر",""],["straight-arm-pulldown","پول‌داون دست صاف","Straight-arm pulldown","back","سیم‌کش",""],["seated-dumbbell-press","پرس سرشانه دمبل نشسته","Seated DB shoulder press","front","دمبل","a4"],["machine-shoulder-press","پرس سرشانه دستگاه","Machine shoulder press","front","دستگاه",""],["overhead-press","پرس سرشانه هالتر","Overhead press","front","هالتر",""],["arnold-press","پرس آرنولد","Arnold press","front","دمبل",""],["cable-lateral-raise","نشر جانب سیم‌کش","Cable lateral raise","side","سیم‌کش","a5"],["lateral-raise","نشر جانب دمبل","DB lateral raise","side","دمبل","b6"],["machine-lateral-raise","نشر جانب دستگاه","Machine lateral raise","side","دستگاه",""],["reverse-pec-deck","فلای معکوس دستگاه","Reverse pec deck","rear","دستگاه","c5"],["face-pull","فیس‌پول","Face pull","rear","سیم‌کش",""],["rear-delt-fly","نشر خم دمبل","Rear-delt fly","rear","دمبل",""],["incline-dumbbell-curl","جلو بازو دمبل شیب‌دار","Incline DB curl","bi","دمبل","a6"],["bayesian-cable-curl","جلو بازو بیزین سیم‌کش","Bayesian cable curl","bi","سیم‌کش","c6"],["hammer-curl","جلو بازو چکشی","Hammer curl","bi","دمبل","c8"],["preacher-curl","جلو بازو لاری","Preacher curl","bi","هالتر EZ","d6"],["bicep-curl","جلو بازو دمبل","DB curl","bi","دمبل",""],["ez-bar-curl","جلو بازو EZ","EZ-bar curl","bi","هالتر EZ",""],["cable-curl","جلو بازو سیم‌کش","Cable curl","bi","سیم‌کش",""],["machine-biceps-curl","جلو بازو دستگاه","Machine biceps curl","bi","دستگاه",""],["overhead-tricep-extension","پشت بازو بالای سر","Overhead triceps extension","tri","سیم‌کش","a7"],["rope-tricep-pushdown","پشت بازو طناب سیم‌کش","Rope pushdown","tri","سیم‌کش","d7"],["tricep-pushdown","پشت بازو سیم‌کش میله","Triceps pushdown","tri","سیم‌کش",""],["skull-crusher","پشت بازو خوابیده","Skull crusher","tri","هالتر EZ",""],["close-grip-bench-press","پرس سینه دست جمع","Close-grip bench press","tri","هالتر",""],["hack-squat","هاک اسکوات","Hack squat","quad","دستگاه","b1"],["squat","اسکوات هالتر","Back squat","quad","هالتر","d1"],["leg-press","پرس پا","Leg press","quad","دستگاه","d2"],["smith-machine-squat","اسکوات اسمیت","Smith squat","quad","اسمیت",""],["goblet-squat","اسکوات گابلت","Goblet squat","quad","دمبل",""],["bulgarian-split-squat","اسکوات بلغاری","Bulgarian split squat","quad","دمبل",""],["walking-lunge","لانج قدم‌زنی","Walking lunge","quad","دمبل",""],["leg-extension","جلو ران دستگاه","Leg extension","quad","دستگاه","b3"],["romanian-deadlift","ددلیفت رومانیایی","Romanian deadlift","ham","هالتر","b2"],["dumbbell-romanian-deadlift","ددلیفت رومانیایی دمبل","DB Romanian deadlift","ham","دمبل",""],["seated-leg-curl","پشت ران نشسته","Seated leg curl","ham","دستگاه","b4"],["lying-leg-curl","پشت ران خوابیده","Lying leg curl","ham","دستگاه","d3"],["hip-thrust","هیپ تراست","Hip thrust","glute","هالتر",""],["standing-calf-raise","ساق ایستاده","Standing calf raise","calf","دستگاه","b5"],["seated-calf-raise","ساق نشسته","Seated calf raise","calf","دستگاه","d4"],["leg-press-calf-raise","ساق پرس پا","Leg-press calf raise","calf","دستگاه",""],["cable-crunch","کرانچ سیم‌کش","Cable crunch","abs","سیم‌کش","b7"],["hanging-knee-raise","بالا آوردن زانو آویزان","Hanging knee raise","abs","وزن بدن","d8"],["hanging-leg-raise","بالا آوردن پا آویزان","Hanging leg raise","abs","وزن بدن",""],["crunch","کرانچ","Crunch","abs","وزن بدن",""],["plank","پلانک","Plank","abs","وزن بدن",""],["ab-wheel","چرخ شکم","Ab wheel","abs","وسیله",""]];
+/* =====================================================================
+   GM layer (v3.9): screens inspired by GymMane (github.com/InlitX/GymMane, GPL-3.0).
+   Based on GymMane by InlitX. Written from scratch for Pulad; the exercise drawings in art/ are
+   Workout Guide (Bryl Lim) and Everkinetic, CC BY-SA 4.0, taken from GymMane's assets.
+   Adds: palette «مس», library tab with drawings, profile tab, history, heatmap, week card, routine folders.
+   ===================================================================== */
+const GM_ATTR = 'بر پایهٔ GymMane از InlitX';
+const GI = {
+  search: SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),
+  star: SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
+  starOn: SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/>'),
+  bed: SV('<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/>'),
+  home: SV('<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'),
+  dumb: SV('<path d="M6.5 6v12M17.5 6v12M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>'),
+  user: SV('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  cal: SV('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+  book: SV('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>'),
+  heart: SV('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>'),
+  info: SV('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')
+};
+const GPRIM = m => Object.keys(m || {}).sort((a, b) => m[b] - m[a])[0];
+const GLIBX = GLIB.map(r => ({k: r[0], n: r[1], en: r[2], mu: r[3], eq: r[4], pid: r[5]}));
+const gOf = k => GLIBX.find(x => x.k === k);
+const gFav = () => X('fav');
+const gLogKey = key => { const m = /^w(\d+)-s(\d+)$/.exec(key); return m ? {w: +m[1], s: +m[2]} : null; };
+
+/* ---------- drawings: fetched on demand, cached by the service worker ---------- */
+const GART = {}, GARTV = {};
+function gArt(key) { if (!GART[key]) GART[key] = fetch('art/' + key + '.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => (GARTV[key] = t.split(String.fromCharCode(10)).filter(Boolean))).catch(() => null); return GART[key]; }
+function gFocusArt() {
+  document.querySelectorAll('.f-art[data-fart]').forEach(el => {
+    const k = el.dataset.fart; if (!k) return;
+    const show = fr => { if (!fr || !el.isConnected) return; if (el.parentElement.clientHeight < 84) { el.innerHTML = ''; return; } gMount(el, fr, true); };
+    if (GARTV[k]) show(GARTV[k]); else gArt(k).then(show);
+  });
+}
+function gPath(fr, i) { return `<svg class="gart" viewBox="0 0 512 512" aria-hidden="true"><path d="${fr[i]}" fill="currentColor"/></svg>`; }
+let gAnimEls = new Set(), gAnimT = null, gAnimI = 0;
+function gMount(el, fr, anim) {
+  el.innerHTML = gPath(fr, 0);
+  if (!anim || fr.length < 2 || RM.matches) return;
+  el._fr = fr; gAnimEls.add(el);
+  if (!gAnimT) gAnimT = setInterval(() => {
+    gAnimI++;
+    gAnimEls.forEach(e => {
+      if (!e.isConnected) { gAnimEls.delete(e); return; }
+      const f = e._fr, seq = f.length === 3 ? [0, 1, 2, 1] : [0, 1], p = e.querySelector('path'); if (p) p.setAttribute('d', f[seq[gAnimI % seq.length]]);
+    });
+    if (!gAnimEls.size) { clearInterval(gAnimT); gAnimT = null; }
+  }, 720);
+}
+const gThumbObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; gThumbObs.unobserve(e.target);
+  const el = e.target; gArt(el.dataset.th).then(fr => { if (fr && el.isConnected) { el.innerHTML = gPath(fr, 0); el.classList.add('in'); } });
+}), {rootMargin: '200px'}) : null;
+function gThumbs(root) { root.querySelectorAll('[data-th]').forEach(el => { if (gThumbObs) gThumbObs.observe(el); else gArt(el.dataset.th).then(fr => { if (fr) el.innerHTML = gPath(fr, 0); }); }); }
+let gPre = false;
+function gPrefetch() { /* so the drawings also work offline in the gym */
+  if (gPre || !navigator.onLine) return; gPre = true;
+  const q = GLIBX.map(x => x.k);
+  const next = () => { if (!q.length) return; gArt(q.shift()).then(() => setTimeout(next, 80)); };
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { next(); next(); });
+}
+const gArtKeyFor = id => (GLIBX.find(x => x.pid === id) || {}).k || null;
+
+/* ---------- small data helpers ---------- */
+function gSessions() {
+  const out = [];
+  for (const key in S.sessions) {
+    if (!S.sessions[key]?.done) continue;
+    const p = gLogKey(key); if (!p) continue;
+    const st = sessionStats(p.w, p.s), d = sessDate(p.w, p.s);
+    let prs = 0; Object.values(S.logs[key] || {}).forEach(rows => (rows || []).forEach(r => { if (r.d && r.pr) prs++; }));
+    out.push({key, w: p.w, s: p.s, d, sets: st.done, ton: st.ton, prs});
+  }
+  return out.sort((a, b) => a.d < b.d ? 1 : -1);
+}
+function gStreak() {
+  const t = today(), flat = [];
+  for (let w = 1; w <= TOTAL_WEEKS; w++) for (let s = 0; s < 4; s++) flat.push({d: sessDate(w, s), done: !!S.sessions[sk(w, s)]?.done});
+  flat.sort((a, b) => a.d < b.d ? -1 : 1);
+  let run = 0; flat.forEach(x => { if (x.d > t || (x.d === t && !x.done)) return; run = x.done ? run + 1 : 0; });
+  return run;
+}
+const gTon = v => v >= 1000 ? fa((v / 1000).toFixed(1)) + ' تن' : fa(Math.round(v)) + ' کیلو';
+function gLine(vals, opt = {}) {
+  if (vals.length < 2) return '';
+  const W = 150, H = 54, a = Math.min(...vals), b = Math.max(...vals), sp = (b - a) || 1;
+  const pts = vals.map((v, i) => [i / (vals.length - 1) * (W - 12) + 6, H - 8 - (v - a) / sp * (H - 16)]);
+  const last = pts[pts.length - 1];
+  return `<svg class="gline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="none" stroke="${opt.color || 'var(--ink2)'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4" fill="var(--card)" stroke="${opt.color || 'var(--ink2)'}" stroke-width="2"/></svg>`;
+}
+
+/* ---------- HOME extras ---------- */
+function gWeekCard() {
+  const t = today(), curW = clamp(weekOfDate(t), 1, TOTAL_WEEKS);
+  let ton = 0, sets = 0, prs = 0, days = 0;
+  for (let s = 0; s < 4; s++) if (S.sessions[sk(curW, s)]?.done) {
+    const st = sessionStats(curW, s); ton += st.ton; sets += st.done; days++;
+    Object.values(S.logs[sk(curW, s)] || {}).forEach(rows => (rows || []).forEach(r => { if (r.d && r.pr) prs++; }));
+  }
+  const C = 2 * Math.PI * 21;
+  return `<div class="section-h"><h3>این هفته</h3><span class="xs faint">هفتهٔ ${fa(curW)} · ${wcfg(curW).name}</span></div>
+  <div class="card gwk"><div class="gwk-s"><span>حجم</span><strong class="num">${ton ? gTon(ton) : '–'}</strong></div><div class="gwk-s"><span>ست</span><strong class="num">${sets ? fa(sets) : '–'}</strong></div><div class="gwk-s"><span>رکورد</span><strong class="num">${prs ? fa(prs) : '–'}</strong></div>
+  <div class="gwk-r"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--card3)" stroke-width="6"/><circle cx="26" cy="26" r="21" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - days / 4)).toFixed(1)}"/></svg><em>${fa(days)} از ۴ روز</em></div></div>`;
+}
+const GPAPER = ['#f2d680', '#f3c7b1', '#a8c99e', '#a9c4e0'];
+function gRoutines() {
+  const curW = clamp(weekOfDate(today()), 1, TOTAL_WEEKS);
+  return `<div class="section-h"><h3>جلسه‌ها</h3><button class="xs faint" data-tab="plan">همهٔ هفته‌ها ‹</button></div>
+  <div class="groutes">${SESSIONS.map((ss, s) => {
+    const done = S.sessions[sk(curW, s)]?.done, prim = [...new Set(ss.ex.map(e => MUSCLE[GPRIM(e.m)]))].slice(0, 3).join('، ');
+    return `<div class="gfold"><div class="gfold-top" style="--p:${GPAPER[s]}"><i></i><i></i><i></i></div><button class="gfold-card" data-go="${curW}-${s}"><b>${ss.title}</b><span>${fa(ss.ex.length)} حرکت · ${prim}</span><em>${done ? IC.check + 'انجام شد' : IC.play + 'شروع'}</em></button></div>`;
+  }).join('')}</div>`;
+}
+
+/* ---------- PROGRESS extras: tiles + consistency heatmap ---------- */
+function gProgressTop() {
+  const ss = gSessions(), t = today(), d30 = addDays(t, -30), d60 = addDays(t, -60);
+  const v30 = ss.filter(x => x.d > d30 && x.d <= t).reduce((a, x) => a + x.ton, 0), p30 = ss.filter(x => x.d > d60 && x.d <= d30).reduce((a, x) => a + x.ton, 0);
+  const pct = p30 ? Math.round((v30 - p30) / p30 * 100) : null;
+  const wk = []; for (let k = 7; k >= 0; k--) { const a = addDays(t, -7 * (k + 1)), b = addDays(t, -7 * k); wk.push(ss.filter(x => x.d > a && x.d <= b).reduce((s2, x) => s2 + x.ton, 0)); }
+  const ms = [...S.measures].filter(m => m.weight != null && m.weight !== '').sort((a, b) => a.date < b.date ? -1 : 1), lw = ms[ms.length - 1];
+  const dayTon = {}; ss.forEach(x => { dayTon[x.d] = (dayTon[x.d] || 0) + x.ton; });
+  const mx = Math.max(1, ...Object.values(dayTon)), curK = Math.floor(diffDays(S.weekStart, t) / 7), WK = 14;
+  let cells = '';
+  for (let c = WK - 1; c >= 0; c--) for (let r = 0; r < 7; r++) {
+    const d = addDays(S.weekStart, 7 * (curK - c) + r), v = dayTon[d], lv = v ? 1 + Math.min(3, Math.floor(v / mx * 3.99)) : 0;
+    cells += `<i class="hmc l${lv} ${d === t ? 'td' : ''} ${d > t ? 'fu' : ''}"></i>`;
+  }
+  const sessN = ss.length, run = gStreak();
+  return `<div class="gtiles">
+    <div class="gtile"><span>حجم ۳۰ روز ${pct !== null ? `<b class="${pct >= 0 ? 'up' : 'dn'}">${pct >= 0 ? '▲' : '▼'} ${fa(Math.abs(pct))}٪</b>` : ''}</span><strong class="num">${v30 ? gTon(v30) : '–'}</strong>${gLine(wk, {color: 'var(--accent)'})}</div>
+    <div class="gtile"><span>وزن</span><strong class="num">${lw ? fd(lw.weight) + '<small> کیلو</small>' : '–'}</strong><em>${lw ? fShort(lw.date) : ''}</em>${gLine(ms.slice(-10).map(m => +m.weight), {color: 'var(--ink2)'})}</div>
+  </div>
+  <div class="card ghm"><div class="ghm-h"><span>ثبات</span><span class="ghm-leg"><i class="hmc l1"></i><i class="hmc l2"></i><i class="hmc l3"></i><i class="hmc l4"></i></span></div>
+    <div class="ghm-g" style="--wk:${WK}">${cells}</div>
+    <div class="ghm-f"><span>${IC.flame}${run ? fa(run) + ' جلسهٔ پشت‌سرهم' : 'اولین جلسه رو بزن'}</span><span class="faint">${fa(sessN)} جلسه ثبت شده</span></div></div>`;
+}
+
+/* ---------- LIBRARY tab ---------- */
+UI.lib = {q: '', mu: 'all', fav: false};
+function gLibList() {
+  const L = UI.lib, q = toEn(L.q).toLowerCase(), F = gFav(), planned = new Set(allEx().map(e => e.id));
+  const list = GLIBX.filter(x => (L.mu === 'all' || x.mu === L.mu) && (!L.fav || F[x.k]) && (!q || (x.n + ' ' + x.en + ' ' + x.eq + ' ' + MUSCLE[x.mu]).toLowerCase().includes(q)));
+  if (!list.length) return `<div class="empty">${L.fav ? 'هنوز ستاره‌ای نزدی.' : 'حرکتی پیدا نشد.'}</div>`;
+  const by = {}; list.forEach(x => (by[x.mu] = by[x.mu] || []).push(x));
+  return Object.keys(MUSCLE).filter(m => by[m]).map(m => `<div class="gl-h"><span>${MUSCLE[m]}</span><b>${fa(by[m].length)}</b></div><div class="group gl-g">${by[m].map(x => `<button class="gl-row" data-gm="ex:${x.k}"><span class="gl-th" data-th="${x.k}"></span><span class="gl-t"><b>${x.n}</b><span>${x.eq}${x.pid ? '<i class="gl-pl">در برنامه</i>' : ''}</span></span><span class="gl-star ${F[x.k] ? 'on' : ''}" role="button" aria-label="علاقه‌مندی" data-gm="fav:${x.k}">${F[x.k] ? GI.starOn : GI.star}</span></button>`).join('')}</div>`).join('');
+}
+function renderLib() {
+  const L = UI.lib, F = gFav(), nf = Object.keys(F).filter(k => F[k]).length;
+  $('view').innerHTML = `<div class="stagger"><p class="gl-sub">${fa(GLIBX.length)} حرکت با تصویر · ${fa(allEx().length)} حرکت در برنامهٔ تو</p>
+  <label class="gl-search">${GI.search}<input id="libQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="جستجوی حرکت" value="${esc(L.q)}"></label>
+  <div class="gl-chips"><button class="gchip ${L.mu === 'all' && !L.fav ? 'on' : ''}" data-gm="mu:all">همه</button><button class="gchip ${L.fav ? 'on' : ''}" data-gm="mu:fav">${GI.starOn}${nf ? fa(nf) : ''}</button>${Object.keys(MUSCLE).map(m => `<button class="gchip ${L.mu === m && !L.fav ? 'on' : ''}" data-gm="mu:${m}">${MUSCLE[m]}</button>`).join('')}</div>
+  <div id="libList">${gLibList()}</div></div>`;
+  gThumbs($('view')); gPrefetch();
+}
+function gLibRefresh() { const el = $('libList'); if (!el) return; el.innerHTML = gLibList(); gThumbs(el); }
+function gExHistory(pe) {
+  const out = [];
+  for (const key in S.logs) {
+    const rows = doneRows(S.logs[key]?.[pe.id]); const p = gLogKey(key); if (!rows.length || !p) continue;
+    let best = rows[0], vol = 0; rows.forEach(r => { vol += num(r.w) * num(r.r); if (e1rm(num(r.w), num(r.r)) > e1rm(num(best.w), num(best.r))) best = r; });
+    out.push({d: sessDate(p.w, p.s), w: num(best.w), r: num(best.r), n: rows.length, vol});
+  }
+  return out.sort((a, b) => a.d < b.d ? 1 : -1);
+}
+function gExSheet(key) {
+  const x = gOf(key); if (!x) return;
+  const pe = x.pid ? findEx(x.pid) : null, F = gFav();
+  let body = '';
+  if (pe) {
+    const b = bestE1(pe.id), hist = gExHistory(pe), sg = suggest(pe, UI.week, pe.si);
+    body = `<div class="gx-chips"><span class="chip ac">${MUSCLE[x.mu]}</span><span class="chip">${x.eq}</span><span class="chip">${fa(pe.s)} ست × ${fa(pe.r[0])}–${fa(pe.r[1])}</span><span class="chip">استراحت ${fa(pe.rest)} ثانیه</span></div>
+    <div class="gx-next"><span>${IC.spark}بعدی</span><b class="ltr">${sg.w != null ? fd(sg.w) + ' kg' : '–'}</b><p>${esc(sg.text)}</p></div>
+    ${b.best ? `<div class="gx-pr"><span>${IC.trophy}بهترین (یک تکرار برآوردی)</span><b class="num">${fa(Math.round(b.best))} کیلو</b><em class="ltr">${b.label}</em></div>` : ''}
+    <div class="gx-sec"><h4>فرم اجرا</h4><p>${esc(pe.cue)}</p><p class="faint">${esc(pe.why)}</p></div>
+    <div class="gx-sec"><h4>تاریخچه</h4>${hist.length ? `<div class="gx-hist">${hist.slice(0, 8).map(h => `<div><span>${fShort(h.d)}</span><span class="faint">${fa(h.n)} ست · ${gTon(h.vol)}</span><b class="ltr">${fd(h.w)} × ${fa(h.r)}</b></div>`).join('')}</div>` : '<p class="faint">هنوز ثبت نشده.</p>'}</div>`;
+  } else {
+    const same = allEx().filter(e => GPRIM(e.m) === x.mu).map(e => esc(e.n));
+    body = `<div class="gx-chips"><span class="chip ac">${MUSCLE[x.mu]}</span><span class="chip">${x.eq}</span><span class="chip">در برنامهٔ فعلی نیست</span></div>
+    <div class="gx-sec"><h4>جایگزین یا حرکت اضافه</h4><p class="faint">می‌تونه جای حرکت‌های ${MUSCLE[x.mu]} بیاد${same.length ? ': ' + same.join('، ') : ''}. از ابزار حرکت در حالت تمرکز می‌تونی جایگزینش کنی.</p></div>`;
+  }
+  openSheet(`<div class="gx"><div class="gx-art" id="gxArt"></div><div class="gx-head"><div><h3>${x.n}</h3><span class="en">${x.en}</span></div><button class="gl-star big ${F[key] ? 'on' : ''}" data-gm="fav:${key}" aria-label="علاقه‌مندی">${F[key] ? GI.starOn : GI.star}</button></div>${body}<div class="stack"><button class="btn block" data-close>بستن</button></div></div>`);
+  gArt(key).then(fr => { const el = $('gxArt'); if (el && fr) gMount(el, fr, true); else if (el) el.innerHTML = '<span class="faint xs">تصویر در دسترس نیست</span>'; });
+}
+
+/* ---------- PROFILE tab ---------- */
+function gHex(a, on, v) {
+  return `<span class="hexm ${on ? 'on' : ''}"><span class="hexi">${IC[a.ic] || IC.medal || ''}</span></span>`;
+}
+function gMedalsSheet() {
+  const A = X('ach'), st = allStats();
+  openSheet(`<h3>مدال‌ها</h3><p class="muted sm">${fa(ACH.filter(a => A[a.id]).length)} از ${fa(ACH.length)} گرفتی.</p><div class="gmed-g">${ACH.map(a => { const on = !!A[a.id], v = Math.min(a.n, st[a.k]); return `<div class="gmed ${on ? 'on' : ''}">${gHex(a, on)}<b>${a.t}</b><span>${on ? fShort(A[a.id]) : fa(Math.floor(v)) + ' از ' + fa(a.n)}</span></div>`; }).join('')}</div><div class="stack"><button class="btn block" data-close>بستن</button></div>`);
+}
+function gHistorySheet() {
+  const ss = gSessions();
+  openSheet(`<h3>تاریخچهٔ جلسه‌ها</h3>${ss.length ? `<div class="group gh-list">${ss.map(x => `<button class="row gh-row" data-gm="open:${x.w}-${x.s}"><span class="lbl"><b>${SESSIONS[x.s].title}</b><span>${fDate(x.d, {weekday: 'long', day: 'numeric', month: 'long'})} · هفتهٔ ${fa(x.w)}</span></span><span class="gh-v"><b class="num">${gTon(x.ton)}</b><span>${fa(x.sets)} ست${x.prs ? ' · ' + fa(x.prs) + ' رکورد' : ''}</span></span></button>`).join('')}</div>` : '<div class="empty" style="margin-top:12px">بعد از اولین جلسه اینجا پر می‌شه.</div>'}<div class="stack"><button class="btn block" data-close>بستن</button></div>`);
+}
+function gAboutSheet() {
+  openSheet(`<h3>درباره</h3><div class="gabout"><p><b>پولاد</b> · نسخهٔ ${APP_VER}</p><p>${GM_ATTR}. ظاهر و ایدهٔ بخش‌های حرکت‌ها، مدال‌ها و ثبات از این پروژهٔ متن‌باز الهام گرفته؛ کدش از صفر برای پولاد نوشته شده.</p><p class="faint">تصویر حرکت‌ها: Workout Guide از Bryl Lim و Everkinetic، مجوز CC BY-SA 4.0 (از مخزن GymMane).</p><p class="faint">پروژهٔ GymMane با مجوز GPL-3.0 منتشر شده؛ اگه پولاد رو عمومی منتشر کنی، مجوز و منبع باید همراهش باشه.</p></div><div class="stack"><button class="btn block" data-close>بستن</button></div>`);
+}
+function renderMe() {
+  const st = allStats(), A = X('ach'), t = today(), days = Math.max(0, diffDays(S.weekStart, t)), run = gStreak();
+  const ach = ACH.slice().sort((a, b) => (A[b.id] ? 1 : 0) - (A[a.id] ? 1 : 0)).slice(0, 8);
+  const row = (ic, t1, sub, attr) => `<button class="row" ${attr}><span class="row-ic">${ic}</span><span class="lbl"><b>${t1}</b>${sub ? `<span>${sub}</span>` : ''}</span><span class="chev">‹</span></button>`;
+  $('view').innerHTML = `<div class="stagger">
+  <section class="gme"><div class="gme-cover"></div><div class="gme-av">${GI.user}</div><button class="gme-gear" data-gm="go:settings" aria-label="تنظیمات">${IC.gear}</button>
+    <h2>احسان</h2><p>هفتهٔ ${fa(clamp(weekOfDate(t), 1, TOTAL_WEEKS))} از ${fa(TOTAL_WEEKS)} · ${PHASES[S.profile.phase].name}</p></section>
+  <div class="gme-chips"><span>${IC.plates}<b class="num">${fa(st.sessions)}</b> جلسه</span><span>${IC.flame}<b class="num">${fa(run)}</b> پشت‌سرهم</span><span>${IC.chart}<b class="num">${fa(st.ton.toFixed(1))}</b> تن</span><span>${IC.medal || IC.trophy}<b class="num">${fa(st.prs)}</b> رکورد</span><span>${IC.cal}<b class="num">${fa(days)}</b> روز</span></div>
+  <section class="card gmed-card"><div class="gmed-row">${ach.map(a => `<button class="gmed ${A[a.id] ? 'on' : ''}" data-gm="medals">${gHex(a, !!A[a.id])}<b>${a.t}</b></button>`).join('')}</div>
+    <div class="gmed-f"><b>مدال‌ها <span class="faint">${fa(ACH.filter(a => A[a.id]).length)}</span></b><button class="pill" data-gm="medals">همه</button></div></section>
+  <div class="section-h"><h3>تو</h3></div>
+  <div class="group">
+    ${row(IC.hist, 'تاریخچهٔ جلسه‌ها', `${fa(st.sessions)} جلسه ثبت شده`, 'data-gm="hist"')}
+    ${row(IC.body, 'سلامت و تغذیه', 'پروتئین، آب، مکمل، خواب، قدم، اندازه‌ها', 'data-tab="food"')}
+    ${row(IC.review || IC.chart, 'مرور هفته', 'جلسه‌ها، قدرت، بدن و تغذیه', 'data-v="rv"')}
+  </div>
+  <div class="section-h"><h3>برنامه و تنظیمات</h3></div>
+  <div class="group">
+    ${row(GI.cal, 'برنامهٔ ۱۲ هفته‌ای', 'هفته‌ها و جلسه‌ها', 'data-gm="go:weeks"')}
+    ${row(GI.book, 'مربی', 'توضیح برنامه، تغذیه و مکمل', 'data-gm="go:coach"')}
+    ${row(IC.gear, 'تنظیمات', 'رنگ‌بندی، ظاهر، تایمر', 'data-gm="go:settings"')}
+    ${row(IC.bell, 'یادآورها', 'قرص‌ها، تمرین، وزن‌کشی', 'data-act="reminders"')}
+    ${row(IC.save, 'بکاپ و بازیابی', `آخرین بکاپ: ${lastBackupText()}`, 'data-act="backup"')}
+    ${row(GI.info, 'درباره', GM_ATTR, 'data-gm="about"')}
+  </div></div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('input', e => { if (e.target.id === 'libQ') { UI.lib.q = e.target.value; gLibRefresh(); } });
+window.addEventListener('click', e => {
+  const el = e.target.closest('[data-gm]'); if (!el) return;
+  e.stopPropagation(); e.preventDefault();
+  const [cmd, arg] = el.dataset.gm.split(':');
+  if (cmd === 'ex') gExSheet(arg);
+  else if (cmd === 'fav') { const F = gFav(); F[arg] ? delete F[arg] : (F[arg] = 1); touchState(); haptic(6); if (UI.tab === 'lib') gLibRefresh(); const sh = $('sheetRoot')._cur; if (sh && sh.querySelector('.gx')) { document.querySelectorAll('[data-gm="fav:' + arg + '"]').forEach(b => { b.classList.toggle('on', !!F[arg]); b.innerHTML = F[arg] ? GI.starOn : GI.star; }); } }
+  else if (cmd === 'mu') { if (arg === 'fav') { UI.lib.fav = !UI.lib.fav; } else { UI.lib.mu = arg; UI.lib.fav = false; } const q = $('libQ'), v = q ? q.value : ''; renderLib(); const q2 = $('libQ'); if (q2) q2.value = v; scrollTo(0, scrollY); }
+  else if (cmd === 'medals') gMedalsSheet();
+  else if (cmd === 'hist') gHistorySheet();
+  else if (cmd === 'about') gAboutSheet();
+  else if (cmd === 'open') { const [w, q] = arg.split('-').map(Number); closeSheet(); go(w, q); }
+  else if (cmd === 'go') { UI.planSeg = arg; setTab('plan'); scrollTo(0, 0); }
+}, true);
+
+/* one-time switch to the «مس» palette (still changeable in settings) */
+if (!S.gm1) { S.gm1 = 1; S.palette = 'copper'; try { saveLocal(); } catch (e) {} }
+
 
 /* ---------- MAIN ---------- */
-const TITLES = {dash:'', today:'تمرین', progress:'پیشرفت', plan:'برنامه', food:'سلامت'};
-const PALS = [['ember', 'فولاد', '#0a0b0d', '#ff6a3d', '#5b9dff'], ['ocean', 'اقیانوس', '#060a12', '#38bdf8', '#a78bfa'], ['emerald', 'زمرد', '#07100c', '#a3e635', '#38bdf8']];
-const palPicker = () => `<div class="pals">${PALS.map(([k, n, bg, a, b]) => `<button class="pal ${(S.palette || 'ocean') === k ? 'on' : ''}" data-pal="${k}"><span class="pal-sw" style="background:${bg}"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${a}"></i></span>${n}</button>`).join('')}</div>`;
+const TITLES = {dash:'', today:'تمرین', progress:'پیشرفت', plan:'برنامه', food:'سلامت', lib:'حرکت‌ها', me:'من'};
+const PALS = [['copper', 'مس', '#0a0a0a', '#d9a184', '#7fa8c9'], ['ember', 'فولاد', '#0a0b0d', '#ff6a3d', '#5b9dff'], ['ocean', 'اقیانوس', '#060a12', '#38bdf8', '#a78bfa'], ['emerald', 'زمرد', '#07100c', '#a3e635', '#38bdf8']];
+const palPicker = () => `<div class="pals">${PALS.map(([k, n, bg, a, b]) => `<button class="pal ${(S.palette || 'copper') === k ? 'on' : ''}" data-pal="${k}"><span class="pal-sw" style="background:${bg}"><i style="background:${a}"></i><i style="background:${b}"></i><i style="background:${a}"></i></span>${n}</button>`).join('')}</div>`;
 function applyTheme() {
   const sys = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark', th = S.theme === 'dark' || S.theme === 'light' ? S.theme : sys;
-  document.documentElement.dataset.theme = th; document.documentElement.dataset.palette = S.palette || 'ocean';
+  document.documentElement.dataset.theme = th; document.documentElement.dataset.palette = S.palette || 'copper';
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || (th === 'light' ? '#f2f0eb' : '#0a0b0d');
 }
 function greet() { const h = new Date().getHours(); return h < 5 ? 'شب بخیر' : h < 12 ? 'صبح بخیر' : h < 17 ? 'روز بخیر' : 'عصر بخیر'; }
@@ -3716,13 +4144,15 @@ let lastTab = null;
 function render() {
   applyTheme();
   const c = wcfg(UI.week);
-  $('hTitle').textContent = UI.tab === 'dash' ? greet() : TITLES[UI.tab];
-  $('hSub').textContent = UI.tab === 'dash' ? `${fDate(today())} · هفتهٔ ${fa(UI.week)} از ${fa(TOTAL_WEEKS)}` : UI.tab === 'today' ? `${c.name} · RIR ${c.rir}` : UI.tab === 'food' ? `وزن ${fd(curWeight())} · ${PHASES[S.profile.phase].name}` : UI.tab === 'plan' ? `دورهٔ ${fa(cycleOf(UI.week))} از ۲ · ۱۲ هفته` : 'عددها دروغ نمی‌گن';
+  $('hTitle').textContent = UI.tab === 'dash' ? fDate(today(), {weekday:'long', day:'numeric', month:'long'}) : TITLES[UI.tab];
+  $('hSub').textContent = UI.tab === 'dash' ? `${greet()} · هفتهٔ ${fa(UI.week)} از ${fa(TOTAL_WEEKS)}` : UI.tab === 'today' ? `${c.name} · RIR ${c.rir}` : UI.tab === 'food' ? `وزن ${fd(curWeight())} · ${PHASES[S.profile.phase].name}` : UI.tab === 'plan' ? `دورهٔ ${fa(cycleOf(UI.week))} از ۲ · ۱۲ هفته` : UI.tab === 'lib' ? '' : UI.tab === 'me' ? '' : 'عددها دروغ نمی‌گن';
   const y = scrollY, same = lastTab === UI.tab;
   if (UI.tab === 'dash') renderDash();
   else if (UI.tab === 'today') renderToday();
   else if (UI.tab === 'progress') renderProgress();
   else if (UI.tab === 'food') renderFood();
+  else if (UI.tab === 'lib') renderLib();
+  else if (UI.tab === 'me') renderMe();
   else renderPlan();
   if (same) { $('view').querySelectorAll('.stagger').forEach(s => s.classList.remove('stagger')); scrollTo(0, y); }
   lastTab = UI.tab;

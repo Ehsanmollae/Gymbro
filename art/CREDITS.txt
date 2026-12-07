@@ -1,0 +1,7 @@
+Exercise drawings in this folder
+- Source: Workout Guide by Bryl Lim (https://github.com/bryllim/workout-guide), which builds on
+  pose artwork from Everkinetic (https://github.com/everkinetic/data).
+- License: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). These files stay under that license.
+- Taken from the GymMane project (https://github.com/InlitX/GymMane, GPL-3.0), where the original SVG paths
+  were stored as plain text, one line per frame. Changes: only a subset was copied; geometry is untouched.
+Based on GymMane by InlitX.
