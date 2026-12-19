@@ -988,6 +988,53 @@ body{overflow-x:clip;-webkit-touch-callout:none}
 .f-art:empty{display:none}
 .pals{grid-template-columns:repeat(2,minmax(0,1fr))}
 
+
+/* ===== PULAD v4.0: 21st.dev-inspired polish, missed-session assistant, responsive desktop ===== */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 80% 42% at 50% -10%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%);}
+.card,.group,.gfold-card,.tile,.gtile{box-shadow:inset 0 1px 0 color-mix(in srgb, #fff 6%, transparent);}
+.btn:active,.icon-btn:active,.gfold-card:active,.row:active,.wd:active{transform:scale(.97)}
+.hero-card{box-shadow:inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent), 0 18px 42px -18px #000000aa}
+.pill.warn{background:color-mix(in srgb, var(--gold) 18%, transparent);color:var(--gold);border:1px solid color-mix(in srgb, var(--gold) 30%, transparent)}
+.wd.skip{opacity:.72;background:var(--card2);border-style:dashed;border-color:var(--line2)}
+.wd.skip .wc{color:var(--ink3);font-weight:700}
+.wd.miss{border-color:color-mix(in srgb, var(--gold) 55%, transparent);background:color-mix(in srgb, var(--gold) 10%, transparent)}
+.wd.miss .wc{color:var(--gold)}
+.wd.movedin{position:relative}
+.wd.movedin::after{content:"";position:absolute;top:5px;left:5px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.wd-dash{font-size:16px;line-height:1;opacity:.65}
+.cc.sk{background:var(--card3);color:var(--ink3);opacity:.78}
+.cc.multi{box-shadow:0 0 0 1.5px var(--blue)}
+.wk-c.skip{background:var(--card2);color:var(--ink3);border:1px dashed var(--line2)}
+.wk-c.miss{border-color:color-mix(in srgb, var(--gold) 45%, transparent);color:var(--gold)}
+.ms-sheet h3{margin-bottom:6px}
+.ms-sec{margin-top:14px}
+.ms-sec h4{font-size:12.5px;color:var(--ink2);font-weight:700;margin:0 2px 8px}
+.ms-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;background:var(--card2);border:1px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
+.ms-code{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--card3);color:var(--ink);flex:0 0 auto}
+.ms-t{flex:1;min-width:120px}
+.ms-t b{display:block;font-size:14px;line-height:1.35}
+.ms-t span{display:block;font-size:11.5px;color:var(--ink3)}
+.ms-act{display:flex;gap:6px;flex-wrap:wrap}
+.ms-act .btn.sm{min-height:34px;padding:4px 10px;font-size:12.5px;border-radius:11px}
+.alert.past{border-color:color-mix(in srgb, var(--blue) 30%, transparent)}
+.gme-av-txt{font-size:26px;font-weight:800;color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent2))!important;display:grid;place-items:center;box-shadow:0 8px 24px -8px color-mix(in srgb, var(--accent) 55%, transparent)}
+.prefs-sheet h3{margin-bottom:4px}
+.pref-lbl{font-size:12.5px;color:var(--ink2);font-weight:700;margin:14px 2px 7px}
+.pref-pills{display:flex;gap:7px;flex-wrap:wrap}
+.pref-pills .btn.sm{min-height:36px;padding:5px 12px;font-size:13px;border-radius:12px}
+.ring-anim{transition:stroke-dashoffset .7s var(--ease)}
+@media (min-width:760px){
+  .app,.top-in{max-width:720px}
+  .dock-in{max-width:520px}
+  .groutes{grid-template-columns:repeat(4,1fr)}
+  .bento{gap:12px}
+  .ms-row{flex-wrap:nowrap}
+}
+@media (prefers-reduced-motion: reduce){
+  .ring-anim{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1161,15 +1208,16 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const LSKEY = 'ehsan-build-m1';
 const fresh = () => ({
   v:2, u:0, weekStart:PLAN_START, pattern:PLAN_PATTERN, theme:'system',
-  profile:{age:26, height:185, weight:91, phase:'recomp', protK:1.9, act:1.45, adj:0, creatineStart:PLAN_START},
-  sessions:{}, extra:{}, swaps:{}, ready:{}, notes:{},
+  profile:{age:26, height:185, weight:91, phase:'recomp', protK:1.9, act:1.45, adj:0, creatineStart:PLAN_START, name:'احسان', avatar:'', unit:'kg', weeklyTarget:4, restDefault:0, sections:{weekCard:true, routines:true, nutrition:true, bodyTiles:true, quickLinks:true, missedAssist:true}},
+  sessions:{}, skipped:{}, extra:{}, swaps:{}, ready:{}, notes:{},
   measures:[{date:'2026-11-21', weight:91, waist:97, arm:31, shoulder:null}],
   daily:{}, intake:{}, reminders:{enabled:true, vitD:'14:00', omega3:'14:00', vitC:'08:30', crea:'08:30', workout:'06:15', weighIn:'06:00'}, autoTimer:true, sound:true, logs:{}, logU:{}
 });
 function hydrate(o) {
   const f = fresh(), x = Object.assign(f, o || {});
   x.profile = Object.assign(fresh().profile, (o && o.profile) || {});
-  ['sessions','extra','swaps','ready','notes','daily','intake','logs','logU'].forEach(k => { if (!x[k] || typeof x[k] !== 'object') x[k] = {}; });
+  x.profile.sections = Object.assign(fresh().profile.sections, ((o && o.profile && o.profile.sections) || {}));
+  ['sessions','skipped','extra','swaps','ready','notes','daily','intake','logs','logU'].forEach(k => { if (!x[k] || typeof x[k] !== 'object') x[k] = {}; });
   x.reminders = Object.assign(fresh().reminders, (o && o.reminders) || {});
   if (!Array.isArray(x.measures)) x.measures = [];
   /* old default start (21 Nov) with nothing logged yet -> move to the real start */
@@ -1435,11 +1483,22 @@ function sessionStats(w, s) {
   });
   return {total, done, ton};
 }
+const isSkipped = (w, s) => !!(S.skipped && S.skipped[sk(w, s)]);
+const isDone = (w, s) => !!(S.sessions && S.sessions[sk(w, s)]?.done);
+const uName = () => (S.profile?.name || '').trim() || 'ورزشکار';
+const uInitials = () => { const av = (S.profile?.avatar || '').trim(); if (av) return av.slice(0, 2); return uName().slice(0, 1); };
+const isLb = () => S.profile?.unit === 'lb';
+const unitLbl = () => isLb() ? 'پوند' : 'کیلو';
+const unitShort = () => isLb() ? 'lb' : 'kg';
+const fmtUnitVal = kg => isLb() ? Math.round(kg * 2.20462 * 10) / 10 : kg;
+const secOn = k => !S.profile?.sections || S.profile.sections[k] !== false;
+const wkTarget = () => clamp(+(S.profile?.weeklyTarget || 4), 2, 6);
 function autoPick() {
   const t = today();
   let w = clamp(weekOfDate(t), 1, TOTAL_WEEKS);
-  for (let s = 0; s < 4; s++) if (sessDate(w, s) === t) return {week:w, s};
-  for (let ww = w; ww <= TOTAL_WEEKS; ww++) for (let s = 0; s < 4; s++) if (!S.sessions[sk(ww, s)]?.done) return {week:ww, s};
+  for (let s = 0; s < 4; s++) if (sessDate(w, s) === t && !isSkipped(w, s)) return {week:w, s};
+  for (let ww = w; ww <= TOTAL_WEEKS; ww++) for (let s = 0; s < 4; s++) if (!isDone(ww, s) && !isSkipped(ww, s)) return {week:ww, s};
+  for (let s = 0; s < 4; s++) if (!isDone(w, s)) return {week:w, s};
   return {week:w, s:0};
 }
 
@@ -2257,6 +2316,9 @@ document.addEventListener('click', async e => {
   if (act === 'settings') { settingsSheet(); return; }
   if (act === 'ssave') {
     const a = num($('sAge').value), h = num($('sHeight').value), w = num($('sWeight').value), st = $('sStart').value;
+    const nm = ($('sName')?.value || '').trim(), av = ($('sAvatar')?.value || '').trim();
+    if (nm) S.profile.name = nm.slice(0, 24);
+    S.profile.avatar = av.slice(0, 2);
     if (a && a > 12 && a < 90) S.profile.age = a;
     if (h && h > 130 && h < 230) S.profile.height = h;
     if (w && w > 40 && w < 200 && w !== curWeight()) { let m = S.measures.find(x => x.date === today()); if (!m) { m = {date:today()}; S.measures.push(m); } m.weight = w; S.profile.weight = w; }
@@ -2901,8 +2963,12 @@ function weekStrip() {
   for (let k = 0; k < 7; k++) {
     const d = addDays(start, k); let hit = null;
     for (let w = Math.max(1, curW - 1); w <= Math.min(TOTAL_WEEKS, curW + 1) && !hit; w++) for (let q = 0; q < 4; q++) if (sessDate(w, q) === d) { hit = {w, s:q}; break; }
-    const done = hit && S.sessions[sk(hit.w, hit.s)]?.done, miss = hit && !done && d < t;
-    h += `<button class="wd ${d === t ? 'today' : ''} ${hit ? 'train' : 'rest'} ${done ? 'done' : ''} ${miss ? 'miss' : ''}" ${hit ? `data-go="${hit.w}-${hit.s}"` : 'disabled'}><small>${fDate(d, {weekday:'short'})}</small><span class="wc">${hit ? (done ? IC.check : SESSIONS[hit.s].code) : (typeof GI !== 'undefined' ? GI.bed : '')}</span></button>`;
+    const done = hit && isDone(hit.w, hit.s);
+    const skip = hit && !done && isSkipped(hit.w, hit.s);
+    const miss = hit && !done && !skip && d < t;
+    const movedIn = hit && hit.w < curW;
+    const lbl = hit ? (done ? IC.check : skip ? '<span class="wd-dash">–</span>' : SESSIONS[hit.s].code) : (typeof GI !== 'undefined' ? GI.bed : '');
+    h += `<button class="wd ${d === t ? 'today' : ''} ${hit ? 'train' : 'rest'} ${done ? 'done' : ''} ${skip ? 'skip' : ''} ${miss ? 'miss' : ''} ${movedIn ? 'movedin' : ''}" ${hit ? `data-go="${hit.w}-${hit.s}"` : 'disabled'} title="${hit ? esc(SESSIONS[hit.s].title) : 'استراحت'}"><small>${fDate(d, {weekday:'short'})}</small><span class="wc">${lbl}</span></button>`;
   }
   return `<div class="wstrip">${h}</div>`;
 }
@@ -2910,7 +2976,8 @@ function renderDash() {
   const t = today(), n = nutrition(), due = getDueAlerts(), dueSupp = due.filter(a => a.id.startsWith('supp-')), alerts = due.filter(a => !a.id.startsWith('supp-'));
   const w = UI.week, s = UI.s, ss = SESSIONS[s], key = sk(w, s), c = wcfg(w);
   const st = sessionStats(w, s), pct = st.total ? Math.round(st.done / st.total * 100) : 0;
-  const isToday = sessDate(w, s) === t, done = S.sessions[key]?.done, dur = Math.round(planSec(w, s) / 60 / 5) * 5;
+  const curW = clamp(weekOfDate(t), 1, TOTAL_WEEKS), curWStart = addDays(S.weekStart, 7 * (curW - 1));
+  const isToday = sessDate(w, s) === t, done = isDone(w, s), skip = !done && isSkipped(w, s), isPastWk = sessDate(w, s) < curWStart, dur = Math.round(planSec(w, s) / 60 / 5) * 5;
   const x = getIntake(t), sup = SUPPS.filter(q => x.supps[q.k]).length;
   const todayW = S.measures.find(m => m.date === t && m.weight != null && m.weight !== '');
   const a7 = avgWeight(addDays(t, -6), t), p7 = avgWeight(addDays(t, -13), addDays(t, -7));
@@ -2925,7 +2992,7 @@ function renderDash() {
   $('view').innerHTML = `<div class="stagger">
   <section class="hero-card">
     ${artImg('hero')}<span class="hc-code">${ss.code}</span>
-    <div class="hc-top"><span class="pill">${!done && sessDate(w, s) < t ? 'عقب‌افتاده · ' + fa(diffDays(sessDate(w, s), t)) + ' روز' : isToday ? 'جلسهٔ امروز' : 'جلسهٔ بعد · ' + fDate(sessDate(w, s), {weekday:'long'})}</span><button class="pill ghost" data-act="week-sheet">هفتهٔ ${fa(w)} · ${c.name}</button></div>
+    <div class="hc-top"><span class="pill ${!done && !skip && sessDate(w, s) < t ? 'warn' : ''}">${skip ? 'استراحت' : !done && isPastWk ? 'از هفتهٔ قبل' : !done && sessDate(w, s) < t ? 'این هفته · ' + fa(diffDays(sessDate(w, s), t)) + ' روز عقب' : isToday ? 'جلسهٔ امروز' : 'جلسهٔ بعد · ' + fDate(sessDate(w, s), {weekday:'long'})}</span><button class="pill ghost" data-act="week-sheet">هفتهٔ ${fa(w)} · ${c.name}</button></div>
     <div><h2>${ss.title}</h2><p>${ss.sub}</p></div>
     ${modeOf(w, s) ? `<div>${modeChip(w, s)}</div>` : ''}
     <div class="hc-meta"><span>${IC.clock}حدود ${fa(dur)} دقیقه</span><span>${IC.plates}${fa(ss.ex.length)} حرکت</span><span>${IC.flame}RIR ${c.rir}</span></div>
@@ -2936,8 +3003,8 @@ function renderDash() {
   ${weekStrip()}
   ${bkHtml}
   ${cards.length ? `<div class="alerts">${cards.join('')}</div>` : ''}
-  ${gWeekCard()}${gRoutines()}
-  <div class="section-h"><h3>امروز</h3><button class="xs faint" data-tab="food">جزئیات ‹</button></div>
+  ${secOn('weekCard') ? gWeekCard() : ''}${secOn('routines') ? gRoutines() : ''}
+  ${secOn('nutrition') ? `<div class="section-h"><h3>امروز</h3><button class="xs faint" data-tab="food">جزئیات ‹</button></div>
   <div class="card rings">
     ${ringSvg([{pct:(x.prot || 0) / n.prot, color:'var(--accent)'}, {pct:(x.water || 0) / 3000, color:'var(--blue)'}, {pct:sup / SUPPS.length, color:'var(--green)'}])}
     <div class="rl">
@@ -2945,19 +3012,19 @@ function renderDash() {
       <button data-wadd="250" data-wdate="${t}"><i class="dot" style="background:var(--blue)"></i><span class="t"><b class="num"><span data-num="${(x.water || 0) / 1000}" data-dec="2" data-k="h-water">${fd((x.water || 0) / 1000)}</span> از ۳ لیتر</b><span>آب · هر ضربه یک لیوان</span></span><span class="plus">${IC.plus}</span></button>
       <button data-act="supp-sheet"><i class="dot" style="background:var(--green)"></i><span class="t"><b class="num">${fa(sup)} از ${fa(SUPPS.length)} مورد</b><span>قرص‌ها و کراتین</span></span><span class="plus">${IC.check}</span></button>
     </div>
-  </div>
-  <div class="bento" style="margin-top:10px">
+  </div>` : ''}
+  ${secOn('bodyTiles') ? `<div class="bento" style="margin-top:10px">
     <div class="tile"><span>وزن امروز</span>
-      ${todayW ? `<strong class="num">${fd(todayW.weight)}</strong><em>کیلو${tr !== null ? ` · <span class="trend ${tr <= 0 ? 'dn' : 'up'}">${sgn(+tr.toFixed(2))} در هفته</span>` : ''}</em>`
-      : `<div class="qweigh" style="margin-top:6px"><input id="qWeight" inputmode="decimal" placeholder="${fd(curWeight())}" aria-label="وزن امروز" style="font-size:18px;padding:9px 10px"><button class="btn primary sm" data-act="qweigh-save">ثبت</button></div>`}
+      ${todayW ? `<strong class="num">${fd(fmtUnitVal(todayW.weight))}</strong><em>${unitLbl()}${tr !== null ? ` · <span class="trend ${tr <= 0 ? 'dn' : 'up'}">${sgn(+fmtUnitVal(tr).toFixed(2))} در هفته</span>` : ''}</em>`
+      : `<div class="qweigh" style="margin-top:6px"><input id="qWeight" inputmode="decimal" placeholder="${fd(fmtUnitVal(curWeight()))}" aria-label="وزن امروز" style="font-size:18px;padding:9px 10px"><button class="btn primary sm" data-act="qweigh-save">ثبت</button></div>`}
     </div>
     <button class="tile" data-tab="progress" style="text-align:right"><span>دور کمر</span><strong class="num">${latest('waist') ? fd(latest('waist').v) : '–'}</strong><em>هدف ۹۰ · ${fa(Object.values(S.sessions).filter(q => q.done).length)} جلسه</em>${sparkSvg(S.measures.filter(m => m.waist).sort((a, b) => a.date < b.date ? -1 : 1).map(m => +m.waist), 'var(--accent)')}</button>
-  </div>
-  <div class="group" style="margin-top:12px">
+  </div>` : ''}
+  ${secOn('quickLinks') ? `<div class="group" style="margin-top:12px">
     <button class="row" data-v="rv"><span class="row-ic">${IC.review}</span><span class="lbl"><b>مرور هفته</b><span>جلسه‌ها، قدرت، بدن و تغذیه در ۵ مرحله</span></span><span class="chev">‹</span></button>
     <button class="row" data-act="ai-report"><span class="row-ic">${IC.copy}</span><span class="lbl"><b>گزارش هفتگی برای مربی</b><span>آمار تمرین، وزن و مکمل‌ها در یک متن</span></span><span class="chev">‹</span></button>
     <button class="row" data-act="w-info"><span class="row-ic">${IC.flame}</span><span class="lbl"><b>این هفته: ${c.name}</b><span>${c.text.slice(0, 60)}…</span></span><span class="chev">‹</span></button>
-  </div></div>`;
+  </div>` : ''}</div>`;
 }
 
 /* ---------- WORKOUT OVERVIEW ---------- */
@@ -3130,8 +3197,8 @@ function renderPlan() {
     body = `<div class="note" style="margin-top:12px">دو دورهٔ ۶ هفته‌ای. هر دوره ۵ هفته شدت بالا می‌ره (از <bdi class="ltr">RIR 3</bdi> تا <bdi class="ltr">RIR 0</bdi>) و هفتهٔ ششم ریکاوریه. روزها: ${PATTERNS[S.pattern].label}.</div><div class="stack" style="margin-top:12px">`;
     for (let w = 1; w <= TOTAL_WEEKS; w++) { const c = wcfg(w);
       body += `<div class="wk ${c.deload ? 'dl' : ''} ${w === curW ? 'now' : ''}"><div class="wk-h"><b>هفتهٔ ${fa(w)} · ${c.name}</b><span class="chip ${c.deload ? 'bl' : w === curW ? 'ac' : ''}">${w === curW ? 'این هفته' : 'RIR ' + c.rir}</span></div><div class="wk-g">`;
-      SESSIONS.forEach((ss, s) => { const d = sessDate(w, s), done = S.sessions[sk(w, s)]?.done;
-        body += `<button class="wk-c ${done ? 'done' : ''} ${d === t ? 'today' : ''}" data-go="${w}-${s}"><b>${ss.code}${done ? ' ✓' : ''}</b><span>${fDate(d, {weekday:'short', day:'numeric'})}</span></button>`; });
+      SESSIONS.forEach((ss, s) => { const d = sessDate(w, s), done = isDone(w, s), skip = !done && isSkipped(w, s), miss = !done && !skip && d < t;
+        body += `<button class="wk-c ${done ? 'done' : ''} ${skip ? 'skip' : ''} ${miss ? 'miss' : ''} ${d === t ? 'today' : ''}" data-go="${w}-${s}"><b>${ss.code}${done ? ' ✓' : skip ? ' –' : ''}</b><span>${skip ? 'استراحت' : fDate(d, {weekday:'short', day:'numeric'})}</span></button>`; });
       body += '</div></div>'; }
     body += '</div>';
   } else if (UI.planSeg === 'coach') body = `<div id="tab-coach" class="guide" style="margin-top:12px"></div>`;
@@ -3140,7 +3207,8 @@ function renderPlan() {
     <div class="group">
       <label class="row"><span class="lbl"><b>تایمر خودکار بعد از هر ست</b></span><input type="checkbox" class="sw" id="swAuto" ${S.autoTimer ? 'checked' : ''}></label>
       <label class="row"><span class="lbl"><b>بوق و لرزش آخر استراحت</b></span><input type="checkbox" class="sw" id="swSound" ${S.sound ? 'checked' : ''}></label>
-      <button class="row" data-act="settings"><span class="row-ic">${IC.body}</span><span class="lbl"><b>مشخصات و روزهای تمرین</b><span>سن، قد، وزن، شروع برنامه</span></span><span class="chev">‹</span></button>
+      <button class="row" data-v="prefs"><span class="row-ic">${IC.spark}</span><span class="lbl"><b>شخصی‌سازی و چیدمان</b><span>واحد وزن، هدف هفتگی، بخش‌های خانه</span></span><span class="chev">‹</span></button>
+      <button class="row" data-act="settings"><span class="row-ic">${IC.body}</span><span class="lbl"><b>مشخصات و روزهای تمرین</b><span>نام، سن، قد، وزن، شروع برنامه</span></span><span class="chev">‹</span></button>
       <button class="row" data-act="reminders"><span class="row-ic">${IC.bell}</span><span class="lbl"><b>یادآورها</b><span>قرص‌ها، تمرین، تقویم آیفون</span></span><span class="chev">‹</span></button>
     </div>
     <div class="section-h"><h3>داده‌ها</h3><span class="xs faint">فقط روی همین گوشی</span></div>
@@ -3160,6 +3228,8 @@ function settingsSheet() {
   const p = S.profile;
   openSheet(`<h3>مشخصات و برنامه</h3><div class="stack">
     <div class="fields">
+      <label class="field">نام<input id="sName" value="${esc(p.name || 'احسان')}" placeholder="نام تو"></label>
+      <label class="field">آواتار / حرف اول<input id="sAvatar" value="${esc(p.avatar || '')}" placeholder="مثلاً 💪 یا ا" maxlength="2"></label>
       <label class="field">سن<input id="sAge" inputmode="numeric" value="${fa(p.age)}"></label>
       <label class="field">قد (سانت)<input id="sHeight" inputmode="numeric" value="${fa(p.height)}"></label>
       <label class="field">وزن فعلی (کیلو)<input id="sWeight" inputmode="decimal" value="${fd(curWeight())}"></label>
@@ -3168,6 +3238,36 @@ function settingsSheet() {
       <label class="field full">ظاهر<select id="sTheme"><option value="system" ${S.theme === 'system' ? 'selected' : ''}>مثل گوشی</option><option value="dark" ${S.theme === 'dark' ? 'selected' : ''}>تیره</option><option value="light" ${S.theme === 'light' ? 'selected' : ''}>روشن</option></select></label>
     </div>
     <button class="btn primary block" data-act="ssave">ذخیره</button></div>`);
+}
+function prefsSheet() {
+  const p = S.profile, sc = p.sections || {};
+  const secList = [
+    ['missedAssist', 'دستیار جلسه‌های باز'],
+    ['weekCard', 'کارت خلاصهٔ این هفته'],
+    ['routines', 'کارت‌های سریع جلسه‌ها'],
+    ['nutrition', 'حلقه‌های تغذیه، آب و مکمل'],
+    ['bodyTiles', 'کارت وزن و دور کمر'],
+    ['quickLinks', 'میانبرهای مرور هفته و گزارش مربی']
+  ];
+  openSheet(`<div class="prefs-sheet">
+    <h3>شخصی‌سازی و چیدمان</h3>
+    <div class="pref-lbl">واحد نمایش وزن</div>
+    <div class="pref-pills">
+      <button class="btn sm ${p.unit !== 'lb' ? 'primary' : ''}" data-v="unit:kg">کیلوگرم (kg)</button>
+      <button class="btn sm ${p.unit === 'lb' ? 'primary' : ''}" data-v="unit:lb">پوند (lb)</button>
+    </div>
+    <div class="pref-lbl">هدف جلسه‌های هفتگی</div>
+    <div class="pref-pills">
+      ${[3, 4, 5].map(n => `<button class="btn sm ${wkTarget() === n ? 'primary' : ''}" data-v="wk-tgt:${n}">${fa(n)} روز</button>`).join('')}
+    </div>
+    <div class="pref-lbl">استراحت پیش‌فرض (حرکات عادی)</div>
+    <div class="pref-pills">
+      ${[[0, 'پیش‌فرض برنامه'], [60, '۶۰ث'], [90, '۹۰ث'], [120, '۱۲۰ث']].map(([v, l]) => `<button class="btn sm ${+(p.restDefault || 0) === v ? 'primary' : ''}" data-v="rest-def:${v}">${l}</button>`).join('')}
+    </div>
+    <div class="pref-lbl">بخش‌های نمایش داده شده در خانه</div>
+    <div class="group">${secList.map(([k, lbl]) => `<label class="row"><span class="lbl"><b>${lbl}</b></span><input type="checkbox" class="sw" data-v="sec-tog:${k}" ${sc[k] !== false ? 'checked' : ''}></label>`).join('')}</div>
+    <button class="btn block" data-close style="margin-top:12px">بستن</button>
+  </div>`);
 }
 
 /* =====================================================================
@@ -3191,7 +3291,11 @@ const X = k => S[k] || (S[k] = {});
 const nums = s => (String(toEn(s)).match(/\d+(?:\.\d+)?/g) || []).map(Number);
 const rirTarget = w => { const n = nums(wcfg(w).rir); return n.length ? n.reduce((a, b) => a + b, 0) / n.length : 2; };
 const modeOf = (w, s) => X('mode')[sk(w, s)] || '';
-const restOf = (ex, w, s) => modeOf(w ?? UI.week, s ?? UI.s) === 'short' ? Math.max(15, Math.round(ex.rest * .75 / 5) * 5) : ex.rest;
+const restOf = (ex, w, s) => {
+  const def = +(S.profile?.restDefault || 0);
+  const base = (def >= 30 && !ex.ss) ? def : ex.rest;
+  return modeOf(w ?? UI.week, s ?? UI.s) === 'short' ? Math.max(15, Math.round(base * .75 / 5) * 5) : base;
+};
 const MODE_NAME = {short:'کوتاه', light:'سبک'};
 
 /* sets per exercise: engine rule + short / light session modes */
@@ -3323,17 +3427,55 @@ function plNext(msg) {
 
 /* ---------- 7. missed session, moved dates, short / light sessions ---------- */
 const origDate = (w, s) => addDays(S.weekStart, 7 * (w - 1) + PATTERNS[S.pattern].off[s]);
-function lateSessions() {
-  const t = today(), out = [];
-  for (let w = 1; w <= TOTAL_WEEKS; w++) for (let s = 0; s < 4; s++) { const d = sessDate(w, s); if (d < t && !S.sessions[sk(w, s)]?.done && diffDays(d, t) <= 14) out.push({w, s, d, days:diffDays(d, t)}); }
-  return out.sort((a, b) => a.d < b.d ? -1 : 1);
+function allMissed() {
+  const t = today(), curW = clamp(weekOfDate(t), 1, TOTAL_WEEKS), curWStart = addDays(S.weekStart, 7 * (curW - 1));
+  const current = [], past = [];
+  for (let w = 1; w <= TOTAL_WEEKS; w++) for (let s = 0; s < 4; s++) {
+    const d = sessDate(w, s);
+    if (d >= t || isDone(w, s) || isSkipped(w, s)) continue;
+    const days = diffDays(d, t);
+    if (days > 21) continue;
+    const item = {w, s, d, days};
+    if (d >= curWStart) current.push(item);
+    else past.push(item);
+  }
+  current.sort((a, b) => a.d < b.d ? -1 : 1);
+  past.sort((a, b) => b.d < a.d ? -1 : 1);
+  return {current, past, total: current.length + past.length};
+}
+function lateSessions() { return allMissed().current; }
+function missedRowHtml(item) {
+  const ss = SESSIONS[item.s];
+  return `<div class="ms-row">
+    <span class="ms-code">${ss.code}</span>
+    <div class="ms-t"><b>${ss.title}</b><span>هفتهٔ ${fa(item.w)} · ${fDate(item.d, {weekday:'short', day:'numeric', month:'short'})} · ${fa(item.days)} روز پیش</span></div>
+    <div class="ms-act">
+      <button class="btn sm" data-v="mv:${item.w}-${item.s}" title="انتقال به این هفته">انتقال</button>
+      <button class="btn sm soft" data-v="skip:${item.w}-${item.s}" title="رد کردن به عنوان استراحت">استراحت</button>
+      <button class="btn sm primary" data-go="${item.w}-${item.s}" title="ثبت با تأخیر">ثبت</button>
+    </div>
+  </div>`;
+}
+function missedSheet() {
+  const {current, past} = allMissed();
+  if (!current.length && !past.length) {
+    openSheet(`<h3>جلسه‌های باز</h3><div class="empty" style="margin:12px 0">همه چیز مرتبه؛ هیچ جلسهٔ بازی نداری.</div><button class="btn block" data-close>بستن</button>`);
+    return;
+  }
+  openSheet(`<div class="ms-sheet">
+    <h3>مدیریت جلسه‌های باز</h3>
+    <p class="muted sm">جلسه‌های هفتهٔ قبل با امروز قاطی نمی‌شن. هر کدوم رو که نرفتی می‌تونی با یک ضربه استراحت ثبت کنی تا به زنجیره‌ات ضربه نزنه، یا منتقلش کنی به این هفته.</p>
+    ${current.length ? `<div class="ms-sec"><h4>این هفته (${fa(current.length)})</h4>${current.map(missedRowHtml).join('')}</div>` : ''}
+    ${past.length ? `<div class="ms-sec"><h4>هفته‌های قبل (${fa(past.length)})</h4>${past.map(missedRowHtml).join('')}<button class="btn block soft" data-v="skip-past" style="margin-top:10px">بستن همهٔ هفته‌های قبل به عنوان استراحت</button></div>` : ''}
+    <button class="btn block" data-close style="margin-top:12px">بستن</button>
+  </div>`);
 }
 function moveSheet(w, s) {
   UI.mv = {w:w ?? UI.week, s:s ?? UI.s, step:'pick'};
   openSheet(mvBody());
 }
 function mvBody() {
-  const {w, s, step} = UI.mv, ss = SESSIONS[s], mode = modeOf(w, s), orig = origDate(w, s), cur = sessDate(w, s), t = today();
+  const {w, s, step} = UI.mv, ss = SESSIONS[s], mode = modeOf(w, s), orig = origDate(w, s), cur = sessDate(w, s), t = today(), skip = isSkipped(w, s);
   const head = `<h3>${ss.title} · ${fDate(cur, {weekday:'long', day:'numeric', month:'long'})}</h3>`;
   if (step === 'day') {
     const days = Array.from({length:8}, (_, k) => addDays(t, k));
@@ -3347,6 +3489,9 @@ function mvBody() {
       <button class="mvopt" data-v="mv-day">${IC.cal}<span><b>جابه‌جا کن به روز دیگه</b><small>تاریخ این جلسه عوض می‌شه، چیز دیگه‌ای نه</small></span></button>
       <button class="mvopt ${mode === 'short' ? 'on' : ''}" data-v="mv-mode:short">${IC.bolt}<span><b>کوتاهش کن</b><small>حدود ۳۰ تا ۴۰ دقیقه؛ ست‌ها و استراحت‌ها کمتر</small></span></button>
       <button class="mvopt ${mode === 'light' ? 'on' : ''}" data-v="mv-mode:light">${IC.sun}<span><b>سبک‌ترش کن</b><small>یک ست کمتر و وزنه‌ها حدود ۸٪ سبک‌تر</small></span></button>
+      ${skip
+        ? `<button class="mvopt" data-v="unskip:${w}-${s}">${IC.repeat}<span><b>برگردوندن از حالت استراحت</b><small>دوباره به عنوان جلسهٔ فعال نشون داده می‌شه</small></span></button>`
+        : `<button class="mvopt" data-v="skip:${w}-${s}">${IC.check}<span><b>رد کردن / استراحت</b><small>بدون ضربه به زنجیره و پایبندی بسته می‌شه</small></span></button>`}
       ${mode ? `<button class="btn block" data-v="mv-mode:">برگردون به حالت عادی</button>` : ''}
       ${cur !== orig ? `<button class="btn block" data-v="mv-reset">برگردون به تاریخ اصلی (${fDate(orig, {weekday:'long', day:'numeric', month:'short'})})</button>` : ''}
     </div></div>`;
@@ -3439,24 +3584,25 @@ function rvGo(i, dir) { if (i < 0) return; if (i > 4) { closeSheet(); return; } 
 /* ---------- consistency calendar + streak ---------- */
 function calendarCard() {
   const t = today(), flat = [], cells = {};
-  for (let w = 1; w <= TOTAL_WEEKS; w++) for (let s = 0; s < 4; s++) { const d = sessDate(w, s), done = !!S.sessions[sk(w, s)]?.done; flat.push({w, s, d, done}); (cells[d] = cells[d] || []).push({w, s, done}); }
+  for (let w = 1; w <= TOTAL_WEEKS; w++) for (let s = 0; s < 4; s++) { const d = sessDate(w, s), done = isDone(w, s), skip = isSkipped(w, s); flat.push({w, s, d, done, skip}); (cells[d] = cells[d] || []).push({w, s, done, skip}); }
   flat.sort((a, b) => a.d < b.d ? -1 : 1);
   let run = 0, best = 0, dn = 0, due = 0;
-  flat.forEach(x => { if (x.d > t || (x.d === t && !x.done)) return; due++; if (x.done) { dn++; run++; best = Math.max(best, run); } else run = 0; });
+  flat.forEach(x => { if (x.d > t || (x.d === t && !x.done)) return; if (x.skip && !x.done) return; due++; if (x.done) { dn++; run++; best = Math.max(best, run); } else run = 0; });
   const pct = due ? Math.round(dn / due * 100) : 0;
   let g = '';
   for (let k = 0; k < 7; k++) {
     g += `<span class="dl">${fDate(addDays(S.weekStart, k), {weekday:'short'})[0]}</span>`;
     for (let w = 1; w <= TOTAL_WEEKS; w++) {
-      const d = addDays(S.weekStart, 7 * (w - 1) + k), c = cells[d]?.[0];
-      const cls = c ? (c.done ? 'dn' : d < t ? 'ms' : 'pl') : '';
-      g += c ? `<button class="cc ${cls} ${d === t ? 'td' : ''}" data-go="${c.w}-${c.s}" aria-label="${SESSIONS[c.s].title}">${SESSIONS[c.s].code}</button>` : `<span class="cc ${d === t ? 'td' : ''}"></span>`;
+      const d = addDays(S.weekStart, 7 * (w - 1) + k), arr = cells[d] || [], c = arr[0];
+      const cls = c ? (c.done ? 'dn' : c.skip ? 'sk' : d < t ? 'ms' : 'pl') : '';
+      const multi = arr.length > 1 ? ' multi' : '';
+      g += c ? `<button class="cc ${cls}${multi} ${d === t ? 'td' : ''}" data-go="${c.w}-${c.s}" aria-label="${SESSIONS[c.s].title}">${c.skip && !c.done ? '–' : SESSIONS[c.s].code}</button>` : `<span class="cc ${d === t ? 'td' : ''}"></span>`;
     }
   }
   g += '<span></span>'; for (let w = 1; w <= TOTAL_WEEKS; w++) g += `<span class="wn ${wcfg(w).deload ? 'd' : ''}">${fa(w)}</span>`;
   return `<div class="calstats"><div class="cs"><strong class="num" data-num="${pct}" data-k="cs-pct">${fa(pct)}</strong><span>٪ پایبندی</span></div><div class="cs"><strong class="num" data-num="${run}" data-k="cs-run">${fa(run)}</strong><span>جلسهٔ پشت‌سرهم</span></div><div class="cs"><strong class="num" data-num="${best}" data-k="cs-best">${fa(best)}</strong><span>بهترین زنجیره</span></div></div>
     <div class="cal">${g}</div>
-    <div class="hm-leg" style="margin-top:12px"><span><i style="background:var(--green)"></i>انجام شد</span><span><i style="background:var(--red)"></i>از دست رفت</span><span><i style="border:1.5px dashed var(--ink3)"></i>در راه</span><span><i style="background:var(--blue)"></i>هفتهٔ ریکاوری</span></div>`;
+    <div class="hm-leg" style="margin-top:12px"><span><i style="background:var(--green)"></i>انجام شد</span><span><i style="background:var(--card3)"></i>استراحت</span><span><i style="background:var(--red)"></i>از دست رفت</span><span><i style="border:1.5px dashed var(--ink3)"></i>در راه</span><span><i style="background:var(--blue)"></i>ریکاوری</span></div>`;
 }
 
 /* ---------- milestones ---------- */
@@ -3536,7 +3682,7 @@ function backupSheet() {
 }
 
 /* ---------- app version + one-tap refresh (clears caches and the service worker, keeps all data) ---------- */
-const APP_VER = '۳٫۹';
+const APP_VER = '۴٫۰';
 async function hardRefresh() {
   toast('در حال به‌روزرسانی...');
   try { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); } catch (e) {}
@@ -3560,7 +3706,16 @@ async function v32(a, el) {
   if (k === 'mv') { const [w, s] = arg ? arg.split('-').map(Number) : [UI.week, UI.s]; return moveSheet(w, s); }
   if (k === 'mv-day') { UI.mv.step = 'day'; return swapSheet(mvBody()); }
   if (k === 'mv-back') { UI.mv.step = 'pick'; return swapSheet(mvBody()); }
-  if (k === 'mv-set') { const key = sk(UI.mv.w, UI.mv.s), mv = X('moved'); if (arg === origDate(UI.mv.w, UI.mv.s)) delete mv[key]; else mv[key] = arg; touchState(); closeSheet(); render(); return toast(`جلسه رفت به ${fDate(arg, {weekday:'long', day:'numeric', month:'long'})}.`, 'good'); }
+  if (k === 'mv-set') { const key = sk(UI.mv.w, UI.mv.s), mv = X('moved'); if (arg === origDate(UI.mv.w, UI.mv.s)) delete mv[key]; else mv[key] = arg; if (S.skipped) delete S.skipped[key]; touchState(); closeSheet(); const p = autoPick(); UI.week = p.week; UI.s = p.s; render(); return toast(`جلسه رفت به ${fDate(arg, {weekday:'long', day:'numeric', month:'long'})}.`, 'good'); }
+  if (k === 'missed') return missedSheet();
+  if (k === 'skip') { const [w, s] = arg.split('-').map(Number), key = sk(w, s); X('skipped')[key] = {at:today(), reason:'rest'}; touchState(); haptic(8); if (inSheet(el)) { if ($('sheetRoot')._cur?.querySelector('.ms-sheet')) missedSheet(); else closeSheet(); } const p = autoPick(); UI.week = p.week; UI.s = p.s; render(); return toast(`جلسهٔ ${SESSIONS[s].code} به عنوان استراحت بسته شد.`, 'good'); }
+  if (k === 'unskip') { const [w, s] = arg.split('-').map(Number), key = sk(w, s); if (S.skipped) delete S.skipped[key]; touchState(); haptic(6); closeSheet(); render(); return toast(`جلسهٔ ${SESSIONS[s].code} دوباره فعال شد.`); }
+  if (k === 'skip-past') { const past = allMissed().past; if (!past.length) return closeSheet(); const skp = X('skipped'); past.forEach(item => { skp[sk(item.w, item.s)] = {at:today(), reason:'archive'}; }); touchState(); haptic(10); closeSheet(); const p = autoPick(); UI.week = p.week; UI.s = p.s; render(); return toast(`${fa(past.length)} جلسهٔ هفتهٔ قبل به عنوان استراحت بسته شد.`, 'good'); }
+  if (k === 'prefs') return prefsSheet();
+  if (k === 'sec-tog') { const sc = (S.profile.sections = S.profile.sections || {}); sc[arg] = sc[arg] === false ? true : false; touchState(); haptic(6); render(); if ($('sheetRoot')._cur?.querySelector('.prefs-sheet')) prefsSheet(); return; }
+  if (k === 'unit') { S.profile.unit = arg === 'lb' ? 'lb' : 'kg'; touchState(); haptic(6); render(); if ($('sheetRoot')._cur?.querySelector('.prefs-sheet')) prefsSheet(); return toast(arg === 'lb' ? 'واحد وزن: پوند (lb)' : 'واحد وزن: کیلوگرم (kg)'); }
+  if (k === 'wk-tgt') { S.profile.weeklyTarget = clamp(+arg || 4, 2, 6); touchState(); haptic(6); render(); if ($('sheetRoot')._cur?.querySelector('.prefs-sheet')) prefsSheet(); return; }
+  if (k === 'rest-def') { S.profile.restDefault = clamp(+arg || 0, 0, 240); touchState(); haptic(6); if ($('sheetRoot')._cur?.querySelector('.prefs-sheet')) prefsSheet(); return toast(+arg ? `استراحت پیش‌فرض: ${fa(+arg)} ثانیه` : 'استراحت پیش‌فرض: مطابق حرکت'); }
   if (k === 'mv-reset') { delete X('moved')[sk(UI.mv.w, UI.mv.s)]; touchState(); closeSheet(); render(); return toast('تاریخ اصلی برگشت.'); }
   if (k === 'mv-mode') { const key = sk(UI.mv.w, UI.mv.s), m = X('mode'); if (arg) m[key] = arg; else delete m[key]; touchState(); closeSheet(); render(); return toast(arg ? `جلسه ${MODE_NAME[arg]} شد.` : 'جلسه به حالت عادی برگشت.', 'good'); }
   if (k === 'rv') return reviewSheet(arg ? +arg : 0);
@@ -3573,8 +3728,16 @@ async function v32(a, el) {
 /* ---------- home cards + celebrate extras ---------- */
 const cardHtml = (tone, ic, title, sub, btns, cls) => `<div class="alert ${tone} ${cls || ''}"><span class="ai">${ic}</span><div><b>${title}</b><span>${sub}</span></div><div class="ab">${btns}</div></div>`;
 function homeCards() {
-  const out = [], late = lateSessions();
-  if (late.length) { const l = late[0]; out.push(cardHtml('rd', IC.cal, `جلسهٔ ${SESSIONS[l.s].code} انجام نشد`, `<bdi>${fDate(l.d, {weekday:'long'})}</bdi> · <bdi>${fa(l.days)} روز پیش</bdi>${late.length > 1 ? ` · <bdi>${fa(late.length - 1)} مورد دیگه</bdi>` : ''}`, `<button class="btn sm" data-v="mv:${l.w}-${l.s}">جابه‌جا</button><button class="btn sm soft" data-go="${l.w}-${l.s}">انجام بده</button>`, 'late')); }
+  const out = [];
+  if (secOn('missedAssist')) {
+    const ms = allMissed();
+    if (ms.current.length) {
+      const l = ms.current[0];
+      out.push(cardHtml('gd', IC.cal, `جلسهٔ ${SESSIONS[l.s].code} از این هفته مونده`, `<bdi>${fDate(l.d, {weekday:'long'})}</bdi> · <bdi>${fa(l.days)} روز پیش</bdi>${ms.current.length > 1 ? ` · <bdi>${fa(ms.current.length - 1)} مورد دیگه</bdi>` : ''}`, `<button class="btn sm" data-v="skip:${l.w}-${l.s}">استراحت</button><button class="btn sm soft" data-v="mv:${l.w}-${l.s}">انتقال</button>`, 'late'));
+    } else if (ms.past.length) {
+      out.push(cardHtml('bl', IC.cal, `${fa(ms.past.length)} جلسه از هفتهٔ قبل باز مونده`, `بدون قاطی شدن با امروز · استراحت یا انتقال بده`, `<button class="btn sm" data-v="skip-past">استراحت همه</button><button class="btn sm soft" data-v="missed">مدیریت</button>`, 'past'));
+    }
+  }
   const pl = plateaus();
   if (pl.length) out.push(cardHtml('gd', IC.chart, `رکود در ${fa(pl.length)} حرکت`, esc(exName(pl[0].ex, UI.week).n) + (pl.length > 1 ? ` و ${fa(pl.length - 1)} مورد دیگه` : ''), '<button class="btn sm soft" data-v="pl">بررسی</button>'));
   const rw = reviewDefaultWeek(), n = SESSIONS.filter((_, s) => S.sessions[sk(rw, s)]?.done).length;
@@ -3960,9 +4123,9 @@ function gSessions() {
 }
 function gStreak() {
   const t = today(), flat = [];
-  for (let w = 1; w <= TOTAL_WEEKS; w++) for (let s = 0; s < 4; s++) flat.push({d: sessDate(w, s), done: !!S.sessions[sk(w, s)]?.done});
+  for (let w = 1; w <= TOTAL_WEEKS; w++) for (let s = 0; s < 4; s++) flat.push({d: sessDate(w, s), done: isDone(w, s), skip: isSkipped(w, s)});
   flat.sort((a, b) => a.d < b.d ? -1 : 1);
-  let run = 0; flat.forEach(x => { if (x.d > t || (x.d === t && !x.done)) return; run = x.done ? run + 1 : 0; });
+  let run = 0; flat.forEach(x => { if (x.d > t || (x.d === t && !x.done)) return; if (x.skip && !x.done) return; run = x.done ? run + 1 : 0; });
   return run;
 }
 const gTon = v => v >= 1000 ? fa((v / 1000).toFixed(1)) + ' تن' : fa(Math.round(v)) + ' کیلو';
@@ -3982,10 +4145,10 @@ function gWeekCard() {
     const st = sessionStats(curW, s); ton += st.ton; sets += st.done; days++;
     Object.values(S.logs[sk(curW, s)] || {}).forEach(rows => (rows || []).forEach(r => { if (r.d && r.pr) prs++; }));
   }
-  const C = 2 * Math.PI * 21;
+  const C = 2 * Math.PI * 21, tgt = wkTarget(), frac = Math.min(1, days / tgt);
   return `<div class="section-h"><h3>این هفته</h3><span class="xs faint">هفتهٔ ${fa(curW)} · ${wcfg(curW).name}</span></div>
   <div class="card gwk"><div class="gwk-s"><span>حجم</span><strong class="num">${ton ? gTon(ton) : '–'}</strong></div><div class="gwk-s"><span>ست</span><strong class="num">${sets ? fa(sets) : '–'}</strong></div><div class="gwk-s"><span>رکورد</span><strong class="num">${prs ? fa(prs) : '–'}</strong></div>
-  <div class="gwk-r"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--card3)" stroke-width="6"/><circle cx="26" cy="26" r="21" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - days / 4)).toFixed(1)}"/></svg><em>${fa(days)} از ۴ روز</em></div></div>`;
+  <div class="gwk-r"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--card3)" stroke-width="6"/><circle class="ring-anim" cx="26" cy="26" r="21" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}"/></svg><em>${fa(days)} از ${fa(tgt)} روز</em></div></div>`;
 }
 const GPAPER = ['#f2d680', '#f3c7b1', '#a8c99e', '#a9c4e0'];
 function gRoutines() {
@@ -4088,14 +4251,15 @@ function renderMe() {
   const ach = ACH.slice().sort((a, b) => (A[b.id] ? 1 : 0) - (A[a.id] ? 1 : 0)).slice(0, 8);
   const row = (ic, t1, sub, attr) => `<button class="row" ${attr}><span class="row-ic">${ic}</span><span class="lbl"><b>${t1}</b>${sub ? `<span>${sub}</span>` : ''}</span><span class="chev">‹</span></button>`;
   $('view').innerHTML = `<div class="stagger">
-  <section class="gme"><div class="gme-cover"></div><div class="gme-av">${GI.user}</div><button class="gme-gear" data-gm="go:settings" aria-label="تنظیمات">${IC.gear}</button>
-    <h2>احسان</h2><p>هفتهٔ ${fa(clamp(weekOfDate(t), 1, TOTAL_WEEKS))} از ${fa(TOTAL_WEEKS)} · ${PHASES[S.profile.phase].name}</p></section>
+  <section class="gme"><div class="gme-cover"></div><div class="gme-av gme-av-txt">${esc(uInitials())}</div><button class="gme-gear" data-gm="go:settings" aria-label="تنظیمات">${IC.gear}</button>
+    <h2>${esc(uName())}</h2><p>هفتهٔ ${fa(clamp(weekOfDate(t), 1, TOTAL_WEEKS))} از ${fa(TOTAL_WEEKS)} · ${PHASES[S.profile.phase].name}</p></section>
   <div class="gme-chips"><span>${IC.plates}<b class="num">${fa(st.sessions)}</b> جلسه</span><span>${IC.flame}<b class="num">${fa(run)}</b> پشت‌سرهم</span><span>${IC.chart}<b class="num">${fa(st.ton.toFixed(1))}</b> تن</span><span>${IC.medal || IC.trophy}<b class="num">${fa(st.prs)}</b> رکورد</span><span>${IC.cal}<b class="num">${fa(days)}</b> روز</span></div>
   <section class="card gmed-card"><div class="gmed-row">${ach.map(a => `<button class="gmed ${A[a.id] ? 'on' : ''}" data-gm="medals">${gHex(a, !!A[a.id])}<b>${a.t}</b></button>`).join('')}</div>
     <div class="gmed-f"><b>مدال‌ها <span class="faint">${fa(ACH.filter(a => A[a.id]).length)}</span></b><button class="pill" data-gm="medals">همه</button></div></section>
   <div class="section-h"><h3>تو</h3></div>
   <div class="group">
     ${row(IC.hist, 'تاریخچهٔ جلسه‌ها', `${fa(st.sessions)} جلسه ثبت شده`, 'data-gm="hist"')}
+    ${row(IC.cal, 'مدیریت جلسه‌های باز', (() => { const m = allMissed(); return m.total ? `${fa(m.total)} جلسه نیاز به تصمیم` : 'همه چیز مرتبه'; })(), 'data-v="missed"')}
     ${row(IC.body, 'سلامت و تغذیه', 'پروتئین، آب، مکمل، خواب، قدم، اندازه‌ها', 'data-tab="food"')}
     ${row(IC.review || IC.chart, 'مرور هفته', 'جلسه‌ها، قدرت، بدن و تغذیه', 'data-v="rv"')}
   </div>
@@ -4103,6 +4267,7 @@ function renderMe() {
   <div class="group">
     ${row(GI.cal, 'برنامهٔ ۱۲ هفته‌ای', 'هفته‌ها و جلسه‌ها', 'data-gm="go:weeks"')}
     ${row(GI.book, 'مربی', 'توضیح برنامه، تغذیه و مکمل', 'data-gm="go:coach"')}
+    ${row(IC.spark, 'شخصی‌سازی و چیدمان', 'نام، واحد وزن، هدف هفتگی، بخش‌های خانه', 'data-v="prefs"')}
     ${row(IC.gear, 'تنظیمات', 'رنگ‌بندی، ظاهر، تایمر', 'data-gm="go:settings"')}
     ${row(IC.bell, 'یادآورها', 'قرص‌ها، تمرین، وزن‌کشی', 'data-act="reminders"')}
     ${row(IC.save, 'بکاپ و بازیابی', `آخرین بکاپ: ${lastBackupText()}`, 'data-act="backup"')}
